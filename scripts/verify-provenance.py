@@ -13,11 +13,13 @@ Verifies:
 import argparse
 import hashlib
 import json
+import socket
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
@@ -26,10 +28,35 @@ BASE_URL = "https://exultia.tech"
 USER_AGENT = "Independent-Exultia-Auditor/1.0"
 
 
-def get_json(url: str) -> Dict[str, Any]:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def get_json(url: str, timeout: int = 90, retries: int = 3) -> Dict[str, Any]:
+    last_err: Optional[Exception] = None
+    for attempt in range(1, retries + 1):
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as he:
+            if he.code in (502, 503, 504) and attempt < retries:
+                last_err = he
+                print(
+                    f"[WARN] HTTP {he.code} on {url} (attempt {attempt}/{retries}); retrying...",
+                    file=sys.stderr,
+                )
+                time.sleep(2 * attempt)
+                continue
+            raise
+        except (TimeoutError, socket.timeout, urllib.error.URLError) as err:
+            last_err = err
+            if attempt < retries:
+                print(
+                    f"[WARN] Transient network error on {url}: {err!r} (attempt {attempt}/{retries}); retrying...",
+                    file=sys.stderr,
+                )
+                time.sleep(2 * attempt)
+                continue
+            raise
+    assert last_err is not None
+    raise last_err
 
 
 def compute_and_verify_patch(pub: Ed25519PublicKey, patch: Dict[str, Any]) -> Tuple[str, bytes]:
@@ -93,16 +120,35 @@ def main() -> int:
     # 2. Retired Argent API tombstone checks (must return HTTP 410 Gone)
     retired_paths = ("/api/argent/feed", "/api/argent/stats", "/api/argent/sources")
     for rpath in retired_paths:
-        req = urllib.request.Request(f"{BASE_URL}{rpath}", headers={"User-Agent": USER_AGENT})
-        try:
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                raise AssertionError(f"Expected HTTP 410 on retired {rpath}, got HTTP {resp.status}")
-        except urllib.error.HTTPError as he:
-            if he.code != 410:
+        url = f"{BASE_URL}{rpath}"
+        last_err: Optional[Exception] = None
+        for attempt in range(1, 4):
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    raise AssertionError(f"Expected HTTP 410 on retired {rpath}, got HTTP {resp.status}")
+            except urllib.error.HTTPError as he:
+                if he.code == 410:
+                    body = json.loads(he.read().decode("utf-8"))
+                    if body.get("code") != "ARGENT_RETIRED" or body.get("retired") is not True or body.get("replacement") != "/api/patches/feed":
+                        raise AssertionError(f"Unexpected 410 payload on {rpath}: {body!r}")
+                    last_err = None
+                    break
+                if he.code in (502, 503, 504) and attempt < 3:
+                    last_err = he
+                    print(f"[WARN] HTTP {he.code} on {url} (attempt {attempt}/3); retrying...", file=sys.stderr)
+                    time.sleep(2 * attempt)
+                    continue
                 raise AssertionError(f"Expected HTTP 410 on retired {rpath}, got HTTP {he.code}")
-            body = json.loads(he.read().decode("utf-8"))
-            if body.get("code") != "ARGENT_RETIRED" or body.get("retired") is not True or body.get("replacement") != "/api/patches/feed":
-                raise AssertionError(f"Unexpected 410 payload on {rpath}: {body!r}")
+            except (TimeoutError, socket.timeout, urllib.error.URLError) as err:
+                last_err = err
+                if attempt < 3:
+                    print(f"[WARN] Transient network error on {url}: {err!r} (attempt {attempt}/3); retrying...", file=sys.stderr)
+                    time.sleep(2 * attempt)
+                    continue
+                raise
+        if last_err is not None:
+            raise last_err
     print(f"[PASS] Retired Argent endpoints verified HTTP 410 ARGENT_RETIRED: {len(retired_paths)}/{len(retired_paths)}")
 
     # 3. Negative tamper test (mutated digest MUST be rejected)
