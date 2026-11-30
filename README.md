@@ -20,7 +20,14 @@ curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | 
 
 # Same verification, automatically uninstalling Exultia when finished:
 curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh -s -- --cleanup
+
+# Corporate proxy & custom root CA environments:
+curl -fsSL --proxy http://proxy.corp.internal:3128 --cacert /path/to/corp-root-ca.pem \
+  https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | \
+  sudo sh -s -- --proxy http://proxy.corp.internal:3128 --ca-cert /path/to/corp-root-ca.pem
 ```
+
+You can also configure these permanently in `/etc/exultia/exultia.conf` (`[network]` `proxy = ...`, `no_proxy = ...`, `ca_bundle = ...`) or pass `--proxy`, `--no-proxy`, and `--ca-cert` to any `exultia` / `xul` command.
 
 <details>
 <summary>Prefer not to pipe a script to <code>sh</code>? Expand for the manual copy-paste commands</summary>

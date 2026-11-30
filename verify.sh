@@ -8,6 +8,9 @@ MODE="quick"
 CLEANUP=0
 GATE="all"
 CONTAINER_TARGET=""
+PROXY_URL="${EXULTIA_PROXY:-${EXULTIA_HTTPS_PROXY:-${EXULTIA_HTTP_PROXY:-${HTTPS_PROXY:-${https_proxy:-${HTTP_PROXY:-${http_proxy:-}}}}}}}"
+NO_PROXY_LIST="${EXULTIA_NO_PROXY:-${NO_PROXY:-${no_proxy:-}}}"
+CA_BUNDLE_PATH="${EXULTIA_CA_BUNDLE:-${EXULTIA_CA_CERT:-${EXULTIA_SERVER_CA_CERT:-${CURL_CA_BUNDLE:-${REQUESTS_CA_BUNDLE:-}}}}}"
 
 usage() {
   cat <<'EOF'
@@ -17,8 +20,8 @@ Usage:
   curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh
   curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh -s -- --cleanup
 
-  ./verify.sh [--quick] [--cleanup]
-  ./verify.sh --full [--gate <1..9|all>]
+  ./verify.sh [--quick] [--cleanup] [--proxy <URL>] [--no-proxy <LIST>] [--ca-cert <PATH>]
+  ./verify.sh --full [--gate <1..9|all>] [--proxy <URL>] [--no-proxy <LIST>] [--ca-cert <PATH>]
   ./verify.sh --container <ubuntu|debian|rocky|alpine|all> [--gate <1..9|all>]
   ./verify.sh --uninstall
 
@@ -33,6 +36,9 @@ Modes:
                            7. Hash-chained event log & Ed25519 attestation check
   --cleanup              Remove Exultia binary, config, state, and service after verification
   --uninstall            Uninstall Exultia only (without running checks)
+  --proxy <URL>          Outbound HTTP/HTTPS proxy URL for curl, install.sh, and daemon
+  --no-proxy <LIST>      Comma-separated bypass hosts/domains/CIDRs for proxy routing
+  --ca-cert <PATH>       Custom corporate root CA file or cert directory (also --ca-bundle, --cacert)
   --full                 Install audit dependencies & run the full 9-gate stress suite
                          (recommended on a disposable Linux VM; mutates/restores OS controls)
   --container <target>   Run the full 9-gate suite inside a clean privileged Docker/Podman
@@ -54,6 +60,30 @@ while [ "$#" -gt 0 ]; do
       ;;
     --uninstall|--cleanup-only)
       MODE="uninstall"
+      shift
+      ;;
+    --proxy)
+      PROXY_URL="${2:?missing value for --proxy}"
+      shift 2
+      ;;
+    --proxy=*)
+      PROXY_URL="${1#*=}"
+      shift
+      ;;
+    --no-proxy)
+      NO_PROXY_LIST="${2:?missing value for --no-proxy}"
+      shift 2
+      ;;
+    --no-proxy=*)
+      NO_PROXY_LIST="${1#*=}"
+      shift
+      ;;
+    --ca-cert|--ca-bundle|--cacert)
+      CA_BUNDLE_PATH="${2:?missing value for $1}"
+      shift 2
+      ;;
+    --ca-cert=*|--ca-bundle=*|--cacert=*)
+      CA_BUNDLE_PATH="${1#*=}"
       shift
       ;;
     --full)
@@ -89,6 +119,43 @@ while [ "$#" -gt 0 ]; do
       ;;
   esac
 done
+
+if [ -n "$CA_BUNDLE_PATH" ]; then
+  if [ ! -e "$CA_BUNDLE_PATH" ] || [ ! -r "$CA_BUNDLE_PATH" ]; then
+    echo "Error: Corporate root CA path not found or unreadable: $CA_BUNDLE_PATH" >&2
+    exit 1
+  fi
+  export EXULTIA_CA_BUNDLE="$CA_BUNDLE_PATH"
+fi
+if [ -n "$PROXY_URL" ]; then
+  export EXULTIA_PROXY="$PROXY_URL"
+  export HTTP_PROXY="$PROXY_URL" http_proxy="$PROXY_URL"
+  export HTTPS_PROXY="$PROXY_URL" https_proxy="$PROXY_URL"
+fi
+if [ -n "$NO_PROXY_LIST" ]; then
+  export EXULTIA_NO_PROXY="$NO_PROXY_LIST"
+  export NO_PROXY="$NO_PROXY_LIST" no_proxy="$NO_PROXY_LIST"
+fi
+
+curl_net_fetch() {
+  _url="$1"
+  if [ -n "$CA_BUNDLE_PATH" ]; then
+    if [ -d "$CA_BUNDLE_PATH" ]; then
+      set -- --capath "$CA_BUNDLE_PATH"
+    else
+      set -- --cacert "$CA_BUNDLE_PATH"
+    fi
+  else
+    set --
+  fi
+  if [ -n "$PROXY_URL" ]; then
+    set -- "$@" --proxy "$PROXY_URL"
+  fi
+  if [ -n "$NO_PROXY_LIST" ]; then
+    set -- "$@" --noproxy "$NO_PROXY_LIST"
+  fi
+  curl -fsSL "$@" "$_url"
+}
 
 run_priv() {
   if [ "$(id -u)" -eq 0 ]; then
@@ -165,7 +232,9 @@ run_quick() {
   # 1. Install + SHA-256 + Ed25519 SLSA L2 provenance
   echo ""
   echo "--- [1/7] Installing Exultia & verifying SHA-256 + Ed25519 SLSA L2 provenance ---"
-  if curl -fsSL https://exultia.tech/install.sh | run_priv env EXULTIA_REQUIRE_CHECKSUM=1 EXULTIA_REQUIRE_PROVENANCE=1 sh; then
+  if curl_net_fetch https://exultia.tech/install.sh | run_priv env EXULTIA_REQUIRE_CHECKSUM=1 EXULTIA_REQUIRE_PROVENANCE=1 \
+      EXULTIA_PROXY="$PROXY_URL" EXULTIA_NO_PROXY="$NO_PROXY_LIST" EXULTIA_CA_BUNDLE="$CA_BUNDLE_PATH" \
+      HTTP_PROXY="$PROXY_URL" HTTPS_PROXY="$PROXY_URL" NO_PROXY="$NO_PROXY_LIST" sh; then
     bin_mode="$(run_priv stat -c '%a' /usr/local/bin/exultia 2>/dev/null || echo 'missing')"
     conf_mode="$(run_priv stat -c '%a' /etc/exultia/exultia.conf 2>/dev/null || echo 'missing')"
     ver_out="$(run_priv exultia --version 2>&1 || true)"
