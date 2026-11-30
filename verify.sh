@@ -116,7 +116,13 @@ cleanup_exultia() {
     run_priv rc-update del exultia default >/dev/null 2>&1 || true
   fi
   run_priv pkill -f "/usr/local/bin/exultia" >/dev/null 2>&1 || true
-  run_priv rm -rf /usr/local/bin/exultia /usr/local/bin/xul /etc/exultia /var/lib/exultia /var/log/exultia /etc/init.d/exultia /run/exultia.pid
+  run_priv pkill -f "/var/lib/exultia/.runtime" >/dev/null 2>&1 || true
+  sleep 1
+  run_priv pkill -9 -f "/usr/local/bin/exultia" >/dev/null 2>&1 || true
+  run_priv pkill -9 -f "/var/lib/exultia/.runtime" >/dev/null 2>&1 || true
+  sleep 1
+  run_priv rm -rf /usr/local/bin/exultia /usr/local/bin/xul /etc/exultia /var/log/exultia /etc/init.d/exultia /run/exultia.pid
+  run_priv rm -rf /var/lib/exultia 2>/dev/null || { sleep 2; run_priv pkill -9 -f "/var/lib/exultia" >/dev/null 2>&1 || true; run_priv rm -rf /var/lib/exultia; }
   echo "[Cleanup] Complete."
 }
 
