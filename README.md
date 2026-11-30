@@ -2,32 +2,71 @@
 
 [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
-An auditable, self-contained verification harness for skeptical security and infrastructure engineers evaluating [Exultia](https://exultia.tech) across all **4 vetted Linux distributions**: **Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9 / RHEL**, and **Alpine Linux 3.21**.
+An auditable, self-contained evaluation and verification harness for skeptical security and infrastructure engineers testing [Exultia](https://exultia.tech) across all **4 vetted Linux distributions**: **Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9 / RHEL**, and **Alpine Linux 3.21**.
 
-Rather than trusting a vendor dashboard or canned output, every check runs against the live `https://exultia.tech` feeds and verifies results with independent OS tools (`python3-cryptography`, `sha256sum`, `sshd -T`, `nft`, `dpkg-query` / `rpm` / `apk`, and `sysctl`).
+Rather than asking you to trust a vendor dashboard or canned output, every check runs against live `https://exultia.tech` feeds and verifies results using independent OS tools (`python3-cryptography`, `sha256sum`, `sshd -T`, `nft`, `dpkg-query` / `rpm` / `apk`, and `sysctl`).
+
+> **New to Exultia?** Start with **Stage 0** or **Stage 1** below, or read the detailed walkthrough in [**`EVALUATION.md`**](EVALUATION.md) and the [**Exultia Wiki Evaluation Roadmap**](https://exultia.tech/wiki).
 
 ---
 
-## Quick Start — Pick Your Path
+## Choose Your Evaluation Stage (Stages 0 → 4)
 
-### 1. 60-Second Check on Any Naked Linux Host (1 Command, Non-Destructive)
+| Stage | Time | Host Impact | Best For | Entrypoint |
+| :--- | :--- | :--- | :--- | :--- |
+| **Stage 0: Zero-Install Signature Audit** | ~30s | **None** (no root, no binary) | Auditing Ed25519 feed signatures, 1-byte tamper rejection & abstentions | `python3 verify-provenance.py` |
+| **Stage 1: 60s Non-Destructive Host Check** | ~60s | Read-only dry-runs + optional `--cleanup` | Checking binary provenance, service, drift audit & attestation on a Linux host | `verify.sh --quick --cleanup` |
+| **Stage 2: Independent 9-Gate Proof** | 2–5m | GitHub Actions, local container, or disposable VM (auto-restores) | Black-box proof across 250 random live compromises on all 4 distros | `./verify.sh --container all` / `sudo ./verify.sh --full` |
+| **Stage 3: Corporate Network Pilot** | ~15m | Staging host behind egress proxy / custom CA | Testing `--proxy`, `--no-proxy`, `--ca-cert`, internal LLMs & telemetry boundaries | `verify.sh --proxy ... --ca-cert ...` |
+| **Stage 4: Reading Results & Fleet Rollout** | Ongoing | Rings `0 → 1 → 2` + maintenance windows | Interpreting `VERIFICATION_SUMMARY.md` / `evidence/` & staging rollout | [`EVALUATION.md`](EVALUATION.md) |
 
-Runs safely on any fresh Ubuntu, Debian, Rocky/RHEL, or Alpine host (`curl` + `ca-certificates` only; zero config changes left behind when `--cleanup` is used):
+---
+
+## Stage 0 — Zero-Install Cryptographic & API Audit (~30s, No Root)
+
+Inspect live feed cryptography and fail-closed safety guarantees from any workstation without installing any Exultia binary or requiring root:
 
 ```bash
-# Install, verify provenance + live Vantage feed + dry-runs + signed attestation:
-curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh
+# Run standalone zero-Exultia-code Ed25519 + 1-byte tamper + abstention check
+curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
+python3 verify-provenance.py
 
-# Same verification, automatically uninstalling Exultia when finished:
-curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh -s -- --cleanup
-
-# Corporate proxy & custom root CA environments:
-curl -fsSL --proxy http://proxy.corp.internal:3128 --cacert /path/to/corp-root-ca.pem \
-  https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | \
-  sudo sh -s -- --proxy http://proxy.corp.internal:3128 --ca-cert /path/to/corp-root-ca.pem
+# Inspect Exultia's Ed25519 provenance public key & 115-scenario adversarial corpus (115/115)
+curl -fsSL https://exultia.tech/api/provenance/key | jq .
+curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
 ```
 
-You can also configure these permanently in `/etc/exultia/exultia.conf` (`[network]` `proxy = ...`, `no_proxy = ...`, `ca_bundle = ...`) or pass `--proxy`, `--no-proxy`, and `--ca-cert` to any `exultia` / `xul` command.
+**What this proves:**
+- Every live Vantage feed item passes canonical SHA-256 + Ed25519 verification via OS `python3-cryptography`.
+- Mutating a single byte of any feed digest fails verification immediately.
+- Retired `/api/argent/feed` returns HTTP `410 Gone`.
+- `CVE-2026-136158` (Valkey JSON) returns `ABSTAIN-*` fail-closed metadata instead of substituting an unrelated OS package such as `redis-server`.
+
+---
+
+## Stage 1 — 60-Second Non-Destructive Host Check (`verify.sh --quick`)
+
+Runs safely on any fresh **Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9 / RHEL**, or **Alpine Linux 3.21** host using only `curl` and `ca-certificates`:
+
+```bash
+# Install, run 7 safe checks (provenance + Vantage search + dry-runs + attestation):
+curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh
+
+# Same 7 checks, then automatically uninstall Exultia binary, config, state & service:
+curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh -s -- --cleanup
+
+# Remove Exultia later without running checks:
+curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh -s -- --uninstall
+```
+
+**The 7 non-destructive checks in `--quick`:**
+1. Fail-closed binary install (`0700 root:root` `/usr/local/bin/exultia` + `xul` symlink) with release SHA-256 and Ed25519 SLSA Build Level 2 DSSE provenance verification.
+2. Daemon service (`systemd` or `OpenRC`) and `0600` `/etc/exultia/exultia.conf` validation.
+3. Live Vantage feed query (`exultia search openssl`) including `[UNSUPPORTED]` / `[INSUFFICIENT_EVIDENCE]` abstentions.
+4. Read-only SOX/PCI configuration drift audit (`exultia drift audit --json`).
+5. Vendor-native OS update dry-run (`exultia patch --vendor --dry-run`).
+6. Live daemon sync & single-cycle dry-run (`exultia sync --dry-run` & `exultia run --once --dry-run`).
+7. Hash-chained `remediation_eventlog.jsonl` & Ed25519 host attestation verification (`exultia attest --json`).
 
 <details>
 <summary>Prefer not to pipe a script to <code>sh</code>? Expand for the manual copy-paste commands</summary>
@@ -73,7 +112,9 @@ sudo systemctl daemon-reload 2>/dev/null || true
 
 ---
 
-### 2. Zero-Server Cloud Proof (GitHub Actions — All 4 Distros)
+## Stage 2 — Independent 9-Gate Black-Box Proof (All 4 Distros)
+
+### Path 2A: Zero-Server Cloud Proof (GitHub Actions — All 4 Distros)
 
 Test Exultia on GitHub-hosted runners with zero local infrastructure:
 
@@ -81,15 +122,11 @@ Test Exultia on GitHub-hosted runners with zero local infrastructure:
 2. Open your fork's **Actions** tab and enable workflows if prompted.
 3. Select **Independent Exultia Verification Suite** → **Run workflow**.
 
-The workflow tests **Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9**, and **Alpine Linux 3.21** across all **9 gates** and uploads plain-English summaries alongside raw JSON/CLI evidence artifacts (`exultia-verification-evidence` and `exultia-verification-evidence-<distro>`).
+The workflow tests **Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9**, and **Alpine Linux 3.21** across all **9 gates** and uploads plain-English summaries (`VERIFICATION_SUMMARY.md`) alongside raw JSON/CLI evidence artifacts (`exultia-verification-evidence` and `exultia-verification-evidence-<distro>`).
 
 > *(Optional)* Leave `EXULTIA_OPERATOR_KEY` unset to verify public Vantage endpoints, or add a scoped Personal Access Token (`exultia_pat_...` from `https://exultia.tech/account?tab=tokens`) as an Actions repository secret named `EXULTIA_OPERATOR_KEY`.
 
----
-
-### 3. Full 9-Gate Black-Box Stress Test Locally (Docker/Podman or Disposable VM)
-
-**Using Docker or Podman (zero changes to your host OS):**
+### Path 2B: Local Docker/Podman Containers (Zero Host OS Changes)
 
 ```bash
 git clone --depth=1 https://github.com/exultia-tech/demo.git && cd demo
@@ -99,30 +136,56 @@ git clone --depth=1 https://github.com/exultia-tech/demo.git && cd demo
 ./verify.sh --container all
 ```
 
-**On a disposable Linux VM (auto-installs independent OS audit tools for Ubuntu, Debian, Rocky, or Alpine):**
+### Path 2C: Full 9-Gate Stress Test on a Disposable Linux VM
 
-> **Note:** Gates 3, 4, 7, and 9 intentionally inject and restore live `sshd`, kernel `nftables`, and `/proc/sys` `sysctl` misconfigurations to prove real remediation.
+> **Safety Note:** Gates 3, 4, 7, and 9 intentionally inject and restore live `sshd`, kernel `nftables`, and `/proc/sys` `sysctl` misconfigurations plus package downgrades to prove real remediation. Run `--full` only on a disposable test VM (SSH key access is preserved and backups restore automatically on exit).
 
 ```bash
 git clone --depth=1 https://github.com/exultia-tech/demo.git && cd demo
 sudo ./verify.sh --full
+
+# Run a single gate (e.g. Gate 1 read-only or Gate 9 with reproducible seed/count):
+sudo ./verify.sh --full --gate 1
+COMPROMISE_SAMPLE_COUNT=50 COMPROMISE_SEED=42 sudo bash scripts/verify-exultia.sh --gate 9
+
+# Interactive Compromise Mode (break disposable VM first, inspect EXPOSED scorecard, fix manually):
+sudo python3 scripts/verify-compromise-250.py --count 250 --confirm-test-host --keep-compromised
+sudo exultia drift fix && sudo exultia patch --all --force --feed-url file:///tmp/exultia-compromise-250-feed.json --os all
 ```
 
 ---
 
-### 4. Verify Signatures Before Installing Anything
+## Stage 3 — Corporate Proxy, Custom Root CA & Privacy-Safe Pilot
 
-Inspect feed cryptography and validation results from any terminal without installing any Exultia binary:
+For proxied corporate egress or TLS-inspecting internal CAs, pass `--proxy`, `--no-proxy`, and `--ca-cert` (PEM, DER, or cert directory — merged atop system CAs while keeping TLS verification and hostname checking active):
 
 ```bash
-# Run standalone zero-Exultia-code Ed25519 + 1-byte tamper + abstention check
-curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
-python3 verify-provenance.py
-
-# Inspect Exultia's Ed25519 provenance public key & 115-scenario adversarial corpus (115/115)
-curl -fsSL https://exultia.tech/api/provenance/key | jq .
-curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
+# Quick check or full install behind a corporate proxy and custom root CA:
+curl -fsSL --proxy http://proxy.corp.internal:3128 --cacert /etc/ssl/certs/corp-root.pem \
+  https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | \
+  sudo sh -s -- --proxy http://proxy.corp.internal:3128 \
+    --no-proxy "localhost,127.0.0.1,.corp.internal" \
+    --ca-cert /etc/ssl/certs/corp-root.pem
 ```
+
+- **Linux Persistence:** `install.sh` writes settings automatically to `/etc/exultia/exultia.conf` (`[network]`: `proxy`, `no_proxy`, `ca_bundle`) and `/etc/exultia/env` (`0600`, loaded via `EnvironmentFile=-/etc/exultia/env` in `systemd` and sourced in OpenRC).
+- **CLI Overrides:** Every `exultia` / `xul` invocation supports `--proxy`, `--no-proxy`, and `--ca-cert` (`--ca-bundle` / `--cacert`).
+- **Windows Server (`install.ps1`):** Set `$env:EXULTIA_PROXY`, `$env:EXULTIA_NO_PROXY`, and `$env:EXULTIA_CA_BUNDLE` before running `irm https://exultia.tech/install.ps1 | iex`.
+- **Self-Healing Governance & Privacy:** `[neural_self_heal]` supports `ai_self_heal_mode = off | manual | auto` and internal OpenAI-compatible/Ollama/vLLM/LiteLLM endpoints (`ai_endpoint_url`). Local `/var/lib/exultia/audit.jsonl` (`0600`) records every outcome (`SKIPPED_OFF`, `SKIPPED_MANUAL`, `DECLINED`, `FAILED`, repaired); hosted relay telemetry retains only narrow allowlisted structural fields (30-day retention; zero IPs, user IDs, paths, raw commands, or stderr). See [`EVALUATION.md`](EVALUATION.md#stage-3--corporate-network-pilot) for full details.
+
+---
+
+## Stage 4 — Interpreting Your Evidence Bundle & Moving to Production
+
+After any 9-gate run, inspect:
+- `evidence/VERIFICATION_SUMMARY.md` — Plain-English summary of each gate, host counts, and abstentions.
+- `evidence/gate1_provenance.json` through `evidence/gate9_compromise_250.json` — Raw per-gate JSON and before/after OS probe outputs.
+
+**Key honest evaluation guarantees:**
+- **Host-Relevant Filtering in Gate 9 (No `N/A` Padding):** Sampling `COMPROMISE_SAMPLE_COUNT=250` checks **250/250 Ed25519 signatures**, then tests controls and packages actually present on that host (typically **~17–60 confirmed fixes + 27/27 independent OS probes** per distro). Uninstalled software reports `NOT_APPLICABLE`, unpinned packages cannot claim `REMEDIATION_VERIFIED` (`unpinnedFalseVerified == []`), and `PENDING_REBOOT` / `UNSUPPORTED` states are reported explicitly.
+- **Attestation Scope:** Software SHA-256 hash-chained `remediation_eventlog.jsonl` + Ed25519 host key works across all Linux hosts and containers; hardware TPM 2.0 PCR 16 extension (`tpm_pcr_extend = true`) is opt-in where hardware TPM 2.0 exists.
+
+When ready for **Stage 4 (Rings 0 → 1 → 2 Fleet Rollout)**, see [`EVALUATION.md`](EVALUATION.md#stage-4--interpreting-evidence--moving-to-production) and the [Exultia User Guide](https://exultia.tech/wiki).
 
 ---
 
@@ -144,7 +207,8 @@ curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, pas
 
 ## Repository Contents
 
-- [`verify.sh`](verify.sh) — Single POSIX entrypoint supporting `--quick` (non-destructive 60s check), `--cleanup`, `--full` (9-gate VM run), and `--container <ubuntu|debian|rocky|alpine|all>`
+- [`EVALUATION.md`](EVALUATION.md) — Detailed evaluator walkthrough (Stages 0–4), Gate 9 honesty guide, corporate proxy/CA troubleshooting & Ring 0→1→2 rollout checklist
+- [`verify.sh`](verify.sh) — Single POSIX entrypoint supporting `--quick` (non-destructive 60s check), `--cleanup`, `--uninstall`, `--proxy`, `--no-proxy`, `--ca-cert`, `--full` (9-gate VM run), and `--container <ubuntu|debian|rocky|alpine|all>`
 - [`scripts/verify-exultia.sh`](scripts/verify-exultia.sh) — Auditable 9-gate Bash verification runner across Ubuntu, Debian, Rocky/RHEL, and Alpine
 - [`scripts/verify-provenance.py`](scripts/verify-provenance.py) — Standalone zero-Exultia-code Python 3 Ed25519 + canonical SHA-256 + tamper + abstention verifier (Gate 1)
 - [`scripts/verify-gate3-vantage.py`](scripts/verify-gate3-vantage.py) — Random Vantage runtime-guard selector & `EXPOSED -> FIXED -> RESTORED` rollback verifier (Gate 3)

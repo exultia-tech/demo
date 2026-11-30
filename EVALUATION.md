@@ -1,0 +1,138 @@
+# Exultia Step-by-Step Evaluation Guide (Stages 0 → 4)
+
+This guide explains **exactly what each evaluation stage checks, what it modifies (or leaves untouched), how to interpret the results honestly, and how to progress from a safe read-only audit to a proxied corporate pilot and staged fleet rollout**.
+
+- **Supported Vetted Linux Distributions:** Ubuntu 24.04, Debian 12, Rocky Linux 9 / RHEL, Alpine Linux 3.21
+- **Live Platform Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
+- **Verification Harness Source:** [`https://github.com/exultia-tech/demo`](https://github.com/exultia-tech/demo)
+
+---
+
+## Quick Decision Matrix
+
+| Stage | Goal | Privileges Needed | System Changes | Time |
+| :--- | :--- | :--- | :--- | :--- |
+| **Stage 0** | Prove live feed Ed25519 signatures, 1-byte tamper rejection & fail-closed abstentions | Unprivileged user | **None** (no install) | ~30s |
+| **Stage 1** | Validate live binary install, service setup, dry-run patching & attestation on a real host | `sudo` / `root` | Dry-runs only; optional `--cleanup` removes everything | ~60s |
+| **Stage 2** | Run full 9-gate black-box stress test across 250 random live Vantage items | GitHub Actions, Docker/Podman, or disposable VM `root` | Injects & auto-restores OS misconfigs / package downgrades inside test target | 2–5m |
+| **Stage 3** | Pilot behind corporate proxy / TLS-inspecting custom root CA & verify self-heal privacy | `sudo` / `root` on staging host | Persists `[network]` + `/etc/exultia/env` (`0600`), tests `[neural_self_heal]` | ~15m |
+| **Stage 4** | Interpret evidence bundle & promote across Rings `0 → 1 → 2` | Fleet ops / config mgmt | Controlled rollout with maintenance windows & snapshots | Ongoing |
+
+---
+
+## Stage 0 — Zero-Install Cryptographic & API Audit
+
+Use Stage 0 if you want hard cryptographic evidence before installing any binary or running `sudo`:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
+python3 verify-provenance.py
+
+curl -fsSL https://exultia.tech/api/provenance/key | jq .
+curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
+```
+
+**What this proves without Exultia code:**
+1. Uses your OS `python3-cryptography` library and Exultia's public Ed25519 key (`/api/provenance/key`) to verify every item in `/api/patches/feed`.
+2. Flips 1 byte in a signed digest and confirms verification fails cleanly.
+3. Confirms retired `/api/argent/feed` returns HTTP `410 Gone` so clients cannot fall back to unmaintained endpoints.
+4. Confirms `CVE-2026-136158` (Valkey JSON) carries `ABSTAIN-*` metadata rather than substituting an unrelated OS package such as `redis-server`.
+5. Shows live corpus pass status (`115/115` scenarios) at `/api/validation/corpus`.
+
+---
+
+## Stage 1 — 60-Second Non-Destructive Host Check (`verify.sh --quick`)
+
+Run on any test or evaluation Linux machine (`curl` + `ca-certificates` only):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh -s -- --cleanup
+```
+
+*(Omit `--cleanup` to keep Exultia installed after the check, or run `verify.sh --uninstall` anytime to cleanly remove binaries, symlinks, `/etc/exultia`, `/var/lib/exultia`, `/var/log/exultia`, and the `systemd`/`OpenRC` service.)*
+
+**Anatomy of all 7 `--quick` checks:**
+1. **Fail-Closed Binary Install:** Runs `install.sh` with SHA-256 (`SHA256SUMS.txt`) and SLSA Build Level 2 DSSE Ed25519 attestation checks enabled, asserting `0700 root:root` permissions on `/usr/local/bin/exultia` and `/usr/local/bin/xul`.
+2. **Service & Config Isolation:** Confirms `0600` `/etc/exultia/exultia.conf` and active `systemd` (`exultia.service`) or `OpenRC` daemon supervision.
+3. **Live Vantage Feed & Abstentions:** Queries `exultia search openssl` and verifies fail-closed `[UNSUPPORTED]` / `[INSUFFICIENT_EVIDENCE]` markers remain transparent.
+4. **Read-Only Drift Audit:** Executes `exultia drift audit --json` with zero mutations.
+5. **Vendor-Native Dry-Run:** Executes `exultia patch --vendor --dry-run` (`apt`, `dnf`, or `apk`).
+6. **Sync & Daemon Cycle Dry-Run:** Executes `exultia sync --dry-run` and `exultia run --once --dry-run`.
+7. **Signed Event Log & Host Attestation:** Verifies hash-chained `/var/lib/exultia/remediation_eventlog.jsonl` and Ed25519 `exultia attest --json`.
+
+---
+
+## Stage 2 — Independent 9-Gate Black-Box Proof
+
+Choose whichever execution environment fits your workflow:
+
+1. **GitHub Actions (Zero Local Infra):** Fork [`exultia-tech/demo`](https://github.com/exultia-tech/demo) → **Actions** → **Independent Exultia Verification Suite** → **Run workflow**. Runs Gates 1–9 on Ubuntu 24.04, Debian 12, Rocky 9, and Alpine 3.21 runners and uploads `VERIFICATION_SUMMARY.md` + `evidence/` JSON artifacts.
+2. **Docker / Podman Containers (Zero Host OS Changes):**
+   ```bash
+   git clone --depth=1 https://github.com/exultia-tech/demo.git && cd demo
+   ./verify.sh --container all   # or ubuntu | debian | rocky | alpine
+   ```
+3. **Disposable Linux VM (Full Root Harness):**
+   ```bash
+   sudo ./verify.sh --full
+   ```
+   - **Targeted Gate:** `sudo ./verify.sh --full --gate 5` (or `--gate 1`..`9`)
+   - **Reproducible Seed / Smaller Sample:** `COMPROMISE_SAMPLE_COUNT=50 COMPROMISE_SEED=42 sudo bash scripts/verify-exultia.sh --gate 9`
+   - **Interactive Inspection Mode:**
+     ```bash
+     sudo python3 scripts/verify-compromise-250.py --count 250 --confirm-test-host --keep-compromised
+     # Inspect EXPOSED OS controls yourself, then trigger Exultia manually:
+     sudo exultia drift fix && sudo exultia patch --all --force --feed-url file:///tmp/exultia-compromise-250-feed.json --os all
+     ```
+
+---
+
+## Stage 3 — Corporate Network Pilot
+
+### Outbound HTTP/HTTPS Proxy & Custom Corporate Root CA
+
+If your evaluation host sits behind a corporate egress proxy or TLS inspection appliance:
+
+```bash
+curl -fsSL --proxy http://proxy.corp.internal:3128 --cacert /etc/ssl/certs/corp-root.pem \
+  https://exultia.tech/install.sh | \
+  sudo sh -s -- --proxy http://proxy.corp.internal:3128 \
+    --no-proxy "localhost,127.0.0.1,.corp.internal" \
+    --ca-cert /etc/ssl/certs/corp-root.pem
+```
+
+- **Supported CA formats:** PEM files, DER certificates, or OpenSSL hash certificate directories (`--ca-cert` / `--ca-bundle` / `--cacert`). Custom CAs are merged on top of the OS CA bundle while keeping `CERT_REQUIRED` and `check_hostname=True` strictly enabled.
+- **Persistence:** `install.sh` writes `[network]` (`proxy`, `no_proxy`, `ca_bundle`) into `/etc/exultia/exultia.conf` (`0600`) and exports proxy/CA env vars into `/etc/exultia/env` (`0600`), automatically loaded by `systemd` (`EnvironmentFile=-/etc/exultia/env`) and OpenRC.
+- **Windows Server (`install.ps1`):** Set `$env:EXULTIA_PROXY`, `$env:EXULTIA_NO_PROXY`, and `$env:EXULTIA_CA_BUNDLE` before running `irm https://exultia.tech/install.ps1 | iex` (validates custom CAs via strict `X509Chain`).
+- **Self-Hosted Web Console:** Set `NODE_EXTRA_CA_CERTS=/path/to/corp-root.pem` in Next.js runtime env for outbound TLS requests.
+
+### Self-Healing Governance & Privacy Verification
+
+Configure `[neural_self_heal]` in `/etc/exultia/exultia.conf`:
+
+- `ai_self_heal_mode = off`: Strictly deterministic local execution; zero outbound AI requests.
+- `ai_self_heal_mode = manual` *(default)*: Interactive `[y/N]` prompt displaying the redacted payload before relay.
+- `ai_self_heal_mode = auto`: Unattended redacted self-repair within allowed safety rules.
+- **Corporate Internal LLM:** Point `ai_endpoint_url`, `ai_model_name`, and `ai_api_key` at your internal OpenAI v1, Ollama, vLLM, or LiteLLM gateway so traffic never leaves your network.
+- **Inspect Local Outcomes:** Every remediation and self-heal decision (`SKIPPED_OFF`, `SKIPPED_MANUAL`, `DECLINED`, `DECLINED_EXEC`, `FAILED`, `UNCHANGED`, repaired) is written locally to `/var/lib/exultia/audit.jsonl` (`0600`).
+- **Hosted Relay Privacy Scope:** Hostnames, IPs, usernames, filesystem paths, and secrets are masked client-side prior to transmission. Server-side `self_heal_events` retention (30 days) stores only narrow allowlisted structural fields (`os_distro`, `package_manager`, `action_type`, `exit_code`, base `command_binary`, 16-hex `signature_hash`, `engine`, `status`, `fix_category`, `auth_tier`, `custom_endpoint`, `latency_ms`) — never client IPs, user IDs, emails, paths, raw commands, or stderr.
+
+---
+
+## Stage 4 — Interpreting Evidence & Moving to Production
+
+### How to Read `evidence/VERIFICATION_SUMMARY.md` & Gate 9 JSON
+
+1. **Why Gate 9 fixes ~17–60 items out of 250 sampled:** Gate 9 samples `250` random items from the live Vantage feed and verifies **250/250 Ed25519 signatures**, then filters to controls and packages actually relevant to and installed on that specific host (typically ~49–60 fixes on Ubuntu 24.04 depending on installed packages, ~20 on Debian 12 / Rocky 9, ~17 on minimal Alpine 3.21, plus 27/27 independent OS probes). Exultia never pads uninstalled packages as `FIXED`.
+2. **Outcome Integrity:**
+   - Absent software reports `NOT_APPLICABLE`.
+   - Unpinned packages are barred from claiming `REMEDIATION_VERIFIED` (`unpinnedFalseVerified == []`).
+   - Kernel/service restarts requiring a reboot report `PENDING_REBOOT`.
+   - Mismatched or unsafe targets fail closed as `UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`.
+3. **Attestation Scope:** Software SHA-256 hash-chained `remediation_eventlog.jsonl` + Ed25519 host key works identically across VMs, bare metal, and containers. Hardware TPM 2.0 PCR 16 extension (`tpm_pcr_extend = true`) is strictly opt-in where physical/vTPM 2.0 hardware is present.
+
+### Progressive Ring Rollout Checklist (Rings 0 → 1 → 2)
+
+1. **Ring 0 (Canary Hosts):** Set `ring = 0`, `auto_patch_non_reboot = true`, `vendor_native_updates = true`, `disruptive_auto_reboot = false`. Test with `sudo xul run --once --dry-run` and `sudo xul status --audit`.
+2. **Ring 1 (Staging & Maintenance Windows):** Configure `off_peak_window = 02:00-05:00`, `deferred_windows = Sat 01:00-05:00, Sun 01:00-05:00`, optional `pre_patch_hook` / `post_patch_hook`, and `drain_grace_seconds = 15` before enabling `disruptive_auto_reboot = true`.
+3. **Ring 2 (Production Fleet):** Distribute your validated `/etc/exultia/exultia.conf`, collect CycloneDX CBOM exports (`sudo xul status --cbom`), verify periodic `sudo xul attest --json`, and retain instant atomic rollback (`sudo xul rollback <CVE-ID>`) via `/var/lib/exultia/snapshots/`.
