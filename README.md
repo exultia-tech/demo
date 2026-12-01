@@ -31,9 +31,10 @@ Inspect live feed cryptography and fail-closed safety guarantees from any workst
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
 python3 verify-provenance.py
 
-# Inspect Exultia's Ed25519 provenance public key & 115-scenario adversarial corpus (115/115)
+# Inspect Exultia's Ed25519 provenance public key, 115-scenario corpus, & 78-control Industry-Standard drift baseline
 curl -fsSL https://exultia.tech/api/provenance/key | jq .
 curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
+curl -fsSL https://exultia.tech/api/compliance/drift-baseline | jq '.summary'
 ```
 
 **What this proves:**
@@ -63,7 +64,7 @@ curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | 
 1. Fail-closed binary install (`0700 root:root` `/usr/local/bin/exultia` + `xul` symlink) with release SHA-256 and Ed25519 SLSA Build Level 2 DSSE provenance verification.
 2. Daemon service (`systemd` or `OpenRC`) and `0600` `/etc/exultia/exultia.conf` validation.
 3. Live Vantage feed query (`exultia search openssl`) including `[UNSUPPORTED]` / `[INSUFFICIENT_EVIDENCE]` abstentions.
-4. Read-only SOX/PCI configuration drift audit (`exultia drift audit --json`).
+4. Read-only SOX/PCI & 78-control Industry-Standard (`STD-001`..`STD-078`) configuration drift audits (`exultia drift audit --json` & `--compliance-mode industry_standard --full-report`).
 5. Vendor-native OS update dry-run (`exultia patch --vendor --dry-run`).
 6. Live daemon sync & single-cycle dry-run (`exultia sync --dry-run` & `exultia run --once --dry-run`).
 7. Hash-chained `remediation_eventlog.jsonl` & Ed25519 host attestation verification (`exultia attest --json`).
@@ -90,8 +91,9 @@ sudo exultia patch --cve CVE-2024-6387
 sudo sshd -T 2>/dev/null | grep -i logingracetime
 sudo exultia rollback CVE-2024-6387
 
-# 5. Read-only configuration drift audit
+# 5. Read-only configuration drift audits (SOX/PCI + 78-control Industry-Standard baseline)
 sudo exultia drift audit --json
+sudo exultia drift audit --compliance-mode industry_standard --full-report --json | jq 'length'
 
 # 6. Live vendor-native dry-run, daemon sync dry-run, and single-cycle dry-run
 sudo exultia patch --vendor --dry-run
@@ -199,7 +201,7 @@ When ready for **Stage 4 (Rings 0 → 1 → 2 Fleet Rollout)**, see [`EVALUATION
 | **4** | Live Vantage kernel network guard mitigates safely without breaking traffic | `exultia patch --cve CVE-2026-98432` & `rollback` | Inspects live `nft list table ip exultia_cve_2026_98432`, verifies normal TCP loopback handshake passes, and confirms table removal after rollback. |
 | **5** | Daemon native OS vendor-update engine upgrades a real vulnerable package | `exultia patch --vendor` | Downgrades/prepares a real host package across distro package managers (`apt`/`dpkg-query`, `dnf`/`rpm`, `apk`) and proves vendor upgrade succeeds via native package queries. |
 | **6** | Semantic gate fails closed instead of substituting wrong OS packages | `exultia patch --cve CVE-2026-136158` | Asserts non-zero exit code and confirms `redis-server` is **not** installed via `dpkg-query` / `rpm` / `apk`. |
-| **7** | SOX/PCI drift detection & reconciliation | `exultia drift audit --json` & `drift fix` | Injects `PermitRootLogin yes` and `net.ipv4.tcp_syncookies = 0`; verifies independent enforcement via `sshd -T` and `sysctl -n`. |
+| **7** | SOX/PCI & 78-control Industry-Standard drift detection & reconciliation (`AUTO`/`GATED`/`REVIEW`) | `exultia drift audit --json`, `drift fix`, & `--compliance-mode industry_standard` | Injects `PermitRootLogin yes`, `net.ipv4.tcp_syncookies = 0`, world-writable files (`STD-045` `AUTO`), gated SSH (`STD-034` `GATED` block vs `--approve-gated`), and broad sudo rules (`STD-031` `REVIEW_REQUIRED` non-mutation); audits all 78 `STD-001`..`STD-078` controls and verifies `sshd -T`/`sysctl`/`stat`. |
 | **8** | Autonomous daemon dry-run, exploit/non-breakage gates & signed log | `exultia sync --dry-run`, `test --behavioral --json`, `attest --json` | Asserts all behavioral gates pass, hash-chained `remediation_eventlog` is intact, and host attestation carries an Ed25519 signature. |
 | **9** | 250-item random live Vantage feed compromise, autonomous fix & clean restore | `exultia drift fix` & `patch --all --force` over 250 sampled items | Samples 250 live Vantage items (verifying Ed25519 on every item), injects real OS misconfigurations, proves every check is `EXPOSED` before and `FIXED` afterward via independent OS probes, confirms `unpinnedFalseVerified == []`, reconciles `audit.jsonl`, and restores baseline. |
 

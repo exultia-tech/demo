@@ -14,7 +14,7 @@ CA_BUNDLE_PATH="${EXULTIA_CA_BUNDLE:-${EXULTIA_CA_CERT:-${EXULTIA_SERVER_CA_CERT
 
 usage() {
   cat <<'EOF'
-Exultia Verification Runner
+Exultia Verification Runne
 
 Usage:
   curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh
@@ -30,7 +30,7 @@ Modes:
                            1. Install + SHA-256 + Ed25519 SLSA provenance check
                            2. Service & config verification (systemd / OpenRC / daemon)
                            3. Live Vantage feed search & abstention check
-                           4. Read-only SOX/PCI drift audit
+                           4. Read-only SOX/PCI & 78-control Industry-Standard drift audit
                            5. Vendor-native update dry-run (--vendor --dry-run)
                            6. Live daemon sync & single-cycle dry-run
                            7. Hash-chained event log & Ed25519 attestation check
@@ -43,7 +43,7 @@ Modes:
                          (recommended on a disposable Linux VM; mutates/restores OS controls)
   --container <target>   Run the full 9-gate suite inside a clean privileged Docker/Podman
                          container (ubuntu, debian, rocky, alpine, or all)
-  --gate <N|all>         Run a specific gate (1-9) when using --full or --container
+  --gate <N|all>         Run a specific gate (1-9) when using --full or --containe
   -h, --help             Show this help message
 EOF
 }
@@ -280,15 +280,17 @@ run_quick() {
     mark_fail "exultia search openssl returned unexpected output"
   fi
 
-  # 4. Read-only SOX/PCI drift audit
+  # 4. Read-only SOX/PCI & 78-control Industry-Standard drift audit
   echo ""
-  echo "--- [4/7] Running read-only SOX/PCI drift audit ---"
+  echo "--- [4/7] Running read-only SOX/PCI & 78-control canonical drift audits ---"
   drift_out="$(run_priv exultia drift audit --json 2>&1 || true)"
   printf '%s\n' "$drift_out" | head -n 12
-  if printf '%s' "$drift_out" | grep -q '\[' && printf '%s' "$drift_out" | grep -q '\]'; then
-    mark_pass "Drift audit JSON returned cleanly"
+  canonical_out="$(run_priv exultia drift audit --compliance-mode industry_standard --full-report --json 2>&1 || true)"
+  if printf '%s' "$drift_out" | grep -q '\[' && printf '%s' "$drift_out" | grep -q '\]' && \
+     printf '%s' "$canonical_out" | grep -q '"STD-001"' && printf '%s' "$canonical_out" | grep -q '"STD-078"'; then
+    mark_pass "SOX/PCI & 78-control Industry-Standard drift audit JSON returned cleanly"
   else
-    mark_fail "exultia drift audit --json failed"
+    mark_fail "exultia drift audit --json or --compliance-mode industry_standard failed"
   fi
 
   # 5. Vendor-native OS update dry-run

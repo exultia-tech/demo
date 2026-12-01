@@ -30,6 +30,7 @@ python3 verify-provenance.py
 
 curl -fsSL https://exultia.tech/api/provenance/key | jq .
 curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
+curl -fsSL https://exultia.tech/api/compliance/drift-baseline | jq '.summary'
 ```
 
 **What this proves without Exultia code:**
@@ -55,7 +56,7 @@ curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | 
 1. **Fail-Closed Binary Install:** Runs `install.sh` with SHA-256 (`SHA256SUMS.txt`) and SLSA Build Level 2 DSSE Ed25519 attestation checks enabled, asserting `0700 root:root` permissions on `/usr/local/bin/exultia` and `/usr/local/bin/xul`.
 2. **Service & Config Isolation:** Confirms `0600` `/etc/exultia/exultia.conf` and active `systemd` (`exultia.service`) or `OpenRC` daemon supervision.
 3. **Live Vantage Feed & Abstentions:** Queries `exultia search openssl` and verifies fail-closed `[UNSUPPORTED]` / `[INSUFFICIENT_EVIDENCE]` markers remain transparent.
-4. **Read-Only Drift Audit:** Executes `exultia drift audit --json` with zero mutations.
+4. **Read-Only Drift Audits:** Executes `exultia drift audit --json` and `exultia drift audit --compliance-mode industry_standard --full-report --json` (all 78 canonical controls `STD-001`..`STD-078`) with zero mutations.
 5. **Vendor-Native Dry-Run:** Executes `exultia patch --vendor --dry-run` (`apt`, `dnf`, or `apk`).
 6. **Sync & Daemon Cycle Dry-Run:** Executes `exultia sync --dry-run` and `exultia run --once --dry-run`.
 7. **Signed Event Log & Host Attestation:** Verifies hash-chained `/var/lib/exultia/remediation_eventlog.jsonl` and Ed25519 `exultia attest --json`.

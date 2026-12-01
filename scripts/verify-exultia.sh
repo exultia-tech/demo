@@ -476,9 +476,17 @@ gate_6() {
 }
 
 gate_7() {
-  log_gate "GATE 7: SOX/PCI configuration drift injection, detection, and auto-repair"
+  log_gate "GATE 7: SOX/PCI & 78-control Industry-Standard drift detection and remediation"
+
+  cleanup_gate7_canonical() {
+    run_priv rm -rf /tmp/exultia-gate7-std045 /tmp/exultia-gate7-policy.json /etc/sudoers.d/99-exultia-gate7-review /etc/ssh/sshd_config.d/99-exultia-drift.conf 2>/dev/null || true
+    run_priv exultia --config "$EVAL_CONF" drift fix >/dev/null 2>&1 || true
+  }
+  trap cleanup_gate7_canonical RETURN EXIT
+
+  # Part A: Baseline SOX/PCI configuration drift injection, detection, and auto-repair
   # Ensure /etc/ssh/sshd_config starts clean with Include first and host keys exist
-  run_priv mkdir -p /run/sshd /etc/ssh/sshd_config.d /etc/sysctl.d /etc/security
+  run_priv mkdir -p /run/sshd /etc/ssh/sshd_config.d /etc/sysctl.d /etc/security /etc/sudoers.d
   if ! ls /etc/ssh/ssh_host_*_key >/dev/null 2>&1 && command -v ssh-keygen >/dev/null 2>&1; then
     run_priv ssh-keygen -A >/dev/null 2>&1 || true
   fi
@@ -512,7 +520,99 @@ EOF
 
   run_priv exultia --config "$EVAL_CONF" drift audit --json | tee "$EVIDENCE_DIR/gate7_drift_after.json"
   jq -e 'length == 0' "$EVIDENCE_DIR/gate7_drift_after.json" >/dev/null
-  echo "[PASS] Gate 7 verified SOX/PCI drift detection, auto-reconciliation, and OS-level enforcement"
+  echo "[PASS] Gate 7A verified SOX/PCI drift detection, auto-reconciliation, and OS-level enforcement"
+
+  # Part B: 78-Control Industry-Standard Drift Baseline (STD-001..STD-078) & Automation Contract (AUTO/GATED/REVIEW)
+  echo "--- [7B] Verifying live /api/compliance/drift-baseline (78 controls & policy template) ---"
+  curl -fsSL "https://exultia.tech/api/compliance/drift-baseline" -o "$EVIDENCE_DIR/gate7_canonical_78_api.json"
+  jq -e '.summary.totalControls == 78 and .summary.byAutomationLevel.AUTO == 5 and .summary.byAutomationLevel.GATED == 60 and .summary.byAutomationLevel.REVIEW == 13 and (.controls | length) == 78' \
+    "$EVIDENCE_DIR/gate7_canonical_78_api.json" >/dev/null
+
+  curl -fsSL "https://exultia.tech/api/compliance/drift-baseline?format=policy-template" -o "$EVIDENCE_DIR/gate7_canonical_policy_template.json"
+  jq -e '.password_policy.min_length == 14 and (.supported_operating_systems | length) == 0' \
+    "$EVIDENCE_DIR/gate7_canonical_policy_template.json" >/dev/null
+
+  echo "--- [7B] Running full 78-control canonical audit (--compliance-mode industry_standard --full-report) ---"
+  run_priv exultia --config "$EVAL_CONF" drift audit --compliance-mode industry_standard --full-report --json \
+    > "$EVIDENCE_DIR/gate7_canonical_78_audit.json"
+  python3 - "$EVIDENCE_DIR/gate7_canonical_78_audit.json" <<'PY'
+import collections, json, sys
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+assert isinstance(data, list) and len(data) == 78, f"Expected 78 canonical evaluations, got {len(data)}"
+expected_ids = [f"STD-{i:03d}" for i in range(1, 79)]
+actual_ids = [item.get("controlId") for item in data]
+assert actual_ids == expected_ids, f"Control ID mismatch: missing={set(expected_ids)-set(actual_ids)}"
+allowed_states = {"COMPLIANT", "DRIFT", "UNKNOWN", "NOT_APPLICABLE", "REMEDIATED", "ROLLBACK_REQUIRED", "REVIEW_REQUIRED"}
+for item in data:
+    assert item.get("state") in allowed_states, f"Invalid state in {item}"
+counts = dict(collections.Counter(item.get("state") for item in data))
+print(f"[PASS] Canonical 78-control audit summary: {counts}")
+PY
+
+  # 1. AUTO control (STD-045): clears world-write bit idempotently without --approve-gated
+  echo "--- [7B] Testing AUTO enforcement (STD-045: world-writable in-scope file) ---"
+  run_priv mkdir -p /tmp/exultia-gate7-std045
+  run_priv sh -c 'printf "# gate7 auto test\n" > /tmp/exultia-gate7-std045/world_writable.conf && chmod 0666 /tmp/exultia-gate7-std045/world_writable.conf'
+  run_priv tee /tmp/exultia-gate7-policy.json >/dev/null <<'EOF'
+{
+  "file_protection": {
+    "in_scope_paths": ["/tmp/exultia-gate7-std045"]
+  }
+}
+EOF
+  run_priv exultia --config "$EVAL_CONF" drift fix \
+    --compliance-mode industry_standard \
+    --policy-file /tmp/exultia-gate7-policy.json \
+    --control STD-045 \
+    --json > "$EVIDENCE_DIR/gate7_canonical_auto_std045.json"
+  jq -e 'length == 1 and .[0].controlId == "STD-045" and .[0].automationLevel == "AUTO" and .[0].state == "REMEDIATED"' \
+    "$EVIDENCE_DIR/gate7_canonical_auto_std045.json" >/dev/null
+  local std045_mode
+  std045_mode="$(run_priv stat -c '%a' /tmp/exultia-gate7-std045/world_writable.conf)"
+  test "$((8#${std045_mode} & 002))" -eq 0
+
+  # 2. GATED control (STD-034): blocks without --approve-gated, enforces & verifies sshd -T with --approve-gated
+  echo "--- [7B] Testing GATED enforcement gate & approval (STD-034: PermitRootLogin) ---"
+  run_priv rm -f /etc/ssh/sshd_config.d/00-exultia-drift.conf
+  run_priv tee /etc/ssh/sshd_config.d/99-exultia-drift.conf >/dev/null <<'EOF'
+PermitRootLogin yes
+EOF
+  run_priv exultia --config "$EVAL_CONF" drift fix \
+    --compliance-mode industry_standard \
+    --control STD-034 \
+    --json > "$EVIDENCE_DIR/gate7_canonical_gated_blocked_std034.json"
+  jq -e 'length == 1 and .[0].controlId == "STD-034" and .[0].automationLevel == "GATED" and .[0].state == "DRIFT" and .[0].gateStatus == "BLOCKED"' \
+    "$EVIDENCE_DIR/gate7_canonical_gated_blocked_std034.json" >/dev/null
+  grep -qi '^permitrootlogin yes$' <<< "$(run_priv sshd -T)"
+
+  run_priv exultia --config "$EVAL_CONF" drift fix \
+    --compliance-mode industry_standard \
+    --control STD-034 \
+    --approve-gated \
+    --json > "$EVIDENCE_DIR/gate7_canonical_gated_approved_std034.json"
+  jq -e 'length == 1 and .[0].controlId == "STD-034" and .[0].automationLevel == "GATED" and .[0].state == "REMEDIATED"' \
+    "$EVIDENCE_DIR/gate7_canonical_gated_approved_std034.json" >/dev/null
+  run_priv sshd -t
+  grep -qi '^permitrootlogin no$' <<< "$(run_priv sshd -T)"
+
+  # 3. REVIEW control (STD-031): opens reviewRequest even with --approve-gated without mutating sudoers rule
+  echo "--- [7B] Testing REVIEW non-mutation guarantee (STD-031: broad sudo grant) ---"
+  run_priv tee /etc/sudoers.d/99-exultia-gate7-review >/dev/null <<'EOF'
+nobody ALL=(ALL) NOPASSWD: ALL
+EOF
+  run_priv chmod 0440 /etc/sudoers.d/99-exultia-gate7-review
+  run_priv exultia --config "$EVAL_CONF" drift fix \
+    --compliance-mode industry_standard \
+    --control STD-031 \
+    --approve-gated \
+    --json > "$EVIDENCE_DIR/gate7_canonical_review_std031.json"
+  jq -e 'length == 1 and .[0].controlId == "STD-031" and .[0].automationLevel == "REVIEW" and .[0].state == "REVIEW_REQUIRED" and .[0].reviewRequest != null' \
+    "$EVIDENCE_DIR/gate7_canonical_review_std031.json" >/dev/null
+  run_priv grep -q '^nobody ALL=(ALL) NOPASSWD: ALL$' /etc/sudoers.d/99-exultia-gate7-review
+
+  cleanup_gate7_canonical
+  trap - RETURN EXIT
+  echo "[PASS] Gate 7 verified SOX/PCI drift + 78-control canonical baseline (AUTO/GATED/REVIEW)"
 }
 
 gate_8() {

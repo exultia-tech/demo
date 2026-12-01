@@ -28,7 +28,7 @@ GATE_TITLES = [
     ("4", "Kernel Netfilter Guard"),
     ("5", "Real Native Package Upgrade"),
     ("6", "Negative Abstention"),
-    ("7", "SOX/PCI Drift Repair"),
+    ("7", "SOX/PCI & 78-Control Drift Repair"),
     ("8", "Daemon Sync, Behavioral Gates & Attestation"),
     ("9", "250 Host-Relevant Confirmed Fixes"),
 ]
@@ -108,7 +108,10 @@ def _infer_outcome_from_evidence(gate_id: str, ev: Path) -> str:
     if gate_id == "7":
         bef = _read_json(ev / "gate7_drift_before.json")
         aft = _read_json(ev / "gate7_drift_after.json")
+        c78 = _read_json(ev / "gate7_canonical_78_audit.json")
         if isinstance(bef, list) and len(bef) > 0 and isinstance(aft, list) and len(aft) == 0:
+            if c78 is not None and not (isinstance(c78, list) and len(c78) == 78):
+                return "failure"
             return "success"
         return "not_run" if (bef is None and aft is None) else "failure"
     if gate_id == "8":
@@ -327,16 +330,35 @@ def build_summary(
     )
 
     # Gate 7
+    g7_c78 = _read_json(evidence_dir / "gate7_canonical_78_audit.json")
+    g7_auto = _read_json(evidence_dir / "gate7_canonical_auto_std045.json")
+    g7_blk = _read_json(evidence_dir / "gate7_canonical_gated_blocked_std034.json")
+    g7_app = _read_json(evidence_dir / "gate7_canonical_gated_approved_std034.json")
+    g7_rev = _read_json(evidence_dir / "gate7_canonical_review_std031.json")
     if isinstance(g7_bef, list):
         cats = collections.Counter(str(x.get("category") or "CONTROL") for x in g7_bef if isinstance(x, dict))
         cat_str = ", ".join(f"{cnt} {k}" for k, cnt in sorted(cats.items()))
         aft_len = len(g7_aft) if isinstance(g7_aft, list) else "?"
         g7_desc = f"Detected `{len(g7_bef)}/{len(g7_bef)}` drifted controls ({cat_str}), repaired all via `exultia drift fix`, passed `sshd -T`/`sysctl`, re-audited to `{aft_len}` violations"
+        if isinstance(g7_c78, list) and len(g7_c78) == 78:
+            c_counts = collections.Counter(str(x.get("state") or "UNKNOWN") for x in g7_c78 if isinstance(x, dict))
+            auto_ok = isinstance(g7_auto, list) and len(g7_auto) > 0 and g7_auto[0].get("state") == "REMEDIATED"
+            gated_ok = (
+                isinstance(g7_blk, list) and len(g7_blk) > 0 and g7_blk[0].get("gateStatus") == "BLOCKED"
+                and isinstance(g7_app, list) and len(g7_app) > 0 and g7_app[0].get("state") == "REMEDIATED"
+            )
+            rev_ok = isinstance(g7_rev, list) and len(g7_rev) > 0 and g7_rev[0].get("state") == "REVIEW_REQUIRED"
+            g7_desc += (
+                f"; audited `{len(g7_c78)}` Industry-Standard controls (`STD-001`..`STD-078`: "
+                f"{c_counts.get('COMPLIANT', 0)} `COMPLIANT`, {c_counts.get('DRIFT', 0)} `DRIFT`, "
+                f"{c_counts.get('UNKNOWN', 0)} `UNKNOWN`, {c_counts.get('REVIEW_REQUIRED', 0)} `REVIEW_REQUIRED`, {c_counts.get('NOT_APPLICABLE', 0)} `N/A`), "
+                f"and proved `AUTO`={auto_ok} (`STD-045`), `GATED`={gated_ok} (`STD-034`), `REVIEW`={rev_ok} (`STD-031`)"
+            )
     else:
         g7_desc = "Not executed or evidence missing."
     lines.append(
-        f"| **7. SOX/PCI Drift Repair** | **{_outcome_badge(resolved_outcomes['7'])}** | "
-        f"Injected real SSH/sysctl misconfigurations, audited, auto-repaired, and re-audited | {g7_desc} |"
+        f"| **7. SOX/PCI & 78-Control Drift Repair** | **{_outcome_badge(resolved_outcomes['7'])}** | "
+        f"Injected real SSH/sysctl/sudoers/file misconfigurations, audited SOX/PCI + 78 canonical controls (`AUTO`/`GATED`/`REVIEW`), repaired, re-audited | {g7_desc} |"
     )
 
     # Gate 8

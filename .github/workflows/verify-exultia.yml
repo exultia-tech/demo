@@ -67,7 +67,7 @@ jobs:
         id: gate6
         run: bash scripts/verify-exultia.sh --gate 6
 
-      - name: "Gate 7: SOX/PCI configuration drift injection, detection & auto-repair"
+      - name: "Gate 7: SOX/PCI & 78-control Industry-Standard drift detection & remediation"
         id: gate7
         run: bash scripts/verify-exultia.sh --gate 7
 
