@@ -379,17 +379,19 @@ def build_summary(
     g8_desc = "; ".join(g8_parts) if g8_parts else "Not executed or evidence missing."
     lines.append(
         f"| **8. Daemon Sync, Behavioral Gates & Attestation** | **{_outcome_badge(resolved_outcomes['8'])}** | "
-        f"`exultia sync --dry-run` (250-item feed), `test --behavioral`, signed `attest` | {g8_desc} |"
+        f"`exultia sync --dry-run`, `test --behavioral`, signed `attest` | {g8_desc} |"
     )
 
     # Gate 9
+    is_demo_g9 = bool(g9.get("demoMode")) if isinstance(g9, dict) else False
     if g9:
         confirmed_cnt = g9.get("confirmedFixesCount")
         if confirmed_cnt is None:
             sb_tmp = (reconciled.get("statusBreakdown") or {}) if isinstance(reconciled, dict) else {}
             confirmed_cnt = int(sb_tmp.get("MITIGATED", 0) or 0) + int(sb_tmp.get("REMEDIATION_VERIFIED", 0) or 0)
+        sel_label = "random demo subset" if is_demo_g9 else f"seed={g9.get('seed')}"
         g9_desc = (
-            f"Filtered live {eff_distro} feed to host-relevant items and executed `{g9.get('sampledCount', 0)}` fixes (`seed={g9.get('seed')}`): "
+            f"Filtered {'demo' if is_demo_g9 else 'live'} {eff_distro} feed to host-relevant items and executed `{g9.get('sampledCount', 0)}` fixes ({sel_label}): "
             f"`{confirmed_cnt}/{g9.get('sampledCount', 0)}` confirmed fixed (`MITIGATED` + `REMEDIATION_VERIFIED`), "
             f"flipped `{g9.get('independentFixedAfter', 0)}/{g9.get('independentExposedBefore', 0)}` injected host/compliance controls EXPOSED -> FIXED in `{g9.get('fixElapsedSeconds', '?')}s`, "
             f"verified `{g9.get('ed25519VerifiedCount', 0)}/{g9.get('sampledCount', 0)}` Ed25519 signatures; "
@@ -397,10 +399,10 @@ def build_summary(
         )
     else:
         g9_desc = "Not executed or evidence missing."
-    g9_target_cnt = g9.get("sampledCount", 250) if isinstance(g9, dict) else 250
+    g9_target_cnt = g9.get("sampledCount", 10 if is_demo_g9 else 250) if isinstance(g9, dict) else 10
     lines.append(
         f"| **9. {g9_target_cnt} Host-Relevant Confirmed Fixes** | **{_outcome_badge(resolved_outcomes['9'])}** | "
-        f"Filtered live Vantage {eff_distro} feed to host-applicable items, compromised controls, ran auto-fix, re-probed | {g9_desc} |"
+        f"Filtered {'demo' if is_demo_g9 else 'live'} Vantage {eff_distro} feed to host-applicable items, compromised controls, ran auto-fix, re-probed | {g9_desc} |"
     )
 
     # Section 3: Gate 9 Breakdown
@@ -509,6 +511,15 @@ def build_summary(
                 + (" and deterministic kernel `PENDING_REBOOT` promotion is verified in Gate 8 (`GATE-06-PENDING-REBOOT-RECONCILIATION`)." if has_g8_reboot_gate else ".")
             )
             limit_idx += 1
+
+    if g9 and g9.get("demoMode"):
+        lines.append(
+            f"{limit_idx}. **Unauthenticated Demo Evaluation Subset:** This run executed without an onboarded account license, so it evaluated a **limited, totally random subset** "
+            f"(`{g9.get('sampledCount', 0)}` items from a 30-day lagged historical demo feed) and restored the host afterward. "
+            f"To secure production hosts with live advisories, sign up for a **Free Community account** (100 live API calls/day) or **14-day Enterprise Free Trial** at "
+            f"https://exultia.tech/register and onboard your Personal Access Token (`exultia_pat_*`)."
+        )
+        limit_idx += 1
 
     if limit_idx == 1:
         lines.append("1. **Standard CI VM Environment:** Verification reflects the OS image, installed package set, and network feeds available at run time.")

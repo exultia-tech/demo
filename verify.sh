@@ -340,6 +340,14 @@ run_quick() {
   echo "=============================================================================="
   echo "  Exultia Quick Validation Summary: PASS=$pass_count FAIL=$fail_count"
   echo "=============================================================================="
+  echo ""
+  echo "Next Step — Protect Real Systems:"
+  echo "  This demo runner only evaluates a limited random subset / dry-run and does not secure production hosts."
+  echo "  Sign up for a Free Community account (100 live API calls/day) or 14-day Enterprise Free Trial:"
+  echo "    https://exultia.tech/register"
+  echo "  Create a Personal Access Token under Account -> API & Tokens and bind your host:"
+  echo "    sudo xul status --set operator_token=\"exultia_pat_...\""
+  echo ""
   [ "$fail_count" -eq 0 ]
 }
 
@@ -433,7 +441,7 @@ run_one_container() {
   "$rt" run --rm --privileged \
     -v "$repo_dir:/workspace" \
     -w /workspace \
-    -e "COMPROMISE_SAMPLE_COUNT=${COMPROMISE_SAMPLE_COUNT:-250}" \
+    -e "COMPROMISE_SAMPLE_COUNT=${COMPROMISE_SAMPLE_COUNT:-}" \
     -e "COMPROMISE_SEED=${COMPROMISE_SEED:-}" \
     -e "EXULTIA_OPERATOR_KEY=${EXULTIA_OPERATOR_KEY:-}" \
     -e "DISTRO_SLUG=$slug" \

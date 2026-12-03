@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       compromise_count:
-        description: "Random live feed items to sample and test in Gate 9"
+        description: "Random feed items to sample in Gate 9 (demo mode max 10; licensed mode default 250)"
         required: false
-        default: "250"
+        default: ""
       compromise_seed:
         description: "Optional PRNG seed for reproducible Gate 9 sampling"
         required: false
@@ -28,7 +28,7 @@ jobs:
     runs-on: ${{ fromJSON(github.repository == 'exultia-tech/demo' && '["self-hosted", "linux", "x64", "exultia-demo"]' || '"ubuntu-24.04"') }}
     timeout-minutes: 20
     env:
-      COMPROMISE_SAMPLE_COUNT: ${{ github.event.inputs.compromise_count || '250' }}
+      COMPROMISE_SAMPLE_COUNT: ${{ github.event.inputs.compromise_count || '' }}
       COMPROMISE_SEED: ${{ github.event.inputs.compromise_seed || '' }}
       EXULTIA_OPERATOR_KEY: ${{ secrets.EXULTIA_OPERATOR_KEY }}
       EVIDENCE_DIR: ${{ github.workspace }}/evidence
@@ -75,7 +75,7 @@ jobs:
         id: gate8
         run: bash scripts/verify-exultia.sh --gate 8
 
-      - name: "Gate 9: 250 host-relevant confirmed fixes (zero N/A padding)"
+      - name: "Gate 9: Host-relevant random subset remediation (zero N/A padding)"
         id: gate9
         run: bash scripts/verify-exultia.sh --gate 9
 
@@ -153,7 +153,7 @@ jobs:
       - name: Run 9-gate black-box verification in ${{ matrix.image }} container
         id: distro_run
         env:
-          COMPROMISE_SAMPLE_COUNT: ${{ github.event.inputs.compromise_count || '250' }}
+          COMPROMISE_SAMPLE_COUNT: ${{ github.event.inputs.compromise_count || '' }}
           COMPROMISE_SEED: ${{ github.event.inputs.compromise_seed || '' }}
           EXULTIA_OPERATOR_KEY: ${{ secrets.EXULTIA_OPERATOR_KEY }}
           DISTRO_SLUG: ${{ matrix.slug }}

@@ -29,13 +29,23 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 EVIDENCE_DIR="${EVIDENCE_DIR:-$REPO_ROOT/evidence}"
 VANTAGE_CVE="${VANTAGE_CVE:-}"
 EVAL_CONF="/etc/exultia/eval.conf"
-SYNC_FEED_LIMIT="${SYNC_FEED_LIMIT:-250}"
-COMPROMISE_SAMPLE_COUNT="${COMPROMISE_SAMPLE_COUNT:-250}"
 COMPROMISE_SEED="${COMPROMISE_SEED:-}"
 if [ -n "${EXULTIA_OPERATOR_KEY:-}" ]; then
+  DEMO_MODE=0
   VANTAGE_FEED_URL="${EXULTIA_VANTAGE_FEED_URL:-https://exultia.tech/api/patches/feed}"
+  SYNC_FEED_LIMIT="${SYNC_FEED_LIMIT:-250}"
+  COMPROMISE_SAMPLE_COUNT="${COMPROMISE_SAMPLE_COUNT:-250}"
 else
+  DEMO_MODE=1
   VANTAGE_FEED_URL="${EXULTIA_VANTAGE_FEED_URL:-https://exultia.tech/api/demo/patches/feed}"
+  SYNC_FEED_LIMIT="${SYNC_FEED_LIMIT:-25}"
+  if [ "$SYNC_FEED_LIMIT" -gt 25 ] 2>/dev/null; then
+    SYNC_FEED_LIMIT=25
+  fi
+  COMPROMISE_SAMPLE_COUNT="${COMPROMISE_SAMPLE_COUNT:-10}"
+  if [ "$COMPROMISE_SAMPLE_COUNT" -gt 10 ] 2>/dev/null; then
+    COMPROMISE_SAMPLE_COUNT=10
+  fi
 fi
 
 detect_host_distro() {
@@ -661,9 +671,15 @@ PY
 }
 
 gate_9() {
-  log_gate "GATE 9: ${COMPROMISE_SAMPLE_COUNT} host-relevant confirmed fixes (zero N/A padding)"
+  if [ "$DEMO_MODE" -eq 1 ]; then
+    log_gate "GATE 9: Demo random subset remediation (up to ${COMPROMISE_SAMPLE_COUNT} randomly chosen items)"
+    echo "[Demo Mode] Unauthenticated demo runs remediate a limited, totally random subset from the 30-day lagged demo feed and always restore the host."
+    echo "[Demo Mode] To protect real hosts (Free Community tier within daily quota, or Enterprise unlimited), sign up at https://exultia.tech/register and onboard your Personal Access Token."
+  else
+    log_gate "GATE 9: ${COMPROMISE_SAMPLE_COUNT} host-relevant confirmed fixes (zero N/A padding)"
+  fi
   local seed_args=()
-  if [ -n "$COMPROMISE_SEED" ]; then
+  if [ "$DEMO_MODE" -eq 0 ] && [ -n "$COMPROMISE_SEED" ]; then
     seed_args=(--seed "$COMPROMISE_SEED")
   fi
   run_priv env EXULTIA_OPERATOR_KEY="${EXULTIA_OPERATOR_KEY:-}" python3 "$SCRIPT_DIR/verify-compromise-250.py" \

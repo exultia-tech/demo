@@ -433,7 +433,8 @@ def main() -> int:
     ev_dir.mkdir(parents=True, exist_ok=True)
 
     family, feed_os, distro_label = detect_host_distro()
-    feed_doc = fetch_json(f"{BASE_URL}{PATCH_FEED_PATH}?os={feed_os}&limit=5000")
+    feed_limit = 5000 if OPERATOR_KEY else 25
+    feed_doc = fetch_json(f"{BASE_URL}{PATCH_FEED_PATH}?os={feed_os}&limit={feed_limit}")
     patches = list(feed_doc.get("patches") or [])
     chosen = select_vantage_target(patches, explicit_cve=args.cve)
     chosen_id = str(chosen.get("cveId") or chosen.get("id") or "").strip()

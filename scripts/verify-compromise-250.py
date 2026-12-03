@@ -31,6 +31,7 @@ import json
 import os
 import random
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -46,6 +47,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 BASE_URL = "https://exultia.tech"
 USER_AGENT = "Independent-Exultia-Auditor/1.0"
 OPERATOR_KEY = os.environ.get("EXULTIA_OPERATOR_KEY", "").strip()
+IS_DEMO_MODE = not bool(OPERATOR_KEY)
+DEMO_MAX_REMEDIATION_ITEMS = 10
+DEMO_FEED_SUBSET_LIMIT = 25
 PATCH_FEED_PATH = (
     os.environ.get("EXULTIA_FEED_PATH", "").strip()
     or ("/api/patches/feed" if OPERATOR_KEY else "/api/demo/patches/feed")
@@ -298,13 +302,18 @@ def _is_runtime_guard_applicable(item: Dict[str, Any], installed_os_pkgs: Set[st
 def sample_feed_items(
     all_items: List[Dict[str, Any]],
     count: int,
-    seed: int,
+    seed: Optional[int],
     *,
     family: str = "ubuntu",
     codename: str = "",
+    demo_mode: bool = False,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, int], Dict[str, int]]:
-    """Select ONLY host-relevant items expected to yield real confirmed fixes (no N/A, no ABSTAIN, no PENDING_REBOOT)."""
-    rng = random.Random(seed)
+    """Select ONLY host-relevant items expected to yield real confirmed fixes (no N/A, no ABSTAIN, no PENDING_REBOOT).
+
+    In unauthenticated demo mode, selection uses cryptographic OS randomness (`secrets.SystemRandom`)
+    over a capped random subset rather than a reproducible seed.
+    """
+    rng: Any = secrets.SystemRandom() if (demo_mode or seed is None) else random.Random(seed)
     deduped: List[Dict[str, Any]] = []
     seen_keys = set()
     for item in all_items:
@@ -480,10 +489,41 @@ def sample_feed_items(
             added += 1
         return added
 
-    n_rt = _take(tier_runtime, target_total)
-    n_os = _take(tier_os_pinned, target_total - len(selected))
-    n_app = _take(tier_app_pinned, target_total - len(selected))
-    n_chg = _take(tier_os_changelog, target_total - len(selected))
+    if demo_mode:
+        # Demo mode: pick at most 1 random runtime guard so independent OS checks run,
+        # then draw the remaining slots totally randomly across ALL eligible host-relevant items.
+        n_rt = _take(tier_runtime, min(1, target_total))
+        remaining_tagged: List[Tuple[str, Dict[str, Any]]] = (
+            [("rt", x) for x in tier_runtime[1:]]
+            + [("os", x) for x in tier_os_pinned]
+            + [("app", x) for x in tier_app_pinned]
+            + [("chg", x) for x in tier_os_changelog]
+        )
+        rng.shuffle(remaining_tagged)
+        n_os = 0
+        n_app = 0
+        n_chg = 0
+        for tag, it in remaining_tagged:
+            if len(selected) >= target_total:
+                break
+            ik = item_keys(it)
+            if ik in selected_ids:
+                continue
+            selected_ids.add(ik)
+            selected.append(it)
+            if tag == "rt":
+                n_rt += 1
+            elif tag == "os":
+                n_os += 1
+            elif tag == "app":
+                n_app += 1
+            else:
+                n_chg += 1
+    else:
+        n_rt = _take(tier_runtime, target_total)
+        n_os = _take(tier_os_pinned, target_total - len(selected))
+        n_app = _take(tier_app_pinned, target_total - len(selected))
+        n_chg = _take(tier_os_changelog, target_total - len(selected))
 
     rng.shuffle(selected)
     counts = {
@@ -1181,13 +1221,19 @@ def reconcile_250_audit(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Independent 250-item random feed compromise & auto-fix verifier.")
-    parser.add_argument("--count", type=int, default=250, help="Number of random live feed items to sample (default: 250).")
-    parser.add_argument("--seed", type=int, default=None, help="Optional PRNG seed for deterministic sampling.")
+    default_count = DEMO_MAX_REMEDIATION_ITEMS if IS_DEMO_MODE else 250
+    parser = argparse.ArgumentParser(description="Independent random feed compromise & auto-fix verifier.")
+    parser.add_argument(
+        "--count",
+        type=int,
+        default=default_count,
+        help=f"Number of random feed items to remediate (demo max: {DEMO_MAX_REMEDIATION_ITEMS}; licensed default: 250).",
+    )
+    parser.add_argument("--seed", type=int, default=None, help="Optional PRNG seed (licensed mode only; ignored in unauthenticated demo mode).")
     parser.add_argument("--out", default="", help="Optional JSON report path.")
     parser.add_argument("--confirm-test-host", action="store_true", help="Required opt-in confirming this is a disposable test/staging VM.")
     parser.add_argument("--keep-compromised", action="store_true", help="Leave host compromised without running Exultia fix or cleanup.")
-    parser.add_argument("--no-restore", action="store_true", help="Skip restoring original baseline files after verification passes.")
+    parser.add_argument("--no-restore", action="store_true", help="Skip restoring original baseline files after verification passes (licensed mode only).")
     parser.add_argument("--exultia-bin", default="/usr/local/bin/exultia", help="Path to Exultia binary.")
     args = parser.parse_args()
 
@@ -1201,9 +1247,36 @@ def main() -> int:
         sys.stderr.write(f"[ERROR] Exultia binary not found at {args.exultia_bin}. Run Gate 2 first.\n")
         return 2
 
+    if IS_DEMO_MODE and args.no_restore:
+        sys.stderr.write(
+            "[ERROR] --no-restore is disabled in unauthenticated Demo Mode (demo runs always restore the host).\n"
+            "        To protect real systems, sign up for a Free Community account or 14-day Enterprise Free Trial at\n"
+            "        https://exultia.tech/register and onboard your Personal Access Token (EXULTIA_OPERATOR_KEY).\n"
+        )
+        return 2
+
+    effective_count = max(1, int(args.count))
+    if IS_DEMO_MODE:
+        if effective_count > DEMO_MAX_REMEDIATION_ITEMS:
+            print(
+                f"[Demo Mode] Capping unauthenticated remediation subset from {effective_count} -> {DEMO_MAX_REMEDIATION_ITEMS} "
+                "(randomly selected from the 30-day lagged demo feed)."
+            )
+            effective_count = DEMO_MAX_REMEDIATION_ITEMS
+        if args.seed is not None:
+            print("[Demo Mode] Ignoring --seed; unauthenticated demo runs always use cryptographic OS randomness.")
+        print(
+            "[Demo Mode] Evaluating a limited random subset only. To secure real systems (Free Community tier within daily quota\n"
+            "            or Enterprise unlimited), sign up at https://exultia.tech/register and onboard your Personal Access Token."
+        )
+
     family, codename, feed_os = _detect_host_distro()
-    seed = int(args.seed) if args.seed is not None else int.from_bytes(os.urandom(4), "big")
-    print(f"[Gate 9] Fetching live Vantage {feed_os} feed for {family}:{codename or 'default'} (seed={seed}, target_count={args.count})...")
+    seed: Optional[int] = None if IS_DEMO_MODE else (int(args.seed) if args.seed is not None else int.from_bytes(os.urandom(4), "big"))
+    feed_limit_q = str(DEMO_FEED_SUBSET_LIMIT) if IS_DEMO_MODE else "all"
+    print(
+        f"[Gate 9] Fetching {'demo' if IS_DEMO_MODE else 'live'} Vantage {feed_os} feed for {family}:{codename or 'default'} "
+        f"(mode={'demo-random-subset' if IS_DEMO_MODE else f'licensed-seed={seed}'}, target_count={effective_count})..."
+    )
 
     key_doc = get_json(f"{BASE_URL}/api/provenance/key")
     pub_hex = str(key_doc.get("publicKeyHex") or "").strip().lower()
@@ -1211,9 +1284,16 @@ def main() -> int:
         raise AssertionError(f"Invalid publicKeyHex from /api/provenance/key: {pub_hex!r}")
     pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_hex))
 
-    vantage_doc = get_json(f"{BASE_URL}{PATCH_FEED_PATH}?os={feed_os}&limit=all")
+    vantage_doc = get_json(f"{BASE_URL}{PATCH_FEED_PATH}?os={feed_os}&limit={feed_limit_q}")
     combined_pool = list(vantage_doc.get("patches") or [])
-    sampled, strata_counts, host_filter_stats = sample_feed_items(combined_pool, count=args.count, seed=seed, family=family, codename=codename)
+    sampled, strata_counts, host_filter_stats = sample_feed_items(
+        combined_pool,
+        count=effective_count,
+        seed=seed,
+        family=family,
+        codename=codename,
+        demo_mode=IS_DEMO_MODE,
+    )
 
     for p in sampled:
         verify_patch_ed25519(pub, p)
@@ -1319,9 +1399,11 @@ def main() -> int:
 
         report: Dict[str, Any] = {
             "status": "FAIL" if failure_reasons else "PASS",
+            "demoMode": IS_DEMO_MODE,
+            "selectionMode": "cryptographic-random" if IS_DEMO_MODE else "seeded-random",
             "hostDistro": f"{family}:{codename}" if codename else family,
             "seed": seed,
-            "requestedCount": args.count,
+            "requestedCount": effective_count,
             "sampledCount": len(sampled),
             "confirmedFixesCount": confirmed_fixes,
             "hostRelevantAvailableCount": host_filter_stats["hostRelevantAvailableCount"],

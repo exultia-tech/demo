@@ -7,6 +7,8 @@ An auditable, self-contained evaluation and verification harness for skeptical s
 Rather than asking you to trust a vendor dashboard or canned output, every check runs against live `https://exultia.tech` feeds and verifies results using independent OS tools (`python3-cryptography`, `sha256sum`, `sshd -T`, `nft`, `dpkg-query` / `rpm` / `apk`, and `sysctl`).
 
 > **New to Exultia?** Start with **Stage 0** or **Stage 1** below, or read the detailed walkthrough in [**`EVALUATION.md`**](EVALUATION.md) and the [**Exultia Wiki Evaluation Roadmap**](https://exultia.tech/wiki).
+>
+> **Demo Scope vs. Securing Real Systems:** Unauthenticated demo runs use `/api/demo/patches/feed` (a 30-day lagged historical feed that returns a **totally random limited subset** of up to 25 advisories per request, with Gate 9 remediating at most 10 randomly chosen items and always restoring the host afterward). To protect real systems with live advisories, sign up at [**exultia.tech/register**](https://exultia.tech/register) (Free Community tier within daily quota or 14-day Enterprise Free Trial) and onboard your Personal Access Token (`exultia_pat_*`) via `sudo xul status --set operator_token="<YOUR_PAT>"` (or `EXULTIA_OPERATOR_KEY` for licensed CI verification).
 
 ---
 
@@ -16,7 +18,7 @@ Rather than asking you to trust a vendor dashboard or canned output, every check
 | :--- | :--- | :--- | :--- | :--- |
 | **Stage 0: Zero-Install Signature Audit** | ~30s | **None** (no root, no binary) | Auditing Ed25519 feed signatures, 1-byte tamper rejection & abstentions | `python3 verify-provenance.py` |
 | **Stage 1: 60s Non-Destructive Host Check** | ~60s | Read-only dry-runs + optional `--cleanup` | Checking binary provenance, service, drift audit & attestation on a Linux host | `verify.sh --quick --cleanup` |
-| **Stage 2: Independent 9-Gate Proof** | 2–5m | GitHub Actions, local container, or disposable VM (auto-restores) | Black-box proof across 250 random live compromises on all 4 distros | `./verify.sh --container all` / `sudo ./verify.sh --full` |
+| **Stage 2: Independent 9-Gate Proof** | 2–5m | GitHub Actions, local container, or disposable VM (auto-restores) | Black-box proof across a random demo subset (up to 10 items) or full licensed catalog on all 4 distros | `./verify.sh --container all` / `sudo ./verify.sh --full` |
 | **Stage 3: Corporate Network Pilot** | ~15m | Staging host behind egress proxy / custom CA | Testing `--proxy`, `--no-proxy`, `--ca-cert`, internal LLMs & telemetry boundaries | `verify.sh --proxy ... --ca-cert ...` |
 | **Stage 4: Reading Results & Fleet Rollout** | Ongoing | Rings `0 → 1 → 2` + maintenance windows | Interpreting `VERIFICATION_SUMMARY.md` / `evidence/` & staging rollout | [`EVALUATION.md`](EVALUATION.md) |
 
