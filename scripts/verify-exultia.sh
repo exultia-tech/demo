@@ -227,7 +227,7 @@ gate_5() {
   log_gate "GATE 5: Real native ${HOST_OS_PRETTY} security upgrade via --vendor (BEFORE < AFTER)"
 
   if [ "$HOST_OS_FAMILY" = "ubuntu" ] || [ "$HOST_OS_FAMILY" = "debian" ]; then
-    run_priv env DEBIAN_FRONTEND=noninteractive apt-get update -qq
+    run_priv env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 update -qq
 
     local target_pkg="" old_ver="" sec_ver="" cand="" need_downgrade=0
     if [ "$HOST_OS_FAMILY" = "ubuntu" ]; then
@@ -289,14 +289,17 @@ gate_5() {
       exit 1
     fi
 
+    GATE5_RESTORE_PKG="$target_pkg"
     _restore_gate5_pkg() {
-      run_priv env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --only-upgrade "$target_pkg" >/dev/null 2>&1 || true
+      if [ -n "${GATE5_RESTORE_PKG:-}" ]; then
+        run_priv env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 install -y -qq --only-upgrade "$GATE5_RESTORE_PKG" >/dev/null 2>&1 || true
+      fi
     }
     trap _restore_gate5_pkg EXIT
 
     echo "Selected Gate 5 candidate: $target_pkg ($old_ver -> $sec_ver)" | tee "$EVIDENCE_DIR/gate5_native_apt.txt"
     if [ "$need_downgrade" -eq 1 ]; then
-      run_priv env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --allow-downgrades "${target_pkg}=${old_ver}" >/dev/null 2>&1
+      run_priv env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 install -y -qq --allow-downgrades "${target_pkg}=${old_ver}" >/dev/null 2>&1
     fi
     local before_ver after_ver
     before_ver="$(dpkg-query -W -f='${Version}' "$target_pkg")"
