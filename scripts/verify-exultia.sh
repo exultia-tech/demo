@@ -32,6 +32,11 @@ EVAL_CONF="/etc/exultia/eval.conf"
 SYNC_FEED_LIMIT="${SYNC_FEED_LIMIT:-250}"
 COMPROMISE_SAMPLE_COUNT="${COMPROMISE_SAMPLE_COUNT:-250}"
 COMPROMISE_SEED="${COMPROMISE_SEED:-}"
+if [ -n "${EXULTIA_OPERATOR_KEY:-}" ]; then
+  VANTAGE_FEED_URL="${EXULTIA_VANTAGE_FEED_URL:-https://exultia.tech/api/patches/feed}"
+else
+  VANTAGE_FEED_URL="${EXULTIA_VANTAGE_FEED_URL:-https://exultia.tech/api/demo/patches/feed}"
+fi
 
 detect_host_distro() {
   local raw_id="" raw_pretty=""
@@ -134,7 +139,7 @@ ring = 0
 ${EXULTIA_OPERATOR_KEY:+operator_token = $EXULTIA_OPERATOR_KEY}
 
 [feeds]
-vantage_feed_url = https://exultia.tech/api/patches/feed
+vantage_feed_url = ${VANTAGE_FEED_URL}
 
 [patching]
 auto_stage_patches = false
@@ -159,7 +164,7 @@ gate_3() {
   if [ -n "$VANTAGE_CVE" ]; then
     cve_args=(--cve "$VANTAGE_CVE")
   fi
-  run_priv python3 "$SCRIPT_DIR/verify-gate3-vantage.py" \
+  run_priv env EXULTIA_OPERATOR_KEY="${EXULTIA_OPERATOR_KEY:-}" python3 "$SCRIPT_DIR/verify-gate3-vantage.py" \
     --config "$EVAL_CONF" \
     --evidence-dir "$EVIDENCE_DIR" \
     "${cve_args[@]}"
@@ -621,7 +626,7 @@ EOF
 gate_8() {
   log_gate "GATE 8: Daemon sync dry-run, behavioral gates, and signed Ed25519 attestation"
   run_priv exultia --config "$EVAL_CONF" sync \
-    --feed-url "https://exultia.tech/api/patches/feed?os=${HOST_FEED_OS}&limit=${SYNC_FEED_LIMIT}" \
+    --feed-url "${VANTAGE_FEED_URL}?os=${HOST_FEED_OS}&limit=${SYNC_FEED_LIMIT}" \
     --dry-run | tee "$EVIDENCE_DIR/gate8_sync_dry_run.txt"
   grep -q '\[Kinetic Daemon\] Cycle complete\.' "$EVIDENCE_DIR/gate8_sync_dry_run.txt"
 
@@ -661,7 +666,7 @@ gate_9() {
   if [ -n "$COMPROMISE_SEED" ]; then
     seed_args=(--seed "$COMPROMISE_SEED")
   fi
-  run_priv python3 "$SCRIPT_DIR/verify-compromise-250.py" \
+  run_priv env EXULTIA_OPERATOR_KEY="${EXULTIA_OPERATOR_KEY:-}" python3 "$SCRIPT_DIR/verify-compromise-250.py" \
     --count "$COMPROMISE_SAMPLE_COUNT" \
     --confirm-test-host \
     --out "$EVIDENCE_DIR/gate9_compromise_250.json" \

@@ -45,6 +45,11 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 BASE_URL = "https://exultia.tech"
 USER_AGENT = "Independent-Exultia-Auditor/1.0"
+OPERATOR_KEY = os.environ.get("EXULTIA_OPERATOR_KEY", "").strip()
+PATCH_FEED_PATH = (
+    os.environ.get("EXULTIA_FEED_PATH", "").strip()
+    or ("/api/patches/feed" if OPERATOR_KEY else "/api/demo/patches/feed")
+)
 BACKUP_DIR = Path("/tmp/exultia-compromise-backup")
 TEMP_FEED_PATH = Path("/tmp/exultia-compromise-250-feed.json")
 TEMP_EVAL_CONF = Path("/etc/exultia/compromise-eval.conf")
@@ -103,14 +108,17 @@ def run_cmd(argv: List[str], timeout: int = 30) -> subprocess.CompletedProcess[s
 
 
 def get_json(url: str) -> Dict[str, Any]:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json",
-            "Accept-Encoding": "gzip",
-        },
-    )
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+        "Accept-Encoding": "gzip",
+    }
+    if OPERATOR_KEY:
+        if OPERATOR_KEY.startswith("exultia_pat_"):
+            headers["Authorization"] = f"Bearer {OPERATOR_KEY}"
+        else:
+            headers["X-Operator-Key"] = OPERATOR_KEY
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=180) as resp:
         raw = resp.read()
         enc = str(resp.headers.get("Content-Encoding") or "").lower()
@@ -1203,7 +1211,7 @@ def main() -> int:
         raise AssertionError(f"Invalid publicKeyHex from /api/provenance/key: {pub_hex!r}")
     pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_hex))
 
-    vantage_doc = get_json(f"{BASE_URL}/api/patches/feed?os={feed_os}&limit=all")
+    vantage_doc = get_json(f"{BASE_URL}{PATCH_FEED_PATH}?os={feed_os}&limit=all")
     combined_pool = list(vantage_doc.get("patches") or [])
     sampled, strata_counts, host_filter_stats = sample_feed_items(combined_pool, count=args.count, seed=seed, family=family, codename=codename)
 

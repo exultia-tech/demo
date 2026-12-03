@@ -27,6 +27,11 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 BASE_URL = "https://exultia.tech"
 USER_AGENT = "Independent-Exultia-Auditor/1.0"
+OPERATOR_KEY = os.environ.get("EXULTIA_OPERATOR_KEY", "").strip()
+PATCH_FEED_PATH = (
+    os.environ.get("EXULTIA_FEED_PATH", "").strip()
+    or ("/api/patches/feed" if OPERATOR_KEY else "/api/demo/patches/feed")
+)
 
 REVERSIBLE_VANTAGE_RULES = frozenset({
     "EXPR-OPENSSH-SSHD-DROPIN",
@@ -45,14 +50,17 @@ def run_cmd(argv: List[str], timeout: int = 60) -> subprocess.CompletedProcess[s
 
 
 def fetch_json(url: str) -> Dict[str, Any]:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json",
-            "Accept-Encoding": "gzip",
-        },
-    )
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+        "Accept-Encoding": "gzip",
+    }
+    if OPERATOR_KEY:
+        if OPERATOR_KEY.startswith("exultia_pat_"):
+            headers["Authorization"] = f"Bearer {OPERATOR_KEY}"
+        else:
+            headers["X-Operator-Key"] = OPERATOR_KEY
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=120) as resp:
         raw = resp.read()
         enc = str(resp.headers.get("Content-Encoding") or "").lower()
@@ -425,7 +433,7 @@ def main() -> int:
     ev_dir.mkdir(parents=True, exist_ok=True)
 
     family, feed_os, distro_label = detect_host_distro()
-    feed_doc = fetch_json(f"{BASE_URL}/api/patches/feed?os={feed_os}&limit=5000")
+    feed_doc = fetch_json(f"{BASE_URL}{PATCH_FEED_PATH}?os={feed_os}&limit=5000")
     patches = list(feed_doc.get("patches") or [])
     chosen = select_vantage_target(patches, explicit_cve=args.cve)
     chosen_id = str(chosen.get("cveId") or chosen.get("id") or "").strip()

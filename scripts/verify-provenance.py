@@ -13,6 +13,7 @@ Verifies:
 import argparse
 import hashlib
 import json
+import os
 import socket
 import sys
 import time
@@ -26,12 +27,23 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 BASE_URL = "https://exultia.tech"
 USER_AGENT = "Independent-Exultia-Auditor/1.0"
+OPERATOR_KEY = os.environ.get("EXULTIA_OPERATOR_KEY", "").strip()
+PATCH_FEED_PATH = (
+    os.environ.get("EXULTIA_FEED_PATH", "").strip()
+    or ("/api/patches/feed" if OPERATOR_KEY else "/api/demo/patches/feed")
+)
 
 
 def get_json(url: str, timeout: int = 90, retries: int = 3) -> Dict[str, Any]:
     last_err: Optional[Exception] = None
+    headers = {"User-Agent": USER_AGENT}
+    if OPERATOR_KEY:
+        if OPERATOR_KEY.startswith("exultia_pat_"):
+            headers["Authorization"] = f"Bearer {OPERATOR_KEY}"
+        else:
+            headers["X-Operator-Key"] = OPERATOR_KEY
     for attempt in range(1, retries + 1):
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
@@ -103,10 +115,11 @@ def main() -> int:
         raise AssertionError(f"Invalid publicKeyHex from /api/provenance/key: {pub_hex!r}")
     pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_hex))
 
-    # 1. Vantage live feed Ed25519 checks
-    vantage_doc = get_json(f"{BASE_URL}/api/patches/feed?cve=CVE-2024-6387")
+    # 1. Vantage feed Ed25519 checks (uses unlimited /api/demo/patches/feed when unauthenticated,
+    #    or live /api/patches/feed when EXULTIA_OPERATOR_KEY is provided)
+    vantage_doc = get_json(f"{BASE_URL}{PATCH_FEED_PATH}?cve=CVE-2024-6387")
     vantage_patches = list(vantage_doc.get("patches") or [])
-    vantage_ubuntu_doc = get_json(f"{BASE_URL}/api/patches/feed?os=ubuntu&limit=10")
+    vantage_ubuntu_doc = get_json(f"{BASE_URL}{PATCH_FEED_PATH}?os=ubuntu&limit=10")
     vantage_patches.extend(vantage_ubuntu_doc.get("patches") or [])
     if not vantage_patches:
         raise AssertionError("Vantage feed returned 0 patches")
@@ -163,10 +176,10 @@ def main() -> int:
     print("[PASS] Negative tamper check rejected 1-byte mutated digest")
 
     # 4. Semantic abstention check (CVE-2026-136158 Valkey JSON)
-    abstain_doc = get_json(f"{BASE_URL}/api/patches/feed?cve=CVE-2026-136158")
+    abstain_doc = get_json(f"{BASE_URL}{PATCH_FEED_PATH}?cve=CVE-2026-136158")
     abstain_item = next((p for p in (abstain_doc.get("patches") or []) if p.get("cveId") == "CVE-2026-136158"), None)
     if not abstain_item:
-        raise AssertionError("CVE-2026-136158 missing from live /api/patches/feed")
+        raise AssertionError(f"CVE-2026-136158 missing from {PATCH_FEED_PATH}")
 
     vf = abstain_item.get("validatedFix") or {}
     rule_id = str(vf.get("expressionRuleId") or "")
