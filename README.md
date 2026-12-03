@@ -140,7 +140,7 @@ git clone --depth=1 https://github.com/exultia-tech/demo.git && cd demo
 
 ### Path 2C: Full 9-Gate Stress Test on a Disposable Linux VM
 
-> **Safety Note:** Gates 3, 4, 7, and 9 intentionally inject and restore live `sshd`, kernel `nftables`, and `/proc/sys` `sysctl` misconfigurations plus package downgrades to prove real remediation. Run `--full` only on a disposable test VM (SSH key access is preserved and backups restore automatically on exit).
+> **Safety Note:** Gates 3, 4, 7, and 9 intentionally inject and restore live `sshd`, kernel `nftables`, and `/proc/sys` `sysctl` misconfigurations plus package downgrades to prove real remediation. Run `--full` only on a disposable test VM (SSH key access is preserved and backups restore automatically on exit). Need to spin up a multi-distro disposable fleet with offline baseline snapshots and soak telemetry? See the [**Ephemeral MicroVM Testing & Soak Lab Appendix (`MICROVM_LAB.md`)**](MICROVM_LAB.md).
 
 ```bash
 git clone --depth=1 https://github.com/exultia-tech/demo.git && cd demo
@@ -210,6 +210,7 @@ When ready for **Stage 4 (Rings 0 → 1 → 2 Fleet Rollout)**, see [`EVALUATION
 ## Repository Contents
 
 - [`EVALUATION.md`](EVALUATION.md) — Detailed evaluator walkthrough (Stages 0–4), Gate 9 honesty guide, corporate proxy/CA troubleshooting & Ring 0→1→2 rollout checklist
+- [`MICROVM_LAB.md`](MICROVM_LAB.md) — Appendix guide for standing up an ephemeral multi-distro KVM/libvirt microVM lab with offline `baseline` snapshots, determinism fingerprinting, soak testing, and automated daily telemetry digests
 - [`verify.sh`](verify.sh) — Single POSIX entrypoint supporting `--quick` (non-destructive 60s check), `--cleanup`, `--uninstall`, `--proxy`, `--no-proxy`, `--ca-cert`, `--full` (9-gate VM run), and `--container <ubuntu|debian|rocky|alpine|all>`
 - [`scripts/verify-exultia.sh`](scripts/verify-exultia.sh) — Auditable 9-gate Bash verification runner across Ubuntu, Debian, Rocky/RHEL, and Alpine
 - [`scripts/verify-provenance.py`](scripts/verify-provenance.py) — Standalone zero-Exultia-code Python 3 Ed25519 + canonical SHA-256 + tamper + abstention verifier (Gate 1)

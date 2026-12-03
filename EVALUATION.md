@@ -73,7 +73,7 @@ Choose whichever execution environment fits your workflow:
    git clone --depth=1 https://github.com/exultia-tech/demo.git && cd demo
    ./verify.sh --container all   # or ubuntu | debian | rocky | alpine
    ```
-3. **Disposable Linux VM (Full Root Harness):**
+3. **Disposable Linux VM (Full Root Harness):** *(For setting up an automated multi-distro KVM/libvirt ephemeral microVM fleet with offline `baseline` snapshots and soak telemetry, see the [**`MICROVM_LAB.md` Appendix**](MICROVM_LAB.md).)*
    ```bash
    sudo ./verify.sh --full
    ```
