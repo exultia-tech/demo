@@ -8,7 +8,7 @@ Rather than asking you to trust a vendor dashboard or canned output, every check
 
 > **New to Exultia?** Start with **Stage 0** or **Stage 1** below, or read the detailed walkthrough in [**`EVALUATION.md`**](EVALUATION.md) and the [**Exultia Wiki Evaluation Roadmap**](https://exultia.tech/wiki).
 >
-> **Demo Scope vs. Securing Real Systems:** Unauthenticated demo runs use `/api/demo/patches/feed` (a 30-day lagged historical feed that returns a **totally random limited subset** of up to 25 advisories per request, with Gate 9 remediating at most 10 randomly chosen items and always restoring the host afterward). To protect real systems with live advisories, sign up at [**exultia.tech/register**](https://exultia.tech/register) (Free Community tier within daily quota or 14-day Enterprise Free Trial) and onboard your Personal Access Token (`exultia_pat_*`) via `sudo xul status --set operator_token="<YOUR_PAT>"` (or `EXULTIA_OPERATOR_KEY` for licensed CI verification).
+> **Demo Scope vs. Securing Real Systems:** Unauthenticated demo runs use `/api/demo/patches/feed` (a 30-day lagged historical feed that returns a **totally random limited subset** of up to 25 advisories per request, with Gate 9 remediating at most 10 randomly chosen items and always restoring the host afterward). To protect real systems with live advisories, sign up at [**exultia.tech/register**](https://exultia.tech/register) (Free Community tier with full features & PATs capped at 100 shared API calls/month, or 14-day Enterprise Free Trial) and onboard your Personal Access Token (`exultia_pat_*`) via `sudo xul status --set operator_token="<YOUR_PAT>"` (or `EXULTIA_OPERATOR_KEY` for licensed CI verification).
 
 ---
 
