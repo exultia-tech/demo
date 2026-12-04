@@ -3,6 +3,7 @@
 This guide explains **exactly what each evaluation stage checks, what it modifies (or leaves untouched), how to interpret the results honestly, and how to progress from a safe read-only audit to a proxied corporate pilot and staged fleet rollout**.
 
 - **Supported Vetted Linux Distributions:** Ubuntu 24.04, Debian 12, Rocky Linux 9 / RHEL, Alpine Linux 3.21
+- **AI-Assisted Setup Prompt:** [`AI_VALIDATION_GUIDE.md`](AI_VALIDATION_GUIDE.md)
 - **Live Platform Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
 - **Verification Harness Source:** [`https://github.com/exultia-tech/demo`](https://github.com/exultia-tech/demo)
 
@@ -85,6 +86,7 @@ Choose whichever execution environment fits your workflow:
      # Inspect EXPOSED OS controls yourself, then trigger Exultia manually:
      sudo exultia drift fix && sudo exultia patch --all --force --feed-url file:///tmp/exultia-compromise-250-feed.json --os all
      ```
+4. **AI-Assisted Image Setup:** Want an AI assistant (Claude Code, Codex, Cursor, Gemini CLI, etc.) to pre-flight corporate proxy/TLS settings and build clean disposable test images automatically? Copy the prompt in [**`AI_VALIDATION_GUIDE.md`**](AI_VALIDATION_GUIDE.md).
 
 ---
 
