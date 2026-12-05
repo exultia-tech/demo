@@ -516,7 +516,7 @@ def build_summary(
         lines.append(
             f"{limit_idx}. **Unauthenticated Demo Evaluation Subset:** This run executed without an onboarded account license, so it evaluated a **limited, totally random subset** "
             f"(`{g9.get('sampledCount', 0)}` items from a 30-day lagged historical demo feed) and restored the host afterward. "
-            f"To secure production hosts with live advisories, sign up for a **Free Community account** (100 shared live API calls/month) or **14-day Enterprise Free Trial** at "
+            f"To secure production hosts with live advisories, sign up for a **Free Community account** (500 shared live API calls/month) or **14-day Enterprise Free Trial** at "
             f"https://exultia.tech/register and onboard your Personal Access Token (`exultia_pat_*`)."
         )
         limit_idx += 1

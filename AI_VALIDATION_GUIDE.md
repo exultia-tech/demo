@@ -4,7 +4,7 @@ Want to hand validation container or VM setup off to your AI assistant of choice
 
 The prompt instructs the assistant to **verify corporate network/TLS connectivity first**, build **isolated, disposable validation environments** (containers or VMs) across Exultia's vetted distributions, prove live Vantage feed remediation (`EXPOSED -> FIXED -> RESTORED`) using independent OS tools, and tear down all temporary artifacts cleanly afterward.
 
-> **Related Docs:** [`README.md`](README.md) · [`EVALUATION.md`](EVALUATION.md) · [`MICROVM_LAB.md`](MICROVM_LAB.md) · [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
+> **Related Docs:** [`README.md`](README.md) · [**`LAB_VALIDATION_REPORT.md`**](LAB_VALIDATION_REPORT.md) *(live lab proof, no setup needed)* · [`EVALUATION.md`](EVALUATION.md) · [`MICROVM_LAB.md`](MICROVM_LAB.md) · [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
 
 ---
 

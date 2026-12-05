@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "LAB_VALIDATION_REPORT.md"
+      - "lab-reports/**"
   workflow_dispatch:
     inputs:
       compromise_count:

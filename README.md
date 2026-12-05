@@ -1,12 +1,15 @@
 # Exultia — Independent Zero-Trust Verification Suite
 
 [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
+[![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml)
 
 An auditable, self-contained evaluation and verification harness for skeptical security and infrastructure engineers testing [Exultia](https://exultia.tech) across all **4 vetted Linux distributions**: **Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9 / RHEL**, and **Alpine Linux 3.21**.
 
 Rather than asking you to trust a vendor dashboard or canned output, every check runs against live `https://exultia.tech` feeds and verifies results using independent OS tools (`python3-cryptography`, `sha256sum`, `sshd -T`, `nft`, `dpkg-query` / `rpm` / `apk`, and `sysctl`).
 
-> **New to Exultia?** Start with **Stage 0** or **Stage 1** below, read the detailed walkthrough in [**`EVALUATION.md`**](EVALUATION.md), or use the copy-pasteable AI setup prompt in [**`AI_VALIDATION_GUIDE.md`**](AI_VALIDATION_GUIDE.md) along with the [**Exultia Wiki Evaluation Roadmap**](https://exultia.tech/wiki).
+> **Want proof of function without setting up your own lab?** Read the auto-updated [**Live Multi-OS Validation Lab Report (`LAB_VALIDATION_REPORT.md`)**](LAB_VALIDATION_REPORT.md) and its rolling daily archive in [**`lab-reports/`**](lab-reports/README.md) — updated every 6 hours with real newly disclosed CVEs tested across 21 OS sandboxes, live FBOM proof links, fail-closed abstentions, and sanitized execution logs.
+>
+> **Ready to test it yourself?** Start with **Stage 0** or **Stage 1** below, read the detailed walkthrough in [**`EVALUATION.md`**](EVALUATION.md), or use the copy-pasteable AI setup prompt in [**`AI_VALIDATION_GUIDE.md`**](AI_VALIDATION_GUIDE.md) along with the [**Exultia Wiki Evaluation Roadmap**](https://exultia.tech/wiki).
 >
 > **Demo Scope vs. Securing Real Systems:** Unauthenticated demo runs use `/api/demo/patches/feed` (a 30-day lagged historical feed that returns a **totally random limited subset** of up to 25 advisories per request, with Gate 9 remediating at most 10 randomly chosen items and always restoring the host afterward). To protect real systems with live advisories, sign up at [**exultia.tech/register**](https://exultia.tech/register) (Free Community tier with full features & PATs capped at 500 shared API calls/month, or 14-day Enterprise Free Trial) and onboard your Personal Access Token (`exultia_pat_*`) via `sudo xul status --set operator_token="<YOUR_PAT>"` (or `EXULTIA_OPERATOR_KEY` for licensed CI verification).
 
@@ -211,7 +214,9 @@ When ready for **Stage 4 (Rings 0 → 1 → 2 Fleet Rollout)**, see [`EVALUATION
 
 ## Repository Contents
 
+- [`LAB_VALIDATION_REPORT.md`](LAB_VALIDATION_REPORT.md) — **Auto-updated Continuous Multi-OS Validation Lab Report** (live scorecard, recently disclosed CVEs tested & implemented, fail-closed abstentions, 14-day velocity, sanitized multi-OS lab execution logs, and independent spot-check commands) + daily rolling archive in [`lab-reports/`](lab-reports/README.md)
 - [`EVALUATION.md`](EVALUATION.md) — Detailed evaluator walkthrough (Stages 0–4), Gate 9 honesty guide, corporate proxy/CA troubleshooting & Ring 0→1→2 rollout checklist
+- [`AI_VALIDATION_GUIDE.md`](AI_VALIDATION_GUIDE.md) — Copy-pasteable prompt for handing isolated validation container/VM setup to your AI assistant of choice
 - [`MICROVM_LAB.md`](MICROVM_LAB.md) — Appendix guide for standing up an ephemeral multi-distro KVM/libvirt microVM lab with offline `baseline` snapshots, determinism fingerprinting, soak testing, and automated daily telemetry digests
 - [`verify.sh`](verify.sh) — Single POSIX entrypoint supporting `--quick` (non-destructive 60s check), `--cleanup`, `--uninstall`, `--proxy`, `--no-proxy`, `--ca-cert`, `--full` (9-gate VM run), and `--container <ubuntu|debian|rocky|alpine|all>`
 - [`scripts/verify-exultia.sh`](scripts/verify-exultia.sh) — Auditable 9-gate Bash verification runner across Ubuntu, Debian, Rocky/RHEL, and Alpine
@@ -219,5 +224,7 @@ When ready for **Stage 4 (Rings 0 → 1 → 2 Fleet Rollout)**, see [`EVALUATION
 - [`scripts/verify-gate3-vantage.py`](scripts/verify-gate3-vantage.py) — Random Vantage runtime-guard selector & `EXPOSED -> FIXED -> RESTORED` rollback verifier (Gate 3)
 - [`scripts/verify-compromise-250.py`](scripts/verify-compromise-250.py) — 250-item random live-feed compromise injector, Exultia auto-fix trigger & before/after OS verifier (Gate 9)
 - [`scripts/generate-plain-english-summary.py`](scripts/generate-plain-english-summary.py) — Generates human-readable verification summaries (`VERIFICATION_SUMMARY.md`) and GitHub step summaries
+- [`scripts/generate-lab-report.py`](scripts/generate-lab-report.py) — Fetches strictly public, sanitized validation proofs from `exultia.tech/api/validation/lab-report` and renders `LAB_VALIDATION_REPORT.md` + `lab-reports/YYYY-MM-DD.md`
 - [`.github/workflows/verify-exultia.yml`](.github/workflows/verify-exultia.yml) — GitHub Actions workflow running Gates 1–9 across Ubuntu 24.04, Debian 12, Rocky 9, and Alpine 3.21
+- [`.github/workflows/update-lab-report.yml`](.github/workflows/update-lab-report.yml) — Scheduled GitHub Actions workflow refreshing `LAB_VALIDATION_REPORT.md` and `lab-reports/` every 6 hours when new lab verifications land
 - [`LICENSE`](LICENSE) — MIT License

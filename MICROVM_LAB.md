@@ -2,6 +2,8 @@
 
 This appendix describes how to build a self-contained, multi-distro **ephemeral KVM/libvirt microVM lab** on a single Linux host to validate [Exultia](https://exultia.tech) from frozen, known-vulnerable baselines — and optionally run continuous soak tests with automated telemetry and daily Markdown digests.
 
+> **Don't want to stand up your own lab yet?** Inspect the live, auto-updated output of Exultia's continuous multi-OS validation lab in [**`LAB_VALIDATION_REPORT.md`**](LAB_VALIDATION_REPORT.md) and its daily archive in [**`lab-reports/`**](lab-reports/README.md).
+
 > **"MicroVM" in this guide** refers to minimal, headless KVM/libvirt cloud-image guests (512 MB–2 GB RAM, 1 vCPU, thin copy-on-write `qcow2` overlays). No Firecracker installation is required; any Linux host with `/dev/kvm` and standard `libvirt` / `qemu` tooling works out of the box.
 
 Use this guide when you want to:

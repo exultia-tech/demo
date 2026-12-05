@@ -1,0 +1,84 @@
+name: Update Validation Lab Report
+
+on:
+  schedule:
+    # Refresh every 6 hours (00:15, 06:15, 12:15, 18:15 UTC)
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force_rewrite:
+        description: "Force rewrite even if lab metrics have not changed since last commit"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: exultia-lab-report-update
+  cancel-in-progress: false
+
+jobs:
+  update-report:
+    name: Refresh Live Multi-OS Validation Lab Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Generate live Multi-OS Validation Lab Report & daily archive
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_REWRITE: ${{ github.event.inputs.force_rewrite || 'false' }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "$FORCE_REWRITE" != "true" ]; then
+            EXTRA_ARGS="--only-if-changed"
+          fi
+          python3 scripts/generate-lab-report.py \
+            --repo "${GITHUB_REPOSITORY}" \
+            --out LAB_VALIDATION_REPORT.md \
+            --archive-dir lab-reports \
+            --write-daily \
+            --fail-on-leak \
+            --write-commit-meta /tmp/lab_report_meta.json \
+            ${EXTRA_ARGS}
+
+      - name: Publish report preview to GitHub Job Summary
+        if: always() && hashFiles('LAB_VALIDATION_REPORT.md') != ''
+        run: |
+          cat LAB_VALIDATION_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit & push updated report when new lab data is present
+        run: |
+          if [ -z "$(git status --porcelain LAB_VALIDATION_REPORT.md lab-reports/)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          COMMIT_MSG=$(python3 - << 'PY'
+          import json
+          from pathlib import Path
+          meta = {}
+          p = Path("/tmp/lab_report_meta.json")
+          if p.is_file():
+              meta = json.loads(p.read_text(encoding="utf-8"))
+          day = meta.get("date", "latest")
+          ver = int(meta.get("labVerifiedTotal") or 0)
+          d24 = int(meta.get("labVerifiedLast24h") or 0)
+          adv = int(meta.get("totalAdvisoriesTracked") or 0)
+          print(f"lab(report): {day} — {ver:,} lab-verified FBOMs (+{d24:,}/24h), {adv:,} advisories [skip ci]")
+          PY
+          )
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LAB_VALIDATION_REPORT.md lab-reports/
+          git commit -m "$COMMIT_MSG"
+          git pull --rebase origin main
+          git push origin main
