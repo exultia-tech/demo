@@ -1,6 +1,12 @@
 name: Update Validation Lab Report
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate-lab-report.py"
+      - ".github/workflows/update-lab-report.yml"
   schedule:
     # Refresh every 6 hours (00:15, 06:15, 12:15, 18:15 UTC)
     - cron: "15 */6 * * *"

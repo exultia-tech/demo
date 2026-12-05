@@ -7,6 +7,8 @@ on:
     paths-ignore:
       - "LAB_VALIDATION_REPORT.md"
       - "lab-reports/**"
+      - ".github/workflows/update-lab-report.yml"
+      - "scripts/generate-lab-report.py"
   workflow_dispatch:
     inputs:
       compromise_count:
