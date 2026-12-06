@@ -1,12 +1,12 @@
-<!-- exultia-lab-fingerprint: 6e21b254dc9b5421124703ad54bc4debb7960351daae7b3b04fd4e4c880eb513 -->
+<!-- exultia-lab-fingerprint: cfd1be12dbf010e1c5aaef95347da8fafca88673cad4085e39e8a538d4ef2927 -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record and SHA-256 digest.
 
-- **Report Generated (UTC):** `2026-12-05 13:44Z`  
-- **Latest Lab Verification (UTC):** `2026-12-05 12:37Z`  
+- **Report Generated (UTC):** `2026-12-06 00:04Z`  
+- **Latest Lab Verification (UTC):** `2026-12-05 21:43Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Live Public API Source:** [`https://exultia.tech/api/validation/lab-report`](https://exultia.tech/api/validation/lab-report)
 
@@ -16,12 +16,12 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **22,983** total (`+385` last 7d / `+10,130` last 30d) | Newly disclosed CVEs & security advisories are continuously ingested daily. |
-| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **17,888** verified (`+46` 24h / `+5,958` 7d / `+15,167` 30d) | Remediations are executed and verified across live multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`). |
-| **Fail-Closed Queue / Honest Abstentions** | **52** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **23,822** total (`+424` last 7d / `+10,131` last 30d) | Newly disclosed CVEs & security advisories are continuously ingested daily. |
+| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,314** verified (`+470` 24h / `+6,384` 7d / `+15,571` 30d) | Remediations are executed and verified across live multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`). |
+| **Fail-Closed Queue / Honest Abstentions** | **465** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
 | **Continuous Multi-OS Lab Fleet** | **21 active Linux/BSD sandboxes** (+ 3 Windows Server descriptors) | Covers Ubuntu, Debian, Rocky/CentOS, openSUSE, Arch, Alpine, and live FreeBSD 15.1 QEMU VM across 7 package managers. |
 | **Adversarial Semantic Validation Corpus** | **115/115 PASS** (`100%` precision, `0%` false remediations, `100%` abstention accuracy) | Verified against adversarial false-positive, wrong-package substitution, and cross-OS edge cases. |
-| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #30](https://github.com/exultia-tech/demo/actions/runs/47460414784) (`2026-12-05 01:18Z`) | End-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation on Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
+| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #32](https://github.com/exultia-tech/demo/actions/runs/47526874588) (`2026-12-05 13:47Z`) | End-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation on Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
 
 ## 2. How to Read the 5-Step Lab Proof Gates
 
@@ -42,57 +42,57 @@ Below is a diverse live sample of the most recently validated advisories across 
 
 | Verified (UTC) | CVE / Advisory (Live FBOM) | Severity | Issue & Implemented Rule | 4 Vetted Distros | Full Fleet | Gate Proof |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-12-05 12:37Z` | [`CVE-2026-129981`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000242) | 🟠 `HIGH` (8.2) | CVE-2026-129981 - undici vulnerable to cross-user cache disclosure via mismat…<br>`EXPR-APP-DEPENDENCY-REMEDIATION` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **21/21** PASS (3 N/A) | `GATE:0:0:0:0:0` (5301ms) |
-| `2026-12-05 12:37Z` | [`CVE-2026-132045`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002181) | 🟠 `HIGH` (8.2) | CVE-2026-132045 - undici vulnerable to Denial of Service via quadratic Cache-…<br>`EXPR-APP-DEPENDENCY-REMEDIATION` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **21/21** PASS (3 N/A) | `GATE:0:0:0:0:0` (5301ms) |
-| `2026-12-05 04:27Z` | [`CVE-2026-143450`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002055) | 🟠 `HIGH` (8.2) | CVE-2026-143450 - wifi: ath12k: fix out-of-bounds access on TX stats arrays<br>`EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **20/20** PASS (4 N/A) | `GATE:127:0:127:0:127` (8954ms) |
-| `2026-12-05 04:27Z` | [`CVE-2026-143451`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002056) | 🟠 `HIGH` (8.2) | CVE-2026-143451 - PCI/TPH: Validate the firmware Steering Tag response<br>`EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **20/20** PASS (4 N/A) | `GATE:127:0:127:0:127` (8954ms) |
-| `2026-12-05 00:46Z` | [`UVI-2026-12-00001871`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00001871) | 🔴 `CRITICAL` (8.9) | IPSum Multi-Blacklist Aggressor Digest (2026-12-05): 2,500 Host IPs (Max Scor…<br>`EXPR-PERIMETER-IP-BLOCKLIST` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **21/21** PASS (3 N/A) | `GATE:1:0:0:0:1` (763ms) |
-| `2026-12-05 00:46Z` | [`UVI-2026-12-00001872`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00001872) | 🔴 `CRITICAL` (8.9) **KEV** | OpenPhish Zero-Day Phishing Portal Digest (2026-12-05): 300 Active Portals<br>`EXPR-PERIMETER-DNS-SINKHOLE` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **21/21** PASS (3 N/A) | `GATE:1:0:0:0:1` (400ms) |
-| `2026-12-05 00:46Z` | [`UVI-2026-12-00000627`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000627) | 🟠 `HIGH` (8.2) **KEV** | Emerging Threats Compromised Host Digest (2026-12-05): 630 Host IPs<br>`EXPR-PERIMETER-IP-BLOCKLIST` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **21/21** PASS (3 N/A) | `GATE:1:0:0:0:1` (2188ms) |
-| `2026-12-04 22:58Z` | [`CVE-2026-145314`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000299) | 🟠 `HIGH` (8.2) | CVE-2026-145314 - FFmpeg MPEG-1/2 Video Decoder Heap Out-of-Bounds Write<br>`EXPR-FFMPEG-PACKAGE-UPGRADE` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **21/21** PASS (3 N/A) | `GATE:1:0:1:0:1` (10309ms) |
-| `2026-12-04 16:31Z` | [`CVE-2026-144962`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000525) | 🟠 `HIGH` (8.2) | CVE-2026-144962 - Nginx UI 2.4.1 before 2.9.2 Config Directive Denylist Bypas…<br>`EXPR-NGINX-HTTP-HARDENING` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **21/21** PASS (3 N/A) | `GATE:1:0:1:0:1` (537ms) |
-| `2026-12-04 12:44Z` | [`CVE-2026-52490`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91052490) | 🟡 `MEDIUM` (6.1) | libtiff6 (tiff) Debian security update<br>`EXPR-LIBTIFF6-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (2160ms) |
-| `2026-12-04 08:34Z` | [`CVE-2026-120376`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000208) | 🟠 `HIGH` (8.2) | CVE-2026-120376 - Samba: samba4: samba: nmbd host announcement reads past the…<br>`EXPR-SAMBA-PACKAGE-UPGRADE` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **21/21** PASS (3 N/A) | `GATE:1:0:1:0:1` (13999ms) |
-| `2026-12-04 06:15Z` | [`CVE-2026-88822`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91088822) | 🟡 `MEDIUM` (6.1) | openssl (openssl) Debian security update<br>`EXPR-OPENSSL-CRYPTO-POLICY` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **21/21** PASS (3 N/A) | `GATE:0:0:0:0:0` (33585ms) |
-| `2026-12-04 06:13Z` | [`CVE-2026-91150`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-92091150) | 🟡 `MEDIUM` (6.1) | RLSA-2026:99602: Important: cockpit security update<br>`EXPR-COCKPIT-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:✅ Alp:N/A` | **7/7** PASS (17 N/A) | `GATE:1:0:1:0:1` (9478ms) |
-| `2026-12-04 06:13Z` | [`CVE-2026-91151`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-92091151) | 🟡 `MEDIUM` (6.1) | RLSA-2026:99602: Important: cockpit security update<br>`EXPR-COCKPIT-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:✅ Alp:N/A` | **7/7** PASS (17 N/A) | `GATE:1:0:1:0:1` (9478ms) |
-| `2026-12-04 06:11Z` | [`CVE-2026-108472`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-92108472) | 🟡 `MEDIUM` (6.1) | RLSA-2026:99661: Important: xfsprogs security update<br>`EXPR-XFSPROGS-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:✅ Alp:N/A` | **7/7** PASS (17 N/A) | `GATE:1:0:1:0:1` (2052ms) |
-| `2026-12-04 03:17Z` | [`CVE-2026-103963`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-92103963) | 🟡 `MEDIUM` (6.1) | RLSA-2026:99695: Important: glib-networking security update<br>`EXPR-GLIB-NETWORKING-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:✅ Alp:N/A` | **7/7** PASS (17 N/A) | `GATE:1:0:1:0:1` (2004ms) |
-| `2026-12-04 03:17Z` | [`CVE-2026-142563`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-93142563) | 🟠 `HIGH` (7.8) | xen Alpine 3.21 security fix<br>`EXPR-XEN-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:✅` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1197ms) |
-| `2026-12-04 03:17Z` | [`CVE-2026-142564`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-93142564) | 🟠 `HIGH` (7.8) | xen Alpine 3.21 security fix<br>`EXPR-XEN-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:✅` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1197ms) |
-| `2026-12-04 02:24Z` | [`CVE-2021-30485`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00001736) | 🟠 `HIGH` (8.2) | USN-9519-1: Scilab vulnerabilities<br>`EXPR-SCILAB-PACKAGE-UPGRADE` | `Ubu:✅ Deb:N/A Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (20194ms) |
-| `2026-12-04 02:24Z` | [`CVE-2021-31229`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00001737) | 🟠 `HIGH` (8.2) | USN-9519-1: Scilab vulnerabilities<br>`EXPR-SCILAB-PACKAGE-UPGRADE` | `Ubu:✅ Deb:N/A Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (20194ms) |
+| `2026-12-05 21:43Z` | [`CVE-2026-134790`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91134790) | 🟡 `MEDIUM` (6.1) | symfony (symfony) Debian security update<br>`EXPR-SYMFONY-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (2843ms) |
+| `2026-12-05 21:43Z` | [`CVE-2026-133756`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91133756) | 🟡 `MEDIUM` (6.1) | symfony (symfony) Debian security update<br>`EXPR-SYMFONY-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (2843ms) |
+| `2026-12-05 21:43Z` | [`CVE-2026-127030`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91127030) | 🟡 `MEDIUM` (6.1) | freeradius (freeradius) Debian security update<br>`EXPR-FREERADIUS-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (3019ms) |
+| `2026-12-05 21:43Z` | [`CVE-2026-127029`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91127029) | 🟡 `MEDIUM` (6.1) | freeradius (freeradius) Debian security update<br>`EXPR-FREERADIUS-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (3019ms) |
+| `2026-12-05 21:43Z` | [`CVE-2026-126796`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91126796) | 🟡 `MEDIUM` (6.1) | libreoffice (libreoffice) Debian security update<br>`EXPR-LIBREOFFICE-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (3621ms) |
+| `2026-12-05 21:43Z` | [`CVE-2026-126084`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91126084) | 🟡 `MEDIUM` (6.1) | rails (rails) Debian security update<br>`EXPR-RAILS-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (3187ms) |
+| `2026-12-05 21:43Z` | [`CVE-2026-126079`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91126079) | 🟡 `MEDIUM` (6.1) | rails (rails) Debian security update<br>`EXPR-RAILS-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (3187ms) |
+| `2026-12-05 21:43Z` | [`CVE-2026-124454`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91124454) | 🟡 `MEDIUM` (6.1) | okular (okular) Debian security update<br>`EXPR-OKULAR-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (3012ms) |
+| `2026-12-05 21:43Z` | [`CVE-2026-124728`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91124728) | 🟡 `MEDIUM` (6.1) | pdns (pdns) Debian security update<br>`EXPR-PDNS-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (2925ms) |
+| `2026-12-05 21:43Z` | [`CVE-2026-124727`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91124727) | 🟡 `MEDIUM` (6.1) | pdns (pdns) Debian security update<br>`EXPR-PDNS-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (2925ms) |
+| `2026-12-05 21:41Z` | [`CVE-2026-116799`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91116799) | 🟡 `MEDIUM` (6.1) | libapache2-mod-perl2 (libapache2-mod-perl2) Debian security update<br>`EXPR-LIBAPACHE2-MOD-PERL2-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1908ms) |
+| `2026-12-05 21:41Z` | [`CVE-2026-116772`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91116772) | 🟡 `MEDIUM` (6.1) | libapache2-mod-perl2 (libapache2-mod-perl2) Debian security update<br>`EXPR-LIBAPACHE2-MOD-PERL2-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1908ms) |
+| `2026-12-05 21:41Z` | [`CVE-2026-110249`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91110249) | 🟡 `MEDIUM` (6.1) | thunderbird (thunderbird) Debian security update<br>`EXPR-THUNDERBIRD-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1909ms) |
+| `2026-12-05 21:41Z` | [`CVE-2026-110169`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91110169) | 🟡 `MEDIUM` (6.1) | chromium (chromium) Debian security update<br>`EXPR-CHROMIUM-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1928ms) |
+| `2026-12-05 21:41Z` | [`CVE-2026-110168`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91110168) | 🟡 `MEDIUM` (6.1) | chromium (chromium) Debian security update<br>`EXPR-CHROMIUM-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1928ms) |
+| `2026-12-05 21:32Z` | [`CVE-2026-109378`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91109378) | 🟡 `MEDIUM` (6.1) | spip (spip) Debian security update<br>`EXPR-SPIP-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1971ms) |
+| `2026-12-05 21:32Z` | [`CVE-2026-109125`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91109125) | 🟡 `MEDIUM` (6.1) | unbound (unbound) Debian security update<br>`EXPR-UNBOUND-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (2013ms) |
+| `2026-12-05 21:32Z` | [`CVE-2026-108518`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91108518) | 🟡 `MEDIUM` (6.1) | libdbi-perl (libdbi-perl) Debian security update<br>`EXPR-LIBDBI-PERL-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (2026ms) |
+| `2026-12-05 21:32Z` | [`CVE-2026-108371`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91108371) | 🟡 `MEDIUM` (6.1) | request-tracker5 (request-tracker5) Debian security update<br>`EXPR-REQUEST-TRACKER5-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1963ms) |
+| `2026-12-05 21:32Z` | [`CVE-2026-108365`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91108365) | 🟡 `MEDIUM` (6.1) | request-tracker5 (request-tracker5) Debian security update<br>`EXPR-REQUEST-TRACKER5-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1963ms) |
 
 <details>
 <summary><strong>Expand Raw Chronological Latest 25 Lab Verifications (with FBOM SHA-256 Digests)</strong></summary>
 
 | Verified (UTC) | Advisory | Rule Family | Tech | Passed / Applicable | FBOM SHA-256 Digest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-12-05 12:37Z` | [`CVE-2026-129981`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000242) | `EXPR-APP-DEPENDENCY-REMEDIATION` | `nodejs` | `21/21` | `sha256:5c1da37b5c0371b9…` |
-| `2026-12-05 12:37Z` | [`CVE-2026-132045`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002181) | `EXPR-APP-DEPENDENCY-REMEDIATION` | `nodejs` | `21/21` | `sha256:5965dbcc2246321a…` |
-| `2026-12-05 12:37Z` | [`CVE-2026-139829`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000298) | `EXPR-APP-DEPENDENCY-REMEDIATION` | `nodejs` | `21/21` | `sha256:83f6b60e565755a5…` |
-| `2026-12-05 12:37Z` | [`CVE-2026-139823`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000297) | `EXPR-APP-DEPENDENCY-REMEDIATION` | `nodejs` | `21/21` | `sha256:d33bd981f9feac52…` |
-| `2026-12-05 12:37Z` | [`CVE-2026-139849`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000300) | `EXPR-APP-DEPENDENCY-REMEDIATION` | `nodejs` | `21/21` | `sha256:576555acb59b5581…` |
-| `2026-12-05 12:37Z` | [`CVE-2026-139839`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002184) | `EXPR-APP-DEPENDENCY-REMEDIATION` | `nodejs` | `21/21` | `sha256:79e1e228859c82e2…` |
-| `2026-12-05 12:37Z` | [`CVE-2026-141997`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000304) | `EXPR-APP-DEPENDENCY-REMEDIATION` | `nodejs` | `21/21` | `sha256:19fcc4230459adf7…` |
-| `2026-12-05 12:37Z` | [`CVE-2026-141996`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000303) | `EXPR-APP-DEPENDENCY-REMEDIATION` | `nodejs` | `21/21` | `sha256:8d0565af86e509a4…` |
-| `2026-12-05 12:37Z` | [`CVE-2026-144348`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000308) | `EXPR-APP-DEPENDENCY-REMEDIATION` | `nodejs` | `21/21` | `sha256:a5a3a3d728a9c0d6…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143450`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002055) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:2d3da5b3ad5984f0…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143451`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002056) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:d02a59402084f531…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143452`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002057) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:63ed2b896c2c1212…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143454`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002059) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:45c2246949998ef4…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143453`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002058) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:8515dfb96a449a62…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143455`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002060) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:b8d0ed7ad3a532f4…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143457`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002062) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:7454a643b0133c48…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143456`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002061) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:9d4d113eb8c33e3a…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143458`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002063) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:db421a8bb1ec4591…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143459`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002064) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:90cded5ab37346ba…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143461`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002066) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:67e083ef4c8176d0…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143460`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002065) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:1fb5c9ba39414927…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143463`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002068) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:9a713438d7ba5e70…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143462`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002067) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:8f52d1938d26d129…` |
-| `2026-12-05 04:27Z` | [`CVE-2026-143464`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002069) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:8eae2479a44225f0…` |
-| `2026-12-05 03:23Z` | [`CVE-2026-143402`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000546) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `20/20` | `sha256:5dac8c0dabbbdd34…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-134790`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91134790) | `EXPR-SYMFONY-PACKAGE-UPGRADE` | `php` | `4/4` | `sha256:a2be4e10a2a71f3a…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-133756`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91133756) | `EXPR-SYMFONY-PACKAGE-UPGRADE` | `php` | `4/4` | `sha256:375cdf0421aa0a69…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-133754`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91133754) | `EXPR-SYMFONY-PACKAGE-UPGRADE` | `php` | `4/4` | `sha256:e3b773493d70f1e6…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-133752`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91133752) | `EXPR-SYMFONY-PACKAGE-UPGRADE` | `php` | `4/4` | `sha256:369ec8a6c1edd04b…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-127030`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91127030) | `EXPR-FREERADIUS-PACKAGE-UPGRADE` | `network` | `4/4` | `sha256:25565c9f9514d72f…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-127029`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91127029) | `EXPR-FREERADIUS-PACKAGE-UPGRADE` | `network` | `4/4` | `sha256:6a976b30cc59d869…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-126796`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91126796) | `EXPR-LIBREOFFICE-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:2a8920ddd7449b00…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-126084`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91126084) | `EXPR-RAILS-PACKAGE-UPGRADE` | `ruby` | `4/4` | `sha256:88d48ca1b28963fd…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-126079`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91126079) | `EXPR-RAILS-PACKAGE-UPGRADE` | `ruby` | `4/4` | `sha256:4eabc9a33bf25e84…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-126070`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91126070) | `EXPR-RAILS-PACKAGE-UPGRADE` | `ruby` | `4/4` | `sha256:68a84e96bbed93ad…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-124454`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91124454) | `EXPR-OKULAR-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:db3df1a4a66fa551…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-124728`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91124728) | `EXPR-PDNS-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:aeea2e7bcb272955…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-124727`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91124727) | `EXPR-PDNS-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:9b9c7cfe8a611c0a…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-123764`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91123764) | `EXPR-PDNS-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:2769d47572bb91e0…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-123762`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91123762) | `EXPR-PDNS-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:674f6beb198c03dd…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-123759`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91123759) | `EXPR-PDNS-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:4b38aeedc1fc384a…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-123758`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91123758) | `EXPR-PDNS-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:28f4cf024adc2644…` |
+| `2026-12-05 21:43Z` | [`CVE-2026-123757`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91123757) | `EXPR-PDNS-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:dccca4583e602a73…` |
+| `2026-12-05 21:41Z` | [`CVE-2026-116799`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91116799) | `EXPR-LIBAPACHE2-MOD-PERL2-PACKAGE-UPGRADE` | `apache` | `4/4` | `sha256:8bca91a9a548b26e…` |
+| `2026-12-05 21:41Z` | [`CVE-2026-116772`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91116772) | `EXPR-LIBAPACHE2-MOD-PERL2-PACKAGE-UPGRADE` | `apache` | `4/4` | `sha256:678d532448dcd368…` |
+| `2026-12-05 21:41Z` | [`CVE-2026-116043`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91116043) | `EXPR-LIBAPACHE2-MOD-PERL2-PACKAGE-UPGRADE` | `apache` | `4/4` | `sha256:2a60effa170a20c8…` |
+| `2026-12-05 21:41Z` | [`CVE-2026-116001`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91116001) | `EXPR-LIBAPACHE2-MOD-PERL2-PACKAGE-UPGRADE` | `apache` | `4/4` | `sha256:e808503e85ceb072…` |
+| `2026-12-05 21:41Z` | [`CVE-2026-110249`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91110249) | `EXPR-THUNDERBIRD-PACKAGE-UPGRADE` | `dotnet` | `4/4` | `sha256:743d2270852ba1f0…` |
+| `2026-12-05 21:41Z` | [`CVE-2026-110169`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91110169) | `EXPR-CHROMIUM-PACKAGE-UPGRADE` | `nodejs` | `4/4` | `sha256:d7f428ec76dbc926…` |
+| `2026-12-05 21:41Z` | [`CVE-2026-110168`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91110168) | `EXPR-CHROMIUM-PACKAGE-UPGRADE` | `nodejs` | `4/4` | `sha256:28d290ac109e7c3b…` |
 
 </details>
 
@@ -102,16 +102,7 @@ Below is a diverse live sample of the most recently validated advisories across 
 
 A core difference between deterministic remediation and hype is knowing when **not** to touch a server. When a newly disclosed issue lacks a verified OS package or concrete mitigation indicators, Exultia's lab explicitly returns `UNSUPPORTED` or `INSUFFICIENT_EVIDENCE` (`exit 2`), leaves the sandbox untouched, and refuses to promote the advisory to `LAB_AND_VENDOR_VERIFIED`:
 
-| Tested (UTC) | CVE / Advisory | Severity | Rule Checked | Gate | Fail-Closed Reason |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-12-05 13:37Z` | [`CVE-2026-135150`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00029938) | 🔴 `CRITICAL` (9.1) | `EXPR-NGINX-HTTP-HARDENING` | `GATE:1:2:1:0:1` | UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150 |
-| `2026-12-05 13:37Z` | [`CVE-2026-135133`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00030174) | 🟠 `HIGH` (8.2) | `EXPR-PHP-RUNTIME-GUARD` | `GATE:1:2:1:0:1` | UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135133 |
-| `2026-12-05 13:37Z` | [`CVE-2026-136724`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00030417) | 🟠 `HIGH` (8.2) | `EXPR-PHP-RUNTIME-GUARD` | `GATE:1:2:1:0:1` | UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-136724 |
-| `2026-12-05 13:37Z` | [`CVE-2026-112788`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00030454) | 🔴 `CRITICAL` (9.8) | `EXPR-CONTAINER-RUNTIME-ISOLATION` | `GATE:1:2:1:0:1` | UNSUPPORTED: Application dependency advisory CVE-2026-112788 requires manual application-level upgrade |
-| `2026-12-05 13:37Z` | [`CVE-2026-137090`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00030465) | 🔴 `CRITICAL` (9.8) | `EXPR-GIT-PROTOCOL-LOCKDOWN` | `GATE:1:2:1:0:1` | UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-137090 |
-| `2026-12-05 13:37Z` | [`CVE-2026-137056`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00030722) | 🟠 `HIGH` (8.2) | `EXPR-GIT-PROTOCOL-LOCKDOWN` | `GATE:1:2:1:0:1` | UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-137056 |
-| `2026-12-05 13:37Z` | [`CVE-2026-81336`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00031033) | 🟠 `HIGH` (8.2) | `EXPR-GIT-PROTOCOL-LOCKDOWN` | `GATE:1:2:1:0:1` | UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-81336 |
-| `2026-12-05 13:37Z` | [`UVI-2026-11-00031368`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00031368) | 🟠 `HIGH` (7.8) | `EXPR-PERIMETER-IP-BLOCKLIST` | `GATE:1:2:1:0:1` | INSUFFICIENT_EVIDENCE: No concrete IoC indicators embedded in digest UVI-2026-11-00031368 |
+_All currently queued items have passed lab verification; zero unresolved fail-closed abstentions in the latest batch._
 
 ---
 
@@ -121,11 +112,12 @@ A core difference between deterministic remediation and hype is knowing when **n
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2026-12-05` | 44 | **44** | 52 | `███████` |
+| `2026-12-06` | 0 | **0** | 0 | `·` |
+| `2026-12-05` | 76 | **470** | 465 | `███████████` |
 | `2026-12-04` | 6 | **38** | 0 | `███████` |
 | `2026-12-03` | 111 | **134** | 0 | `█████████` |
-| `2026-12-02` | 77 | **57** | 0 | `████████` |
-| `2026-12-01` | 58 | **5,685** | 0 | `████████████████` |
+| `2026-12-02` | 80 | **57** | 0 | `████████` |
+| `2026-12-01` | 65 | **5,685** | 0 | `████████████████` |
 | `2026-11-30` | 80 | **0** | 0 | `·` |
 | `2026-11-29` | 6 | **0** | 0 | `·` |
 | `2026-11-28` | 3 | **0** | 0 | `·` |
@@ -134,7 +126,6 @@ A core difference between deterministic remediation and hype is knowing when **n
 | `2026-11-25` | 180 | **119** | 0 | `█████████` |
 | `2026-11-24` | 903 | **901** | 0 | `█████████████` |
 | `2026-11-23` | 260 | **174** | 0 | `██████████` |
-| `2026-11-22` | 132 | **132** | 0 | `█████████` |
 
 ### Top Implemented Remediation Rule Families (Last 30 Days)
 
@@ -142,19 +133,19 @@ A core difference between deterministic remediation and hype is knowing when **n
 | :--- | :--- | ---: | :--- |
 | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `linux-kernel` | **2,690** | `2026-12-05 04:27Z` |
 | `EXPR-KERNEL-MEMORY-BOUNDARY` | `linux-kernel` | **2,428** | `2026-11-18` |
-| `NEURAL-EXECVE_PRIVILEGE_LOCKDOWN` | `runtime-policy` | **2,179** | `2026-11-25` |
-| `EXPR-CHROMIUM-PACKAGE-UPGRADE` | `chromium` | **1,324** | `2026-12-01 18:17Z` |
-| `EXPR-PHP-RUNTIME-GUARD` | `php` | **710** | `2026-12-01 17:50Z` |
+| `NEURAL-EXECVE_PRIVILEGE_LOCKDOWN` | `runtime-policy` | **2,176** | `2026-11-25` |
+| `EXPR-CHROMIUM-PACKAGE-UPGRADE` | `chromium` | **1,602** | `2026-12-05 21:41Z` |
+| `EXPR-PHP-RUNTIME-GUARD` | `php` | **674** | `2026-12-01 17:50Z` |
 | `NEURAL-MEMORY_BOUNDARY_GUARD` | `runtime-policy` | **318** | `2026-11-25` |
-| `EXPR-FIREFOX-ESR-PACKAGE-UPGRADE` | `firefox-esr` | **194** | `2026-12-01 17:30Z` |
+| `EXPR-FIREFOX-ESR-PACKAGE-UPGRADE` | `firefox-esr` | **214** | `2026-12-05 21:18Z` |
 | `EXPR-PYTHON-RUNTIME-POLICY` | `python` | **190** | `2026-11-25 01:00Z` |
 | `EXPR-WEBKIT2GTK3-PACKAGE-UPGRADE` | `webkit2gtk3` | **180** | `2026-12-01 17:12Z` |
 | `EXPR-IMAGEMAGICK-PACKAGE-UPGRADE` | `imagemagick` | **159** | `2026-12-03 13:22Z` |
 | `EXPR-MYSQL-MARIADB-GUARD` | `mysql / mariadb` | **120** | `2026-12-03 01:12Z` |
+| `EXPR-THUNDERBIRD-PACKAGE-UPGRADE` | `thunderbird` | **114** | `2026-12-05 21:41Z` |
 | `EXPR-OPENSSL-CRYPTO-POLICY` | `openssl` | **113** | `2026-12-04 06:15Z` |
-| `EXPR-THUNDERBIRD-PACKAGE-UPGRADE` | `thunderbird` | **112** | `2026-12-01 18:11Z` |
 | `NEURAL-FS_TRAVERSAL_CHROOT_GUARD` | `runtime-policy` | **104** | `2026-11-25` |
-| `EXPR-XEN-PACKAGE-UPGRADE` | `xen` | **92** | `2026-12-04 03:17Z` |
+| `EXPR-XEN-PACKAGE-UPGRADE` | `xen` | **93** | `2026-12-05 21:18Z` |
 
 ---
 
@@ -240,45 +231,23 @@ Real, redacted execution logs captured directly from Exultia's continuous multi-
 </details>
 
 <details>
-<summary><strong>Linux Kernel Remediation Verification Across Distro Fleet</strong> — <code>CVE-2026-143450</code> (<code>EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE</code>, verified <code>2026-12-05 04:27Z</code>)</summary>
+<summary><strong>Linux Kernel Remediation Verification Across Distro Fleet</strong> — <code>CVE-2026-143399</code> (<code>EXPR-KERNEL-MODPROBE-BLACKLIST-UDF</code>, verified <code>2026-12-03 12:07Z</code>)</summary>
 
-- **Advisory:** `CVE-2026-143450` — CVE-2026-143450 - wifi: ath12k: fix out-of-bounds access on TX stats arrays (`HIGH`)
-- **Live Proof JSON:** [FBOM-UVI-2026-12-00002055](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00002055) | **SHA-256:** `sha256:2d3da5b3ad5984f0ae5a6af71…`
+- **Advisory:** `CVE-2026-143399` — CVE-2026-143399 - udf: validate vat20->lengthHeader and VAT inode size in udf_load_vat() (`HIGH`)
+- **Live Proof JSON:** [FBOM-UVI-2026-12-00000413](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000413) | **SHA-256:** `sha256:a391c3ed66225517f232abb5c…`
 - **Sandbox Verdict:** `20 PASSED` · `0 FAILED` · `4 N/A`
 
 ```text
-[PASSED] vm-ubuntu        | GATE:127:0:127:0:127 |   8954ms | [vm-ubuntu] (Ubuntu 24.04.5 LTS (Noble Numbat)) sh -n OK; apply=0, verify=127, repoMatches=2; NOT_APPLICABLE: target package not installed
-[PASSED] vm-debian        | GATE:127:0:127:0:127 |   5561ms | [vm-debian] (Debian GNU/Linux 12 (Bookworm)) sh -n OK; apply=0, verify=127, repoMatches=2; NOT_APPLICABLE: target package not installed
-[PASSED] vm-rocky         | GATE:1:0:1:0:1     |   4032ms | [vm-rocky] (Rocky Linux 9.4 / RHEL 9 (Blue Onyx)) sh -n OK; apply=0, verify=1, repoMatches=0; NOT_APPLICABLE: target package not installed
-[PASSED] vm-alpine        | GATE:127:0:127:0:127 |   1765ms | [vm-alpine] (Alpine Linux v3.20 / Wolfi) sh -n OK; apply=0, verify=127, repoMatches=0; NOT_APPLICABLE: target package not installed
-[PASSED] vm-suse          | GATE:1:0:1:0:1     |  24953ms | [vm-suse] (SUSE Linux Enterprise / openSUSE Leap 15.6) sh -n OK; apply=0, verify=1, repoMatches=0; NOT_APPLICABLE: target package not installed
-[PASSED] vm-arch          | GATE:1:0:1:0:1     |   1402ms | [vm-arch] (Arch Linux Rolling) sh -n OK; apply=0, verify=1, repoMatches=0; NOT_APPLICABLE: target package not installed
+[PASSED] vm-ubuntu        | GATE:1:0:0:0:1     |    355ms | [vm-ubuntu] (Ubuntu 24.04.5 LTS (Noble Numbat)) 5-step gate GATE:1:0:0:0:1 passed in 355ms
+[PASSED] vm-debian        | GATE:1:0:0:0:1     |    348ms | [vm-debian] (Debian GNU/Linux 12 (Bookworm)) 5-step gate GATE:1:0:0:0:1 passed in 348ms
+[PASSED] vm-rocky         | GATE:1:0:0:0:1     |    431ms | [vm-rocky] (Rocky Linux 9.4 / RHEL 9 (Blue Onyx)) 5-step gate GATE:1:0:0:0:1 passed in 431ms
+[PASSED] vm-alpine        | GATE:1:0:0:0:1     |    358ms | [vm-alpine] (Alpine Linux v3.20 / Wolfi) 5-step gate GATE:1:0:0:0:1 passed in 358ms
+[PASSED] vm-suse          | GATE:1:0:0:0:1     |    463ms | [vm-suse] (SUSE Linux Enterprise / openSUSE Leap 15.6) 5-step gate GATE:1:0:0:0:1 passed in 463ms
+[PASSED] vm-arch          | GATE:1:0:0:0:1     |    460ms | [vm-arch] (Arch Linux Rolling) 5-step gate GATE:1:0:0:0:1 passed in 460ms
 [N/A   ] vm-freebsd       | N/A                |      0ms | [vm-freebsd] (FreeBSD 15.1-RELEASE-p6 (Sovereign)) N/A — Fix (kernel) is NOT_APPLICABLE on FreeBSD.
-[PASSED] vm-ubuntu-2204   | GATE:127:0:127:0:127 |  12431ms | [vm-ubuntu-2204] (Ubuntu 22.04 LTS (Jammy Jellyfish)) sh -n OK; apply=0, verify=127, repoMatches=2; NOT_APPLICABLE: target package not installed
-[PASSED] vm-debian-11     | GATE:127:0:127:0:127 |   8612ms | [vm-debian-11] (Debian GNU/Linux 11 (Bullseye)) sh -n OK; apply=0, verify=127, repoMatches=2; NOT_APPLICABLE: target package not installed
-[PASSED] vm-rocky-8       | GATE:1:0:1:0:1     |  11562ms | [vm-rocky-8] (Rocky Linux 8 / RHEL 8 (Green Obsidian)) sh -n OK; apply=0, verify=1, repoMatches=0; NOT_APPLICABLE: target package not installed
-```
-
-</details>
-
-<details>
-<summary><strong>Fail-Closed Abstention (Refused to Mutate Without Verified Mitigation)</strong> — <code>CVE-2026-135150</code> (<code>EXPR-NGINX-HTTP-HARDENING</code>, verified <code>2026-12-05 13:37Z</code>)</summary>
-
-- **Advisory:** `CVE-2026-135150` — CVE-2026-135150: Eclipse Foundation Eclipse Ditto (CWE-290: Authentication Bypass by Spoofing) (`CRITICAL`)
-- **Live Proof JSON:** [FBOM-UVI-2026-11-00029938](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00029938) | **SHA-256:** `sha256:78b059c6eab68dbe3679ac80f…`
-- **Sandbox Verdict:** `0 PASSED` · `21 FAILED` · `3 N/A`
-
-```text
-[FAILED] vm-ubuntu        | GATE:1:2:1:0:1     |    358ms | [vm-ubuntu] (Ubuntu 24.04.5 LTS (Noble Numbat)) Gate GATE:1:2:1:0:1 failed (syn=True, apply_out='UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150', ver_out='')
-[FAILED] vm-debian        | GATE:1:2:1:0:1     |   1098ms | [vm-debian] (Debian GNU/Linux 12 (Bookworm)) Gate GATE:1:2:1:0:1 failed (syn=True, apply_out='UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150', ver_out='')
-[FAILED] vm-rocky         | GATE:1:2:1:0:1     |    304ms | [vm-rocky] (Rocky Linux 9.4 / RHEL 9 (Blue Onyx)) Gate GATE:1:2:1:0:1 failed (syn=True, apply_out='UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150', ver_out='')
-[FAILED] vm-alpine        | GATE:1:2:1:0:1     |    240ms | [vm-alpine] (Alpine Linux v3.20 / Wolfi) Gate GATE:1:2:1:0:1 failed (syn=True, apply_out='UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150', ver_out='')
-[FAILED] vm-suse          | GATE:1:2:1:0:1     |    322ms | [vm-suse] (SUSE Linux Enterprise / openSUSE Leap 15.6) Gate GATE:1:2:1:0:1 failed (syn=True, apply_out='UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150', ver_out='')
-[FAILED] vm-arch          | GATE:1:2:1:0:1     |    321ms | [vm-arch] (Arch Linux Rolling) Gate GATE:1:2:1:0:1 failed (syn=True, apply_out='UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150', ver_out='')
-[FAILED] vm-freebsd       | GATE:1:2:1:0:1     |   1449ms | [vm-freebsd] (FreeBSD 15.1-RELEASE-p6 (Sovereign)) Gate GATE:1:2:1:0:1 failed (syn=True, apply_out='UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150', ver_out='')
-[FAILED] vm-ubuntu-2204   | GATE:1:2:1:0:1     |    273ms | [vm-ubuntu-2204] (Ubuntu 22.04 LTS (Jammy Jellyfish)) Gate GATE:1:2:1:0:1 failed (syn=True, apply_out='UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150', ver_out='')
-[FAILED] vm-debian-11     | GATE:1:2:1:0:1     |    304ms | [vm-debian-11] (Debian GNU/Linux 11 (Bullseye)) Gate GATE:1:2:1:0:1 failed (syn=True, apply_out='UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150', ver_out='')
-[FAILED] vm-rocky-8       | GATE:1:2:1:0:1     |    358ms | [vm-rocky-8] (Rocky Linux 8 / RHEL 8 (Green Obsidian)) Gate GATE:1:2:1:0:1 failed (syn=True, apply_out='UNSUPPORTED: No verified OS package or CVE-specific mitigation for CVE-2026-135150', ver_out='')
+[PASSED] vm-ubuntu-2204   | GATE:1:0:0:0:1     |    334ms | [vm-ubuntu-2204] (Ubuntu 22.04 LTS (Jammy Jellyfish)) 5-step gate GATE:1:0:0:0:1 passed in 334ms
+[PASSED] vm-debian-11     | GATE:1:0:0:0:1     |    366ms | [vm-debian-11] (Debian GNU/Linux 11 (Bullseye)) 5-step gate GATE:1:0:0:0:1 passed in 366ms
+[PASSED] vm-rocky-8       | GATE:1:0:0:0:1     |    485ms | [vm-rocky-8] (Rocky Linux 8 / RHEL 8 (Green Obsidian)) 5-step gate GATE:1:0:0:0:1 passed in 485ms
 ```
 
 </details>
@@ -294,7 +263,7 @@ Don't take a committed Markdown file at face value — every number above can be
 curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'
 
 # 2. Inspect any individual Fix Bill of Materials (FBOM-1.0) proof record
-curl -fsSL 'https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000242' | jq '.fbom | {fbomId, cveOrBundleId, verificationOrigin, provenance}'
+curl -fsSL 'https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91134790' | jq '.fbom | {fbomId, cveOrBundleId, verificationOrigin, provenance}'
 
 # 3. Verify live Ed25519 signatures, 1-byte tamper rejection, and fail-closed abstentions (no root, no Exultia code)
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
