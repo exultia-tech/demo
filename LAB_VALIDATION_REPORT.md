@@ -1,12 +1,12 @@
-<!-- exultia-lab-fingerprint: 095e5253bcb68b211ad446d0c6c6a22b4ccfb89a2751830c226f1d79e44913d7 -->
+<!-- exultia-lab-fingerprint: 8222e17960f2d2d8aa3d656e5d921eaee3cd0dcc1ddfb7153220d12ce7e3ef23 -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record and SHA-256 digest.
 
-- **Report Generated (UTC):** `2026-12-06 07:28Z`  
-- **Latest Lab Verification (UTC):** `2026-12-06 05:51Z`  
+- **Report Generated (UTC):** `2026-12-06 20:28Z`  
+- **Latest Lab Verification (UTC):** `2026-12-06 16:06Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Live Public API Source:** [`https://exultia.tech/api/validation/lab-report`](https://exultia.tech/api/validation/lab-report)
 
@@ -16,9 +16,9 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **23,851** total (`+428` last 7d / `+10,135` last 30d) | Newly disclosed CVEs & security advisories are continuously ingested daily. |
-| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,339** verified (`+460` 24h / `+6,409` 7d / `+15,596` 30d) | Remediations are executed and verified across live multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`). |
-| **Fail-Closed Queue / Honest Abstentions** | **469** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **23,858** total (`+434` last 7d / `+10,141` last 30d) | Newly disclosed CVEs & security advisories are continuously ingested daily. |
+| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,340** verified (`+424` 24h / `+6,410` 7d / `+15,595` 30d) | Remediations are executed and verified across live multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`). |
+| **Fail-Closed Queue / Honest Abstentions** | **475** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
 | **Continuous Multi-OS Lab Fleet** | **21 active Linux/BSD sandboxes** (+ 3 Windows Server descriptors) | Covers Ubuntu, Debian, Rocky/CentOS, openSUSE, Arch, Alpine, and live FreeBSD 15.1 QEMU VM across 7 package managers. |
 | **Adversarial Semantic Validation Corpus** | **115/115 PASS** (`100%` precision, `0%` false remediations, `100%` abstention accuracy) | Verified against adversarial false-positive, wrong-package substitution, and cross-OS edge cases. |
 | **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #32](https://github.com/exultia-tech/demo/actions/runs/47526874588) (`2026-12-05 13:47Z`) | End-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation on Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
@@ -42,6 +42,7 @@ Below is a diverse live sample of the most recently validated advisories across 
 
 | Verified (UTC) | CVE / Advisory (Live FBOM) | Severity | Issue & Implemented Rule | 4 Vetted Distros | Full Fleet | Gate Proof |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-06 16:06Z` | [`CVE-2026-137818`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91137818) | 🟡 `MEDIUM` (6.1) | corosync-qdevice (corosync-qdevice) Debian security update<br>`EXPR-COROSYNC-QDEVICE-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1959ms) |
 | `2026-12-06 05:51Z` | [`CVE-2026-145068`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91145068) | 🟡 `MEDIUM` (6.1) | freerdp2 (freerdp2) Debian security update<br>`EXPR-FREERDP2-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1866ms) |
 | `2026-12-06 05:41Z` | [`CVE-2026-145046`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91145046) | 🟡 `MEDIUM` (6.1) | freerdp2 (freerdp2) Debian security update<br>`EXPR-FREERDP2-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1857ms) |
 | `2026-12-05 21:43Z` | [`CVE-2026-134790`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91134790) | 🟡 `MEDIUM` (6.1) | symfony (symfony) Debian security update<br>`EXPR-SYMFONY-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (2843ms) |
@@ -61,13 +62,13 @@ Below is a diverse live sample of the most recently validated advisories across 
 | `2026-12-05 21:41Z` | [`CVE-2026-110168`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91110168) | 🟡 `MEDIUM` (6.1) | chromium (chromium) Debian security update<br>`EXPR-CHROMIUM-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1928ms) |
 | `2026-12-05 21:32Z` | [`CVE-2026-109378`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91109378) | 🟡 `MEDIUM` (6.1) | spip (spip) Debian security update<br>`EXPR-SPIP-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (1971ms) |
 | `2026-12-05 21:32Z` | [`CVE-2026-109125`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91109125) | 🟡 `MEDIUM` (6.1) | unbound (unbound) Debian security update<br>`EXPR-UNBOUND-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (2013ms) |
-| `2026-12-05 21:32Z` | [`CVE-2026-108518`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91108518) | 🟡 `MEDIUM` (6.1) | libdbi-perl (libdbi-perl) Debian security update<br>`EXPR-LIBDBI-PERL-PACKAGE-UPGRADE` | `Ubu:N/A Deb:✅ Rky:N/A Alp:N/A` | **4/4** PASS (20 N/A) | `GATE:127:0:127:0:127` (2026ms) |
 
 <details>
 <summary><strong>Expand Raw Chronological Latest 25 Lab Verifications (with FBOM SHA-256 Digests)</strong></summary>
 
 | Verified (UTC) | Advisory | Rule Family | Tech | Passed / Applicable | FBOM SHA-256 Digest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-06 16:06Z` | [`CVE-2026-137818`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91137818) | `EXPR-COROSYNC-QDEVICE-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:395d7deac98c13a0…` |
 | `2026-12-06 05:51Z` | [`CVE-2026-145068`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91145068) | `EXPR-FREERDP2-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:db089e250664c61f…` |
 | `2026-12-06 05:41Z` | [`CVE-2026-145046`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91145046) | `EXPR-FREERDP2-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:07fc6b6223e62322…` |
 | `2026-12-06 05:41Z` | [`CVE-2026-145027`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91145027) | `EXPR-FREERDP2-PACKAGE-UPGRADE` | `c/c++` | `4/4` | `sha256:9bc06be5f9b2a823…` |
@@ -92,7 +93,6 @@ Below is a diverse live sample of the most recently validated advisories across 
 | `2026-12-06 04:30Z` | [`CVE-2026-91947`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91091947) | `EXPR-FREERDP2-PACKAGE-UPGRADE` | `c/c++` | `4/4` | `sha256:3e01be999531323e…` |
 | `2026-12-06 04:10Z` | [`CVE-2026-91946`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91091946) | `EXPR-FREERDP2-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:66b58d3eb9e4d019…` |
 | `2026-12-06 04:10Z` | [`CVE-2026-85090`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91085090) | `EXPR-FREERDP2-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:ef728eb61c022f94…` |
-| `2026-12-06 04:10Z` | [`CVE-2026-85089`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91085089) | `EXPR-FREERDP2-PACKAGE-UPGRADE` | `linux` | `4/4` | `sha256:ed3ad7a1dd4dae9c…` |
 
 </details>
 
@@ -112,7 +112,7 @@ _All currently queued items have passed lab verification; zero unresolved fail-c
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2026-12-06` | 4 | **25** | 254 | `██████` |
+| `2026-12-06` | 10 | **26** | 260 | `██████` |
 | `2026-12-05` | 76 | **470** | 215 | `███████████` |
 | `2026-12-04` | 6 | **38** | 0 | `███████` |
 | `2026-12-03` | 111 | **134** | 0 | `█████████` |
@@ -263,7 +263,7 @@ Don't take a committed Markdown file at face value — every number above can be
 curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'
 
 # 2. Inspect any individual Fix Bill of Materials (FBOM-1.0) proof record
-curl -fsSL 'https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91145068' | jq '.fbom | {fbomId, cveOrBundleId, verificationOrigin, provenance}'
+curl -fsSL 'https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91137818' | jq '.fbom | {fbomId, cveOrBundleId, verificationOrigin, provenance}'
 
 # 3. Verify live Ed25519 signatures, 1-byte tamper rejection, and fail-closed abstentions (no root, no Exultia code)
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
