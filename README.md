@@ -38,7 +38,7 @@ Inspect live feed cryptography and fail-closed safety guarantees from any workst
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
 python3 verify-provenance.py
 
-# Inspect Exultia's Ed25519 provenance public key, 115-scenario corpus, live 28-sandbox lab report & 78-control drift baseline
+# Inspect Exultia's Ed25519 provenance public key, 115-scenario corpus, live 24-sandbox lab report & 78-control drift baseline
 curl -fsSL https://exultia.tech/api/provenance/key | jq .
 curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
 curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'

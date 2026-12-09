@@ -192,6 +192,8 @@ def _display_tech_for_rule(rule_id: str, raw_tech: str) -> str:
         return "network-perimeter"
     if ru.startswith("EXPR-APP-DEPENDENCY"):
         return "app-dependencies"
+    if ru.startswith("EXPR-WINDOWS-"):
+        return "windows"
     if ru.startswith("NEURAL-"):
         return "runtime-policy"
     m = re.match(r"^EXPR-([A-Z0-9-]+)-PACKAGE-UPGRADE$", ru)
@@ -289,7 +291,7 @@ def render_report_markdown(
             "**Proof of continuous function — no local lab required.** This document is automatically regenerated "
             "and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and "
             "independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable "
-            "**FBOM-1.0** (Fix Bill of Materials) JSON record and SHA-256 digest."
+            "**FBOM-1.0** (Fix Bill of Materials) JSON record, SHA-256 digest, and Ed25519 signature."
         )
 
     lines.append("")
@@ -370,7 +372,7 @@ def render_report_markdown(
     lines.append("| :--- | :--- |")
     lines.append("| `GATE:1:0:0:0:1` | **Reversible Runtime Guard Verified:** Target verified exposed before (`1`) → fix applied cleanly (`0`) → verified mitigated (`0`) → rolled back cleanly (`0`) → original state restored (`1`). |")
     lines.append("| `GATE:0:0:0:0:0` (`UPGRADED: old -> new`) | **Native Package / Policy Verified:** Shell syntax validated (`sh -n`) and native distro package manager upgrade or compliance check completed cleanly (`0`); pinned vulnerable baselines record exact `BEFORE -> AFTER` package version diffs. |")
-    lines.append("| `GATE:1:0:1:0:1` or `GATE:127:0:127:0:127` | **Safe Non-Destructive Skip (`NOT_APPLICABLE`):** Target package/service is absent in that minimal OS image; remediation verified syntax-clean and refused to install unrelated software. |")
+    lines.append("| `N/A:PKG_ABSENT` | **Safe Non-Destructive Skip (`N/A`):** Target package/service is absent in that minimal OS image; remediation verified syntax-clean (`sh -n`) and recorded `N/A` (never `PASSED`) without installing unrelated software. |")
     lines.append("| `GATE:1:2:1:0:1` | **Honest Fail-Closed Abstention:** Remediation exited `2` (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) with zero host mutation; advisory is **not** promoted to `LAB_AND_VENDOR_VERIFIED`. |")
     lines.append("")
     lines.append("---")
