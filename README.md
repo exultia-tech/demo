@@ -7,7 +7,7 @@ An auditable, self-contained evaluation and verification harness for skeptical s
 
 Rather than asking you to trust a vendor dashboard or canned output, every check runs against live `https://exultia.tech` feeds and verifies results using independent OS tools (`python3-cryptography`, `sha256sum`, `sshd -T`, `nft`, `dpkg-query` / `rpm` / `apk`, and `sysctl`).
 
-> **Want proof of function without setting up your own lab?** Read the auto-updated [**Live Multi-OS Validation Lab Report (`LAB_VALIDATION_REPORT.md`)**](LAB_VALIDATION_REPORT.md), browse the interactive [**Live Lab Proofs Portal**](https://exultia.tech/wiki#live-lab-proofs) and [**Public CVE Catalog & FBOM-1.0 Proof Matrix**](https://exultia.tech/cve), or explore the rolling daily archive in [**`lab-reports/`**](lab-reports/README.md) — updated every 6 hours with real newly disclosed CVEs tested across **30 registered Linux sandboxes** (including **4 pinned unpatched point-release baselines** capturing real `BEFORE -> AFTER` package upgrades and **2 full-kernel Hyper-V VMs** validating Ubuntu 22.04.0 GA patching and CentOS 7.9 EOL dead-mirror exception handling).
+> **Want proof of function without setting up your own lab?** Read the auto-updated [**Live Multi-OS Validation Lab Report (`LAB_VALIDATION_REPORT.md`)**](LAB_VALIDATION_REPORT.md), browse the interactive [**Live Lab Proofs Portal**](https://exultia.tech/wiki#live-lab-proofs) and [**Public CVE Catalog & FBOM-1.0 Proof Matrix**](https://exultia.tech/cve), or explore the rolling daily archive in [**`lab-reports/`**](lab-reports/README.md) — updated every 6 hours with real newly disclosed CVEs tested across **28 registered Linux sandboxes** (including **4 pinned unpatched point-release baselines** and a **full-kernel Hyper-V Ubuntu 22.04.0 GA VM** capturing real `BEFORE -> AFTER` package upgrades).
 >
 > **How Vantage Connects to the Exultia Daemon:** The [Vantage Intelligence Feed](https://exultia.tech/app/uvi) tracks **311 sources** (130 structured advisories + 181 RSS connectors), filters out unsupported clutter in the web feed while keeping fail-closed abstentions inspectable via API/CLI, verifies every executable fix across our sandbox fleet into a signed **FBOM-1.0** record, and serves signed guidance to the local `exultia` daemon — which applies only what matches your host's installed packages inside rollback-safe health checks. Live vulnerable-baseline proof examples: [`CVE-2026-120665`](https://exultia.tech/cve/cve-2026-120665) (OpenSSL), [`CVE-2024-6409`](https://exultia.tech/cve/cve-2024-6409) (OpenSSH), [`CVE-2026-3783`](https://exultia.tech/cve/cve-2026-3783) (curl), and [`CVE-2026-141596`](https://exultia.tech/cve/cve-2026-141596) (Expat).
 >
@@ -38,7 +38,7 @@ Inspect live feed cryptography and fail-closed safety guarantees from any workst
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
 python3 verify-provenance.py
 
-# Inspect Exultia's Ed25519 provenance public key, 115-scenario corpus, live 30-sandbox lab report & 78-control drift baseline
+# Inspect Exultia's Ed25519 provenance public key, 115-scenario corpus, live 28-sandbox lab report & 78-control drift baseline
 curl -fsSL https://exultia.tech/api/provenance/key | jq .
 curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
 curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'

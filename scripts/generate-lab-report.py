@@ -329,15 +329,14 @@ def render_report_markdown(
     active_cnt = int(summary.get("activeSandboxTargetsCount") or 0)
     total_fleet_cnt = int(summary.get("registeredFleetDescriptorsCount") or len(fleet))
     vuln_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") == "vulnerable-baseline")
-    eol_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") == "eol-baseline")
     baseline_note = (
-        f" (including **{vuln_cnt}** pinned/full-kernel vulnerable baselines + **{eol_cnt}** EOL dead-mirror VM)"
-        if (vuln_cnt or eol_cnt)
+        f" (including **{vuln_cnt}** pinned/full-kernel vulnerable baselines)"
+        if vuln_cnt
         else ""
     )
     lines.append(
         f"| **Continuous Multi-OS Lab Fleet** | **{active_cnt} active sandboxes** ({total_fleet_cnt} registered){baseline_note} | "
-        f"Covers Ubuntu, Debian, Rocky/AlmaLinux/CentOS, openSUSE, Arch, and Alpine — including unpatched point-release Docker baselines & full-kernel Hyper-V VMs (Ubuntu 22.04.0 GA + CentOS 7.9 EOL) reverted deterministically between runs. |"
+        f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, and Alpine — including unpatched point-release Docker baselines & a full-kernel Hyper-V Ubuntu 22.04.0 GA VM reverted deterministically between runs. |"
     )
     lines.append(
         f"| **Adversarial Semantic Validation Corpus** | **{corpus.get('passedScenarios', 0)}/{corpus.get('totalScenarios', 0)} PASS** "
@@ -371,7 +370,6 @@ def render_report_markdown(
     lines.append("| :--- | :--- |")
     lines.append("| `GATE:1:0:0:0:1` | **Reversible Runtime Guard Verified:** Target verified exposed before (`1`) → fix applied cleanly (`0`) → verified mitigated (`0`) → rolled back cleanly (`0`) → original state restored (`1`). |")
     lines.append("| `GATE:0:0:0:0:0` (`UPGRADED: old -> new`) | **Native Package / Policy Verified:** Shell syntax validated (`sh -n`) and native distro package manager upgrade or compliance check completed cleanly (`0`); pinned vulnerable baselines record exact `BEFORE -> AFTER` package version diffs. |")
-    lines.append("| `EOL_DEAD_MIRROR_HANDLED` | **EOL Exception-Handling Verified:** Dead upstream mirror (e.g., CentOS 7.9 EOL `mirrorlist.centos.org`) detected cleanly without crashing; compensating controls validated separately. |")
     lines.append("| `GATE:1:0:1:0:1` or `GATE:127:0:127:0:127` | **Safe Non-Destructive Skip (`NOT_APPLICABLE`):** Target package/service is absent in that minimal OS image; remediation verified syntax-clean and refused to install unrelated software. |")
     lines.append("| `GATE:1:2:1:0:1` | **Honest Fail-Closed Abstention:** Remediation exited `2` (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) with zero host mutation; advisory is **not** promoted to `LAB_AND_VENDOR_VERIFIED`. |")
     lines.append("")
@@ -512,7 +510,7 @@ def render_report_markdown(
     lines.append("")
     lines.append(
         "Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, pinned unpatched point-release baselines "
-        "(ephemeral `--rm` containers for package upgrades), and full-kernel Hyper-V VMs with deterministic snapshot reversion "
+        "(ephemeral `--rm` containers for package upgrades), and a full-kernel Hyper-V Ubuntu 22.04.0 GA VM with deterministic snapshot reversion "
         "(plus the 4 vetted production distributions verified independently via GitHub Actions 9-Gate CI):"
     )
     lines.append("")
@@ -520,7 +518,6 @@ def render_report_markdown(
         cat_labels = {
             "vetted-linux": "Vetted Linux (Continuous Lab + 9-Gate CI)",
             "vulnerable-baseline": "Vulnerable Baseline (Pinned Point-Release / Hyper-V Full Kernel)",
-            "eol-baseline": "EOL Dead-Mirror Baseline (Hyper-V Exception Handling)",
             "extended-linux": "Extended Linux Matrix (Continuous Lab)",
             "bsd-qemu": "BSD QEMU VM (Optional Lab Target)",
             "windows-hyperv": "Legacy Fleet Descriptor (Inactive)",

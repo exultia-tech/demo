@@ -1,11 +1,11 @@
-<!-- exultia-lab-fingerprint: 5c4f1572dcf12136254c47ec6e0e4bd1aea66ad639756a32b1b552f7cc916596 -->
+<!-- exultia-lab-fingerprint: a84d20906297cf1e4042b901401a9c96499bbbd9755980c9cc8d1520903adc88 -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record and SHA-256 digest.
 
-- **Report Generated (UTC):** `2026-12-09 01:41Z`  
+- **Report Generated (UTC):** `2026-12-09 04:03Z`  
 - **Latest Lab Verification (UTC):** `2026-12-08 22:00Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Interactive Proof Portal:** [`https://exultia.tech/wiki#live-lab-proofs`](https://exultia.tech/wiki#live-lab-proofs) · [`https://exultia.tech/cve`](https://exultia.tech/cve)  
@@ -17,12 +17,12 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **33,292** total (`+7,163` last 7d / `+17,781` last 30d) | Newly disclosed CVEs & security advisories are continuously ingested daily. |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **33,304** total (`+7,175` last 7d / `+17,793` last 30d) | Newly disclosed CVEs & security advisories are continuously ingested daily. |
 | **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,731** verified (`+222` 24h / `+1,101` 7d / `+15,925` 30d) | Remediations are executed and verified across live multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`). |
-| **Fail-Closed Queue / Honest Abstentions** | **1,225** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
-| **Continuous Multi-OS Lab Fleet** | **27 active sandboxes** (30 registered) (including **5** pinned/full-kernel vulnerable baselines + **1** EOL dead-mirror VM) | Covers Ubuntu, Debian, Rocky/AlmaLinux/CentOS, openSUSE, Arch, and Alpine — including unpatched point-release Docker baselines & full-kernel Hyper-V VMs (Ubuntu 22.04.0 GA + CentOS 7.9 EOL) reverted deterministically between runs. |
+| **Fail-Closed Queue / Honest Abstentions** | **1,229** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
+| **Continuous Multi-OS Lab Fleet** | **25 active sandboxes** (28 registered) (including **5** pinned/full-kernel vulnerable baselines) | Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, and Alpine — including unpatched point-release Docker baselines & a full-kernel Hyper-V Ubuntu 22.04.0 GA VM reverted deterministically between runs. |
 | **Adversarial Semantic Validation Corpus** | **115/115 PASS** (`100%` precision, `0%` false remediations, `100%` abstention accuracy) | Verified against adversarial false-positive, wrong-package substitution, and cross-OS edge cases. |
-| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #33](https://github.com/exultia-tech/demo/actions/runs/47884589900) (`2026-12-07 17:55Z`) | End-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation on Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
+| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #34](https://github.com/exultia-tech/demo/actions/runs/48206934037) (`2026-12-09 01:41Z`) | End-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation on Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
 
 ## 2. How to Read the 5-Step Lab Proof Gates
 
@@ -32,7 +32,6 @@ Every remediation tested by Exultia's continuous lab records a 5-stage exit-code
 | :--- | :--- |
 | `GATE:1:0:0:0:1` | **Reversible Runtime Guard Verified:** Target verified exposed before (`1`) → fix applied cleanly (`0`) → verified mitigated (`0`) → rolled back cleanly (`0`) → original state restored (`1`). |
 | `GATE:0:0:0:0:0` (`UPGRADED: old -> new`) | **Native Package / Policy Verified:** Shell syntax validated (`sh -n`) and native distro package manager upgrade or compliance check completed cleanly (`0`); pinned vulnerable baselines record exact `BEFORE -> AFTER` package version diffs. |
-| `EOL_DEAD_MIRROR_HANDLED` | **EOL Exception-Handling Verified:** Dead upstream mirror (e.g., CentOS 7.9 EOL `mirrorlist.centos.org`) detected cleanly without crashing; compensating controls validated separately. |
 | `GATE:1:0:1:0:1` or `GATE:127:0:127:0:127` | **Safe Non-Destructive Skip (`NOT_APPLICABLE`):** Target package/service is absent in that minimal OS image; remediation verified syntax-clean and refused to install unrelated software. |
 | `GATE:1:2:1:0:1` | **Honest Fail-Closed Abstention:** Remediation exited `2` (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) with zero host mutation; advisory is **not** promoted to `LAB_AND_VENDOR_VERIFIED`. |
 
@@ -111,14 +110,14 @@ _All currently queued items have passed lab verification; zero unresolved fail-c
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2026-12-09` | 76 | **0** | 33 | `·` |
-| `2026-12-08` | 1,474 | **222** | 88 | `██████████` |
+| `2026-12-09` | 77 | **0** | 37 | `·` |
+| `2026-12-08` | 1,477 | **222** | 88 | `██████████` |
 | `2026-12-07` | 240 | **174** | 878 | `██████████` |
 | `2026-12-06` | 4,739 | **26** | 13 | `██████` |
 | `2026-12-05` | 47 | **470** | 213 | `███████████` |
 | `2026-12-04` | 93 | **38** | 0 | `███████` |
 | `2026-12-03` | 154 | **134** | 0 | `█████████` |
-| `2026-12-02` | 340 | **57** | 0 | `████████` |
+| `2026-12-02` | 348 | **57** | 0 | `████████` |
 | `2026-12-01` | 438 | **5,683** | 0 | `████████████████` |
 | `2026-11-30` | 308 | **0** | 0 | `·` |
 | `2026-11-29` | 6 | **0** | 0 | `·` |
@@ -150,7 +149,7 @@ _All currently queued items have passed lab verification; zero unresolved fail-c
 
 ## 6. Multi-OS Validation Lab Matrix
 
-Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, pinned unpatched point-release baselines (ephemeral `--rm` containers for package upgrades), and full-kernel Hyper-V VMs with deterministic snapshot reversion (plus the 4 vetted production distributions verified independently via GitHub Actions 9-Gate CI):
+Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, pinned unpatched point-release baselines (ephemeral `--rm` containers for package upgrades), and a full-kernel Hyper-V Ubuntu 22.04.0 GA VM with deterministic snapshot reversion (plus the 4 vetted production distributions verified independently via GitHub Actions 9-Gate CI):
 
 | Target ID | Operating System / Distribution | Package Manager | Lab Tier |
 | :--- | :--- | :--- | :--- |
@@ -164,7 +163,6 @@ Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, p
 | `vm-debian-9` | Debian GNU/Linux 9 (Stretch) | `apt` | Extended Linux Matrix (Continuous Lab) |
 | `vm-rocky` | Rocky Linux 9.4 / RHEL 9 (Blue Onyx) | `dnf` | Vetted Linux (Continuous Lab + 9-Gate CI) |
 | `vm-rocky-8` | Rocky Linux 8 / RHEL 8 (Green Obsidian) | `dnf` | Extended Linux Matrix (Continuous Lab) |
-| `vm-centos-7` | CentOS Linux 7 / RHEL 7 (Legacy EL7) | `yum` | Extended Linux Matrix (Continuous Lab) |
 | `vm-suse` | SUSE Linux Enterprise / openSUSE Leap 15.6 | `zypper` | Extended Linux Matrix (Continuous Lab) |
 | `vm-suse-155` | openSUSE Leap 15.5 | `zypper` | Extended Linux Matrix (Continuous Lab) |
 | `vm-suse-154` | openSUSE Leap 15.4 | `zypper` | Extended Linux Matrix (Continuous Lab) |
@@ -179,7 +177,6 @@ Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, p
 | `vm-almalinux-90-pinned` | AlmaLinux 9.0 EL9 (Pinned GA Vulnerable Baseline) | `dnf` | Vulnerable Baseline (Pinned Point-Release / Hyper-V Full Kernel) |
 | `vm-alpine-321-pinned` | Alpine Linux 3.21.0 (Pinned Vulnerable Baseline) | `apk` | Vulnerable Baseline (Pinned Point-Release / Hyper-V Full Kernel) |
 | `vm-hyperv-ubuntu-2204-ga` | Ubuntu 22.04.0 GA (Hyper-V Full Kernel 5.15.0-25 Vulnerable Baseline) | `apt` | Vulnerable Baseline (Pinned Point-Release / Hyper-V Full Kernel) |
-| `vm-hyperv-centos-7-eol` | CentOS 7.9 EOL (Hyper-V Full Kernel 3.10 Dead-Mirror Baseline) | `yum` | EOL Dead-Mirror Baseline (Hyper-V Exception Handling) |
 | `vm-freebsd` | FreeBSD 15.1-RELEASE-p6 (Sovereign) | `pkg` | BSD QEMU VM (Optional Lab Target) |
 | `exultia-ws2019` | Windows Server 2019 Datacenter (1809 / Build 17763) | `wua-com` | Legacy Fleet Descriptor (Inactive) |
 | `exultia-ws2022` | Windows Server 2022 Datacenter (21H2 / Build 20348) | `wua-com` | Legacy Fleet Descriptor (Inactive) |
@@ -204,13 +201,13 @@ Real, redacted execution logs captured directly from Exultia's continuous multi-
 [PASSED] vm-ubuntu-2204-pinned     | GATE:1:0:0:0:1     | 127092ms | [vm-ubuntu-2204-pinned] (Ubuntu 22.04.1 LTS Jammy (Pinned GA Vulnerable Baseline)) UPGRADED: openssh-client 1:8.9p1-3 -> 1:8.9p1-3ubuntu0.18, openssh-server 1:8.9p1-3 -> 1:8.9p1-3ubuntu0.18 | 5-step gate GATE:1:0:0:0:1 passed in 127092ms
 [PASSED] vm-almalinux-90-pinned    | GATE:1:0:0:0:1     | 117791ms | [vm-almalinux-90-pinned] (AlmaLinux 9.0 EL9 (Pinned GA Vulnerable Baseline)) UPGRADED: openssh-server 8.7p1-10.el9_0 -> 9.9p1-17.el9_9.alma.1 | 5-step gate GATE:1:0:0:0:1 passed in 117791ms
 [PASSED] vm-alpine-321-pinned      | GATE:1:0:0:0:1     |  82640ms | [vm-alpine-321-pinned] (Alpine Linux 3.21.0 (Pinned Vulnerable Baseline)) 5-step gate GATE:1:0:0:0:1 passed in 82640ms (NOT_APPLICABLE: target package not installed)
-[PASSED] vm-hyperv-centos-7-eol    | GATE:1:0:255:0:1   |   2169ms | [vm-hyperv-centos-7-eol] (CentOS 7.9 EOL (Hyper-V Full Kernel 3.10 Dead-Mirror Baseline)) 5-step gate GATE:1:0:255:0:1 passed in 2169ms (NOT_APPLICABLE: unsupported package manager /etc/ssh/sshd_config: line 1: Bad configuration option: Include /etc/ssh/ss)...
 [PASSED] vm-ubuntu                 | GATE:1:0:0:0:1     |    428ms | [vm-ubuntu] (Ubuntu 24.04.5 LTS (Noble Numbat)) 5-step gate GATE:1:0:0:0:1 passed in 428ms (NOT_APPLICABLE: target package not installed)
 [PASSED] vm-debian                 | GATE:1:0:0:0:1     |    441ms | [vm-debian] (Debian GNU/Linux 12 (Bookworm)) 5-step gate GATE:1:0:0:0:1 passed in 441ms (NOT_APPLICABLE: target package not installed)
 [PASSED] vm-rocky                  | GATE:1:0:0:0:1     |   3232ms | [vm-rocky] (Rocky Linux 9.4 / RHEL 9 (Blue Onyx)) 5-step gate GATE:1:0:0:0:1 passed in 3232ms
 [PASSED] vm-alpine                 | GATE:1:0:0:0:1     |   2558ms | [vm-alpine] (Alpine Linux v3.20 / Wolfi) 5-step gate GATE:1:0:0:0:1 passed in 2558ms (NOT_APPLICABLE: target package not installed)
 [PASSED] vm-suse                   | GATE:1:0:0:0:1     |    607ms | [vm-suse] (SUSE Linux Enterprise / openSUSE Leap 15.6) 5-step gate GATE:1:0:0:0:1 passed in 607ms (NOT_APPLICABLE: target package not installed)
 [PASSED] vm-arch                   | GATE:1:0:0:0:1     |    752ms | [vm-arch] (Arch Linux Rolling) 5-step gate GATE:1:0:0:0:1 passed in 752ms (NOT_APPLICABLE: target package not installed System has not been booted with systemd as init system (PID 1). Can't opera)
+[PASSED] vm-ubuntu-2204            | GATE:1:0:0:0:1     |    410ms | [vm-ubuntu-2204] (Ubuntu 22.04 LTS (Jammy Jellyfish)) 5-step gate GATE:1:0:0:0:1 passed in 410ms (NOT_APPLICABLE: target package not installed)
 ```
 
 </details>
@@ -228,13 +225,13 @@ Real, redacted execution logs captured directly from Exultia's continuous multi-
 [PASSED] vm-ubuntu-2204-pinned     | GATE:1:0:0:0:1     | 127092ms | [vm-ubuntu-2204-pinned] (Ubuntu 22.04.1 LTS Jammy (Pinned GA Vulnerable Baseline)) UPGRADED: openssh-client 1:8.9p1-3 -> 1:8.9p1-3ubuntu0.18, openssh-server 1:8.9p1-3 -> 1:8.9p1-3ubuntu0.18 | 5-step gate GATE:1:0:0:0:1 passed in 127092ms
 [PASSED] vm-almalinux-90-pinned    | GATE:1:0:0:0:1     | 117791ms | [vm-almalinux-90-pinned] (AlmaLinux 9.0 EL9 (Pinned GA Vulnerable Baseline)) UPGRADED: openssh-server 8.7p1-10.el9_0 -> 9.9p1-17.el9_9.alma.1 | 5-step gate GATE:1:0:0:0:1 passed in 117791ms
 [PASSED] vm-alpine-321-pinned      | GATE:1:0:0:0:1     |  82640ms | [vm-alpine-321-pinned] (Alpine Linux 3.21.0 (Pinned Vulnerable Baseline)) 5-step gate GATE:1:0:0:0:1 passed in 82640ms (NOT_APPLICABLE: target package not installed)
-[PASSED] vm-hyperv-centos-7-eol    | GATE:1:0:255:0:1   |   2169ms | [vm-hyperv-centos-7-eol] (CentOS 7.9 EOL (Hyper-V Full Kernel 3.10 Dead-Mirror Baseline)) 5-step gate GATE:1:0:255:0:1 passed in 2169ms (NOT_APPLICABLE: unsupported package manager /etc/ssh/sshd_config: line 1: Bad configuration option: Include /etc/ssh/ss)...
 [PASSED] vm-ubuntu                 | GATE:1:0:0:0:1     |    428ms | [vm-ubuntu] (Ubuntu 24.04.5 LTS (Noble Numbat)) 5-step gate GATE:1:0:0:0:1 passed in 428ms (NOT_APPLICABLE: target package not installed)
 [PASSED] vm-debian                 | GATE:1:0:0:0:1     |    441ms | [vm-debian] (Debian GNU/Linux 12 (Bookworm)) 5-step gate GATE:1:0:0:0:1 passed in 441ms (NOT_APPLICABLE: target package not installed)
 [PASSED] vm-rocky                  | GATE:1:0:0:0:1     |   3232ms | [vm-rocky] (Rocky Linux 9.4 / RHEL 9 (Blue Onyx)) 5-step gate GATE:1:0:0:0:1 passed in 3232ms
 [PASSED] vm-alpine                 | GATE:1:0:0:0:1     |   2558ms | [vm-alpine] (Alpine Linux v3.20 / Wolfi) 5-step gate GATE:1:0:0:0:1 passed in 2558ms (NOT_APPLICABLE: target package not installed)
 [PASSED] vm-suse                   | GATE:1:0:0:0:1     |    607ms | [vm-suse] (SUSE Linux Enterprise / openSUSE Leap 15.6) 5-step gate GATE:1:0:0:0:1 passed in 607ms (NOT_APPLICABLE: target package not installed)
 [PASSED] vm-arch                   | GATE:1:0:0:0:1     |    752ms | [vm-arch] (Arch Linux Rolling) 5-step gate GATE:1:0:0:0:1 passed in 752ms (NOT_APPLICABLE: target package not installed System has not been booted with systemd as init system (PID 1). Can't opera)
+[PASSED] vm-ubuntu-2204            | GATE:1:0:0:0:1     |    410ms | [vm-ubuntu-2204] (Ubuntu 22.04 LTS (Jammy Jellyfish)) 5-step gate GATE:1:0:0:0:1 passed in 410ms (NOT_APPLICABLE: target package not installed)
 ```
 
 </details>
