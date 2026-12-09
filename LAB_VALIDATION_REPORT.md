@@ -1,4 +1,4 @@
-<!-- exultia-lab-fingerprint: 412d4e96d2136ce5fb251407f525f6ca9273118d435e0e156a814c60a5e1332f -->
+<!-- exultia-lab-fingerprint: 7ca2b9fa1ca8ddea946b747ac07afe57bdfea7bfb9d60ec07596a8bcb4e8f9d7 -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
