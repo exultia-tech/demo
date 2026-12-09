@@ -3,7 +3,7 @@
 This guide explains **exactly what each evaluation stage checks, what it modifies (or leaves untouched), how to interpret the results honestly, and how to progress from a safe read-only audit to a proxied corporate pilot and staged fleet rollout**.
 
 - **Supported Vetted Linux Distributions:** Ubuntu 24.04, Debian 12, Rocky Linux 9 / RHEL, Alpine Linux 3.21
-- **Live Continuous Validation Lab Report (No Lab Setup Required):** [`LAB_VALIDATION_REPORT.md`](LAB_VALIDATION_REPORT.md) ([daily archive](lab-reports/README.md)) · [**Interactive Live Lab Proofs**](https://exultia.tech/wiki#live-lab-proofs)
+- **Live Continuous Validation Lab Report (No Lab Setup Required):** [`LAB_VALIDATION_REPORT.md`](LAB_VALIDATION_REPORT.md) ([daily archive](lab-reports/README.md))
 - **Public CVE Catalog & FBOM-1.0 Proof Matrix:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · [**Vantage Intelligence Feed**](https://exultia.tech/app/uvi)
 - **AI-Assisted Setup Prompt:** [`AI_VALIDATION_GUIDE.md`](AI_VALIDATION_GUIDE.md)
 - **Live Platform Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)

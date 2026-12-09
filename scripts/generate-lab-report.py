@@ -301,7 +301,7 @@ def render_report_markdown(
     )
     if not is_daily_snapshot:
         lines.append("- **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  ")
-    lines.append("- **Interactive Proof Portal:** [`https://exultia.tech/wiki#live-lab-proofs`](https://exultia.tech/wiki#live-lab-proofs) · [`https://exultia.tech/cve`](https://exultia.tech/cve)  ")
+    lines.append("- **Public CVE Proof Catalog:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · **Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)  ")
     lines.append("- **Live Public API Source:** [`https://exultia.tech/api/validation/lab-report`](https://exultia.tech/api/validation/lab-report)")
     lines.append("")
     lines.append("---")

@@ -8,7 +8,7 @@
 - **Report Generated (UTC):** `2026-12-09 04:03Z`  
 - **Latest Lab Verification (UTC):** `2026-12-08 22:00Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
-- **Interactive Proof Portal:** [`https://exultia.tech/wiki#live-lab-proofs`](https://exultia.tech/wiki#live-lab-proofs) · [`https://exultia.tech/cve`](https://exultia.tech/cve)  
+- **Public CVE Proof Catalog:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · **Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)  
 - **Live Public API Source:** [`https://exultia.tech/api/validation/lab-report`](https://exultia.tech/api/validation/lab-report)
 
 ---
