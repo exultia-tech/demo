@@ -3,7 +3,8 @@
 This guide explains **exactly what each evaluation stage checks, what it modifies (or leaves untouched), how to interpret the results honestly, and how to progress from a safe read-only audit to a proxied corporate pilot and staged fleet rollout**.
 
 - **Supported Vetted Linux Distributions:** Ubuntu 24.04, Debian 12, Rocky Linux 9 / RHEL, Alpine Linux 3.21
-- **Live Continuous Validation Lab Report (No Lab Setup Required):** [`LAB_VALIDATION_REPORT.md`](LAB_VALIDATION_REPORT.md) ([daily archive](lab-reports/README.md))
+- **Live Continuous Validation Lab Report (No Lab Setup Required):** [`LAB_VALIDATION_REPORT.md`](LAB_VALIDATION_REPORT.md) ([daily archive](lab-reports/README.md)) · [**Interactive Live Lab Proofs**](https://exultia.tech/wiki#live-lab-proofs)
+- **Public CVE Catalog & FBOM-1.0 Proof Matrix:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · [**Vantage Intelligence Feed**](https://exultia.tech/app/uvi)
 - **AI-Assisted Setup Prompt:** [`AI_VALIDATION_GUIDE.md`](AI_VALIDATION_GUIDE.md)
 - **Live Platform Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
 - **Verification Harness Source:** [`https://github.com/exultia-tech/demo`](https://github.com/exultia-tech/demo)
@@ -32,6 +33,8 @@ python3 verify-provenance.py
 
 curl -fsSL https://exultia.tech/api/provenance/key | jq .
 curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
+curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'
+curl -fsSL "https://exultia.tech/api/fbom?id=CVE-2026-120665" | jq '.fbom | {fbomId, verificationOrigin, sandboxCount: (.labFleetResults | length)}'
 curl -fsSL https://exultia.tech/api/compliance/drift-baseline | jq '.summary'
 ```
 
@@ -107,7 +110,6 @@ curl -fsSL --proxy http://proxy.corp.internal:3128 --cacert /etc/ssl/certs/corp-
 
 - **Supported CA formats:** PEM files, DER certificates, or OpenSSL hash certificate directories (`--ca-cert` / `--ca-bundle` / `--cacert`). Custom CAs are merged on top of the OS CA bundle while keeping `CERT_REQUIRED` and `check_hostname=True` strictly enabled.
 - **Persistence:** `install.sh` writes `[network]` (`proxy`, `no_proxy`, `ca_bundle`) into `/etc/exultia/exultia.conf` (`0600`) and exports proxy/CA env vars into `/etc/exultia/env` (`0600`), automatically loaded by `systemd` (`EnvironmentFile=-/etc/exultia/env`) and OpenRC.
-- **Windows Server (`install.ps1`):** Set `$env:EXULTIA_PROXY`, `$env:EXULTIA_NO_PROXY`, and `$env:EXULTIA_CA_BUNDLE` before running `irm https://exultia.tech/install.ps1 | iex` (validates custom CAs via strict `X509Chain`).
 - **Self-Hosted Web Console:** Set `NODE_EXTRA_CA_CERTS=/path/to/corp-root.pem` in Next.js runtime env for outbound TLS requests.
 
 ### Self-Healing Governance & Privacy Verification

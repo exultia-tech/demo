@@ -4,7 +4,7 @@ Want to hand validation container or VM setup off to your AI assistant of choice
 
 The prompt instructs the assistant to **verify corporate network/TLS connectivity first**, build **isolated, disposable validation environments** (containers or VMs) across Exultia's vetted distributions, prove live Vantage feed remediation (`EXPOSED -> FIXED -> RESTORED`) using independent OS tools, and tear down all temporary artifacts cleanly afterward.
 
-> **Related Docs:** [`README.md`](README.md) · [**`LAB_VALIDATION_REPORT.md`**](LAB_VALIDATION_REPORT.md) *(live lab proof, no setup needed)* · [`EVALUATION.md`](EVALUATION.md) · [`MICROVM_LAB.md`](MICROVM_LAB.md) · [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
+> **Related Docs:** [`README.md`](README.md) · [**`LAB_VALIDATION_REPORT.md`**](LAB_VALIDATION_REPORT.md) *(live 30-sandbox lab proof, no setup needed)* · [**Live Lab Proofs Portal**](https://exultia.tech/wiki#live-lab-proofs) · [**Public CVE Proofs**](https://exultia.tech/cve) · [`EVALUATION.md`](EVALUATION.md) · [`MICROVM_LAB.md`](MICROVM_LAB.md) · [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
 
 ---
 
@@ -49,7 +49,7 @@ Classify and report any failure explicitly:
    - Base each image on an official supported tag (`ubuntu:24.04`, `debian:bookworm`, `rockylinux/rockylinux:9.3`, or `alpine:3.21.0`).
    - Install prerequisites (`curl`, `ca-certificates`, `bash`, `python3`, `python3-cryptography` / `py3-cryptography`, `openssh-server`, `nftables`, `jq`, `iproute2`, `procps`, `sudo`). On Debian/Ubuntu containers, enable `echo 'force-unsafe-io' > /etc/dpkg/dpkg.cfg.d/02apt-speedup` so `dpkg` fsyncs do not stall inside overlayfs.
    - Install Exultia fail-closed via `EXULTIA_REQUIRE_CHECKSUM=1 EXULTIA_REQUIRE_PROVENANCE=1`, passing `--proxy`, `--no-proxy`, and `--ca-cert` when behind a corporate proxy, and verify `install.sh` persists `[network]` into `/etc/exultia/exultia.conf` and `/etc/exultia/env`.
-   - When testing native OS upgrades (`exultia patch --vendor`) inside a minimal Docker container that ships fully up to date, explicitly stage one downlevel package (e.g., an older `wget` on Ubuntu or equivalent) so `BEFORE < AFTER` is genuinely testable.
+   - When testing real native CVE upgrades (`exultia patch --vendor` or CVE-specific `BEFORE -> AFTER` package diffs), either start from a pinned unpatched point-release baseline (such as `debian:bookworm-20230612`, `almalinux:9.0`, or `alpine:3.21.0` without running full OS upgrades during build) or stage one downlevel package so `BEFORE < AFTER` is genuinely testable.
 3. Run the verification suite (e.g. `./verify.sh --container <distro>` with `EXULTIA_OPERATOR_KEY` set, or targeted gates + `exultia feed` + `exultia patch` + `exultia rollback`) so it proves against live Vantage feeds:
    - Ed25519 feed signature & SLSA L2 binary provenance verification (including 1-byte tamper rejection).
    - Real OS remediation (`EXPOSED -> FIXED -> RESTORED`) checked by external OS tools (`sshd -T`, `nft`, `sysctl`, `dpkg-query` / `rpm` / `apk`).

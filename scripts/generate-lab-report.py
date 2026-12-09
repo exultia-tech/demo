@@ -301,6 +301,7 @@ def render_report_markdown(
     )
     if not is_daily_snapshot:
         lines.append("- **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  ")
+    lines.append("- **Interactive Proof Portal:** [`https://exultia.tech/wiki#live-lab-proofs`](https://exultia.tech/wiki#live-lab-proofs) · [`https://exultia.tech/cve`](https://exultia.tech/cve)  ")
     lines.append("- **Live Public API Source:** [`https://exultia.tech/api/validation/lab-report`](https://exultia.tech/api/validation/lab-report)")
     lines.append("")
     lines.append("---")
@@ -327,9 +328,16 @@ def render_report_markdown(
     )
     active_cnt = int(summary.get("activeSandboxTargetsCount") or 0)
     total_fleet_cnt = int(summary.get("registeredFleetDescriptorsCount") or len(fleet))
+    vuln_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") == "vulnerable-baseline")
+    eol_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") == "eol-baseline")
+    baseline_note = (
+        f" (including **{vuln_cnt}** pinned/full-kernel vulnerable baselines + **{eol_cnt}** EOL dead-mirror VM)"
+        if (vuln_cnt or eol_cnt)
+        else ""
+    )
     lines.append(
-        f"| **Continuous Multi-OS Lab Fleet** | **{active_cnt} active Linux/BSD sandboxes** (+ {max(0, total_fleet_cnt - active_cnt)} Windows Server descriptors) | "
-        f"Covers Ubuntu, Debian, Rocky/CentOS, openSUSE, Arch, Alpine, and live FreeBSD 15.1 QEMU VM across 7 package managers. |"
+        f"| **Continuous Multi-OS Lab Fleet** | **{active_cnt} active sandboxes** ({total_fleet_cnt} registered){baseline_note} | "
+        f"Covers Ubuntu, Debian, Rocky/AlmaLinux/CentOS, openSUSE, Arch, and Alpine — including unpatched point-release Docker baselines & full-kernel Hyper-V VMs (Ubuntu 22.04.0 GA + CentOS 7.9 EOL) reverted deterministically between runs. |"
     )
     lines.append(
         f"| **Adversarial Semantic Validation Corpus** | **{corpus.get('passedScenarios', 0)}/{corpus.get('totalScenarios', 0)} PASS** "
@@ -362,7 +370,8 @@ def render_report_markdown(
     lines.append("| Gate Signature | Meaning in Plain English |")
     lines.append("| :--- | :--- |")
     lines.append("| `GATE:1:0:0:0:1` | **Reversible Runtime Guard Verified:** Target verified exposed before (`1`) → fix applied cleanly (`0`) → verified mitigated (`0`) → rolled back cleanly (`0`) → original state restored (`1`). |")
-    lines.append("| `GATE:0:0:0:0:0` | **Native Package / Policy Verified:** Shell syntax validated (`sh -n`) and native distro package manager upgrade or compliance check completed cleanly (`0`). |")
+    lines.append("| `GATE:0:0:0:0:0` (`UPGRADED: old -> new`) | **Native Package / Policy Verified:** Shell syntax validated (`sh -n`) and native distro package manager upgrade or compliance check completed cleanly (`0`); pinned vulnerable baselines record exact `BEFORE -> AFTER` package version diffs. |")
+    lines.append("| `EOL_DEAD_MIRROR_HANDLED` | **EOL Exception-Handling Verified:** Dead upstream mirror (e.g., CentOS 7.9 EOL `mirrorlist.centos.org`) detected cleanly without crashing; compensating controls validated separately. |")
     lines.append("| `GATE:1:0:1:0:1` or `GATE:127:0:127:0:127` | **Safe Non-Destructive Skip (`NOT_APPLICABLE`):** Target package/service is absent in that minimal OS image; remediation verified syntax-clean and refused to install unrelated software. |")
     lines.append("| `GATE:1:2:1:0:1` | **Honest Fail-Closed Abstention:** Remediation exited `2` (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) with zero host mutation; advisory is **not** promoted to `LAB_AND_VENDOR_VERIFIED`. |")
     lines.append("")
@@ -374,17 +383,21 @@ def render_report_markdown(
     lines.append("")
     lines.append(
         "Below is a diverse live sample of the most recently validated advisories across runtime guards, "
-        "crypto policies, kernel fixes, OS packages, and application dependencies. Click any advisory ID "
-        "to inspect its full live **FBOM-1.0** proof JSON directly from `exultia.tech`."
+        "crypto policies, kernel fixes, OS packages, and application dependencies. Click any CVE ID "
+        "to inspect its formatted advisory + interactive **FBOM-1.0 Proof Matrix**, or click `FBOM` for the raw JSON."
     )
     lines.append("")
     if highlights:
-        lines.append("| Verified (UTC) | CVE / Advisory (Live FBOM) | Severity | Issue & Implemented Rule | 4 Vetted Distros | Full Fleet | Gate Proof |")
+        lines.append("| Verified (UTC) | CVE / Advisory (Proof & FBOM) | Severity | Issue & Implemented Rule | 4 Vetted Distros | Full Fleet | Gate Proof |")
         lines.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
         for item in highlights[:20]:
             cve = str(item.get("cveId") or item.get("targetId") or "")
             api_url = str(item.get("fbomApiUrl") or "")
-            cve_link = f"[`{cve}`]({api_url})" if api_url else f"`{cve}`"
+            if cve.upper().startswith("CVE-"):
+                cve_page = f"https://exultia.tech/cve/{cve.lower()}"
+                cve_link = f"[`{cve}`]({cve_page})" + (f" ([FBOM]({api_url}))" if api_url else "")
+            else:
+                cve_link = f"[`{cve}`]({api_url})" if api_url else f"`{cve}`"
             sev = _sev_badge(str(item.get("severity") or ""), item.get("cvssScore"), bool(item.get("isKnownExploited")))
             title = _md_escape(item.get("title") or "", max_len=78)
             rule = str(item.get("ruleFamilyId") or "")
@@ -498,16 +511,19 @@ def render_report_markdown(
     lines.append("## 6. Multi-OS Validation Lab Matrix")
     lines.append("")
     lines.append(
-        "Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes and a live FreeBSD QEMU VM "
+        "Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, pinned unpatched point-release baselines "
+        "(ephemeral `--rm` containers for package upgrades), and full-kernel Hyper-V VMs with deterministic snapshot reversion "
         "(plus the 4 vetted production distributions verified independently via GitHub Actions 9-Gate CI):"
     )
     lines.append("")
     if fleet:
         cat_labels = {
             "vetted-linux": "Vetted Linux (Continuous Lab + 9-Gate CI)",
+            "vulnerable-baseline": "Vulnerable Baseline (Pinned Point-Release / Hyper-V Full Kernel)",
+            "eol-baseline": "EOL Dead-Mirror Baseline (Hyper-V Exception Handling)",
             "extended-linux": "Extended Linux Matrix (Continuous Lab)",
-            "bsd-qemu": "BSD QEMU VM (Continuous Lab)",
-            "windows-hyperv": "Windows Server Hyper-V (Fleet Descriptor)",
+            "bsd-qemu": "BSD QEMU VM (Optional Lab Target)",
+            "windows-hyperv": "Legacy Fleet Descriptor (Inactive)",
         }
         lines.append("| Target ID | Operating System / Distribution | Package Manager | Lab Tier |")
         lines.append("| :--- | :--- | :--- | :--- |")
@@ -544,9 +560,14 @@ def render_report_markdown(
             lines.append(
                 f"- **Advisory:** `{tr_cve}` — {_md_escape(tr.get('title', ''), 140)} (`{tr.get('severity', '')}`)"
             )
+            cve_page_note = (
+                f" | **Interactive Proof Matrix:** [`exultia.tech/cve/{tr_cve.lower()}`](https://exultia.tech/cve/{tr_cve.lower()})"
+                if tr_cve.upper().startswith("CVE-")
+                else ""
+            )
             lines.append(
                 f"- **Live Proof JSON:** [{tr.get('fbomId', '')}]({tr.get('fbomApiUrl', '')}) "
-                f"| **SHA-256:** `{str(tr.get('sha256Digest') or '')[:32]}…`"
+                f"| **SHA-256:** `{str(tr.get('sha256Digest') or '')[:32]}…`{cve_page_note}"
             )
             lines.append(
                 f"- **Sandbox Verdict:** `{tr.get('passedCount', 0)} PASSED` · "
@@ -556,7 +577,7 @@ def render_report_markdown(
             lines.append("```text")
             for ex in tr.get("executions") or []:
                 st = str(ex.get("status") or "UNKNOWN").ljust(6)
-                vm = str(ex.get("vmName") or "").ljust(16)
+                vm = str(ex.get("vmName") or "").ljust(25)
                 gate = str(ex.get("gateString") or "").ljust(18)
                 ms = f"{int(ex.get('durationMs') or 0):>6}ms"
                 log_txt = str(ex.get("log") or "").replace("```", "'''")

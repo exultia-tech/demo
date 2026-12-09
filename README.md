@@ -7,7 +7,9 @@ An auditable, self-contained evaluation and verification harness for skeptical s
 
 Rather than asking you to trust a vendor dashboard or canned output, every check runs against live `https://exultia.tech` feeds and verifies results using independent OS tools (`python3-cryptography`, `sha256sum`, `sshd -T`, `nft`, `dpkg-query` / `rpm` / `apk`, and `sysctl`).
 
-> **Want proof of function without setting up your own lab?** Read the auto-updated [**Live Multi-OS Validation Lab Report (`LAB_VALIDATION_REPORT.md`)**](LAB_VALIDATION_REPORT.md) and its rolling daily archive in [**`lab-reports/`**](lab-reports/README.md) — updated every 6 hours with real newly disclosed CVEs tested across 21 OS sandboxes, live FBOM proof links, fail-closed abstentions, and sanitized execution logs.
+> **Want proof of function without setting up your own lab?** Read the auto-updated [**Live Multi-OS Validation Lab Report (`LAB_VALIDATION_REPORT.md`)**](LAB_VALIDATION_REPORT.md), browse the interactive [**Live Lab Proofs Portal**](https://exultia.tech/wiki#live-lab-proofs) and [**Public CVE Catalog & FBOM-1.0 Proof Matrix**](https://exultia.tech/cve), or explore the rolling daily archive in [**`lab-reports/`**](lab-reports/README.md) — updated every 6 hours with real newly disclosed CVEs tested across **30 registered Linux sandboxes** (including **4 pinned unpatched point-release baselines** capturing real `BEFORE -> AFTER` package upgrades and **2 full-kernel Hyper-V VMs** validating Ubuntu 22.04.0 GA patching and CentOS 7.9 EOL dead-mirror exception handling).
+>
+> **How Vantage Connects to the Exultia Daemon:** The [Vantage Intelligence Feed](https://exultia.tech/app/uvi) tracks **311 sources** (130 structured advisories + 181 RSS connectors), filters out unsupported clutter in the web feed while keeping fail-closed abstentions inspectable via API/CLI, verifies every executable fix across our sandbox fleet into a signed **FBOM-1.0** record, and serves signed guidance to the local `exultia` daemon — which applies only what matches your host's installed packages inside rollback-safe health checks. Live vulnerable-baseline proof examples: [`CVE-2026-120665`](https://exultia.tech/cve/cve-2026-120665) (OpenSSL), [`CVE-2024-6409`](https://exultia.tech/cve/cve-2024-6409) (OpenSSH), [`CVE-2026-3783`](https://exultia.tech/cve/cve-2026-3783) (curl), and [`CVE-2026-141596`](https://exultia.tech/cve/cve-2026-141596) (Expat).
 >
 > **Ready to test it yourself?** Start with **Stage 0** or **Stage 1** below, read the detailed walkthrough in [**`EVALUATION.md`**](EVALUATION.md), or use the copy-pasteable AI setup prompt in [**`AI_VALIDATION_GUIDE.md`**](AI_VALIDATION_GUIDE.md) along with the [**Exultia Wiki Evaluation Roadmap**](https://exultia.tech/wiki).
 >
@@ -36,9 +38,11 @@ Inspect live feed cryptography and fail-closed safety guarantees from any workst
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
 python3 verify-provenance.py
 
-# Inspect Exultia's Ed25519 provenance public key, 115-scenario corpus, & 78-control Industry-Standard drift baseline
+# Inspect Exultia's Ed25519 provenance public key, 115-scenario corpus, live 30-sandbox lab report & 78-control drift baseline
 curl -fsSL https://exultia.tech/api/provenance/key | jq .
 curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
+curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'
+curl -fsSL "https://exultia.tech/api/fbom?id=CVE-2026-120665" | jq '.fbom | {fbomId, verificationOrigin, testedVms: (.labFleetResults | length)}'
 curl -fsSL https://exultia.tech/api/compliance/drift-baseline | jq '.summary'
 ```
 
@@ -177,7 +181,6 @@ curl -fsSL --proxy http://proxy.corp.internal:3128 --cacert /etc/ssl/certs/corp-
 
 - **Linux Persistence:** `install.sh` writes settings automatically to `/etc/exultia/exultia.conf` (`[network]`: `proxy`, `no_proxy`, `ca_bundle`) and `/etc/exultia/env` (`0600`, loaded via `EnvironmentFile=-/etc/exultia/env` in `systemd` and sourced in OpenRC).
 - **CLI Overrides:** Every `exultia` / `xul` invocation supports `--proxy`, `--no-proxy`, and `--ca-cert` (`--ca-bundle` / `--cacert`).
-- **Windows Server (`install.ps1`):** Set `$env:EXULTIA_PROXY`, `$env:EXULTIA_NO_PROXY`, and `$env:EXULTIA_CA_BUNDLE` before running `irm https://exultia.tech/install.ps1 | iex`.
 - **Self-Healing Governance & Privacy:** `[neural_self_heal]` supports `ai_self_heal_mode = off | manual | auto` and internal OpenAI-compatible/Ollama/vLLM/LiteLLM endpoints (`ai_endpoint_url`). Local `/var/lib/exultia/audit.jsonl` (`0600`) records every outcome (`SKIPPED_OFF`, `SKIPPED_MANUAL`, `DECLINED`, `FAILED`, repaired); hosted relay telemetry retains only narrow allowlisted structural fields (30-day retention; zero IPs, user IDs, paths, raw commands, or stderr). See [`EVALUATION.md`](EVALUATION.md#stage-3--corporate-network-pilot) for full details.
 
 ---
