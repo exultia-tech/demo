@@ -33,10 +33,10 @@ curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/ver
 python3 verify-provenance.py
 
 curl -fsSL https://exultia.tech/api/provenance/key | jq .
-curl -fsSL https://mirror.exultia.tech/manifest.json | jq '{generatedAt, totalItems}'
+curl -fsSL https://mirror.exultia.tech/manifest.json | jq '{generatedAt, snapshotSeq, verificationPolicy, feeds: (.feeds | keys)}'
 curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
 curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'
-curl -fsSL "https://exultia.tech/api/threat-feed?os=windows&limit=3" | jq '{os: .osFilter, total: .total}'
+curl -fsSL "https://exultia.tech/api/threat-feed?os=windows&limit=3" | jq '{os: .queryParameters.os, matched: .matchedAdvisoriesCount}'
 curl -fsSL "https://exultia.tech/api/fbom?id=CVE-2026-142748" | jq '.fbom | {fbomId, verificationOrigin, sandboxCount: (.labFleetResults | length)}'
 curl -fsSL "https://exultia.tech/api/fbom?id=CVE-2026-120665" | jq '.fbom | {fbomId, verificationOrigin, sandboxCount: (.labFleetResults | length)}'
 curl -fsSL https://exultia.tech/api/compliance/drift-baseline | jq '.summary'

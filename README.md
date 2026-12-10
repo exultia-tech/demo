@@ -42,10 +42,10 @@ python3 verify-provenance.py
 
 # Inspect Exultia's Ed25519 provenance public key, signed static mirror, 115-scenario corpus, live 30-sandbox lab report & 78-control drift baseline
 curl -fsSL https://exultia.tech/api/provenance/key | jq .
-curl -fsSL https://mirror.exultia.tech/manifest.json | jq '{generatedAt, totalItems, signatureValid: (.signature != null)}'
+curl -fsSL https://mirror.exultia.tech/manifest.json | jq '{generatedAt, snapshotSeq, verificationPolicy, feeds: (.feeds | keys), signed: (.signature != null)}'
 curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
 curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'
-curl -fsSL "https://exultia.tech/api/threat-feed?os=windows&limit=3" | jq '{os: .osFilter, total: .total, sample: [.items[].cveId]}'
+curl -fsSL "https://exultia.tech/api/threat-feed?os=windows&limit=3" | jq '{os: .queryParameters.os, matched: .matchedAdvisoriesCount, sample: [.advisories[] | {uviId, cve: .cveList[0]}]}'
 curl -fsSL "https://exultia.tech/api/fbom?id=CVE-2026-142748" | jq '.fbom | {fbomId, verificationOrigin, testedVms: (.labFleetResults | length)}'
 curl -fsSL "https://exultia.tech/api/fbom?id=CVE-2026-120665" | jq '.fbom | {fbomId, verificationOrigin, testedVms: (.labFleetResults | length)}'
 curl -fsSL https://exultia.tech/api/compliance/drift-baseline | jq '.summary'
