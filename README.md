@@ -3,11 +3,11 @@
 [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml)
 
-An auditable, self-contained evaluation and verification harness for skeptical security and infrastructure engineers testing [Exultia](https://exultia.tech) across **4 vetted Linux distributions** (**Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9 / RHEL**, **Alpine Linux 3.21**) plus **Windows Server (2019 / 2022 / 2025)** via native PE32+ `exultia.exe` & `install.ps1`.
+An auditable, self-contained evaluation and verification harness for skeptical security and infrastructure engineers testing [Exultia](https://exultia.tech) across **4 vetted Linux distributions** (**Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9 / RHEL**, **Alpine Linux 3.21**) plus **Windows Server (2016 / 2019 / 2022 / 2025 via native PE32+ `exultia.exe` & `install.ps1`, plus EOL 2008 R2 SP1 & 2012 R2 standalone PowerShell compensating controls)**.
 
 Rather than asking you to trust a vendor dashboard or canned output, every check runs against live `https://exultia.tech` feeds and verifies results using independent OS tools (`python3-cryptography`, `sha256sum`, `sshd -T`, `nft`, `dpkg-query` / `rpm` / `apk`, `sysctl`, and on Windows Server: `WebAdministration`, `Get-HotFix`, and `Microsoft.Update.Session` COM).
 
-> **Want proof of function without setting up your own lab?** Read the auto-updated [**Live Multi-OS Validation Lab Report (`LAB_VALIDATION_REPORT.md`)**](LAB_VALIDATION_REPORT.md), browse the [**Public CVE Catalog & FBOM-1.0 Proof Matrix**](https://exultia.tech/cve), or explore the rolling daily archive in [**`lab-reports/`**](lab-reports/README.md) — updated every 6 hours with real newly disclosed CVEs tested across **25 active Linux & Windows Server sandboxes** (including **4 pinned unpatched Linux point-release baselines**, a **full-kernel Hyper-V Ubuntu 22.04.0 GA VM**, and a **Windows Server 2022 Datacenter Hyper-V VM** with IIS, classic ASP.NET 4.8, HTTP.sys, and WUA COM).
+> **Want proof of function without setting up your own lab?** Read the auto-updated [**Live Multi-OS Validation Lab Report (`LAB_VALIDATION_REPORT.md`)**](LAB_VALIDATION_REPORT.md), browse the [**Public CVE Catalog & FBOM-1.0 Proof Matrix**](https://exultia.tech/cve), or explore the rolling daily archive in [**`lab-reports/`**](lab-reports/README.md) — updated every 6 hours with real newly disclosed CVEs tested across **30 active Linux & Windows Server sandboxes** (including **4 pinned unpatched Linux point-release baselines**, a **full-kernel Hyper-V Ubuntu 22.04.0 GA VM**, and **6 genuine Microsoft Windows Server Hyper-V VMs spanning 2008 R2 SP1, 2012 R2, 2016, 2019, 2022, and 2025** with IIS, classic ASP.NET, HTTP.sys, and WUA COM).
 >
 > **How Vantage Connects to the Exultia Daemon:** The [Vantage Intelligence Feed](https://exultia.tech/app/uvi) tracks **311 sources** (130 structured advisories + 181 RSS connectors), filters out unsupported clutter in the web feed while keeping fail-closed abstentions inspectable via API/CLI, verifies every executable fix across our sandbox fleet into a signed **FBOM-1.0** record, and serves signed guidance to the local `exultia` / `exultia.exe` daemon — which applies only what matches your host's installed packages/roles inside rollback-safe health checks. Live vulnerable-baseline proof examples: [`CVE-2026-142748`](https://exultia.tech/cve/cve-2026-142748) (NemesIIS / Windows IIS + ASP.NET), [`CVE-2026-145705`](https://exultia.tech/cve/cve-2026-145705) (iis2bleed / Windows HTTP.sys), [`CVE-2026-120665`](https://exultia.tech/cve/cve-2026-120665) (OpenSSL), [`CVE-2024-6409`](https://exultia.tech/cve/cve-2024-6409) (OpenSSH), [`CVE-2026-3783`](https://exultia.tech/cve/cve-2026-3783) (curl), and [`CVE-2026-141596`](https://exultia.tech/cve/cve-2026-141596) (Expat).
 >
@@ -38,7 +38,7 @@ Inspect live feed cryptography and fail-closed safety guarantees from any workst
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
 python3 verify-provenance.py
 
-# Inspect Exultia's Ed25519 provenance public key, 115-scenario corpus, live 25-sandbox lab report & 78-control drift baseline
+# Inspect Exultia's Ed25519 provenance public key, 115-scenario corpus, live 30-sandbox lab report & 78-control drift baseline
 curl -fsSL https://exultia.tech/api/provenance/key | jq .
 curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
 curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'
@@ -126,7 +126,7 @@ sudo systemctl daemon-reload 2>/dev/null || true
 
 ### Windows Server Quick Start (`exultia.exe` + External Ed25519 `install.ps1`)
 
-On **Windows Server 2019, 2022, or 2025** (Administrator PowerShell), `install.ps1` downloads the native PE32+ `exultia.exe` binary, verifies its SHA-256 and **Ed25519 DSSE provenance** via pure managed C# *before executing the binary*, locks ACLs to `SYSTEM` + `Administrators`, and registers an hourly `ExultiaPatchDaemon` Scheduled Task:
+On **Windows Server 2016, 2019, 2022, or 2025** (Administrator PowerShell), `install.ps1` downloads the native PE32+ `exultia.exe` binary, verifies its SHA-256 and **Ed25519 DSSE provenance** via pure managed C# *before executing the binary*, locks ACLs to `SYSTEM` + `Administrators`, and registers an hourly `ExultiaPatchDaemon` Scheduled Task (EOL **Windows Server 2008 R2 SP1** and **2012 R2** execute standalone PowerShell 2.0/4.0 compensating-control playbooks without requiring `exultia.exe`):
 
 ```powershell
 # 1. Install native exultia.exe (external Ed25519 DSSE verification pre-execution)

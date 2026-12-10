@@ -338,7 +338,7 @@ def render_report_markdown(
     )
     lines.append(
         f"| **Continuous Multi-OS Lab Fleet** | **{active_cnt} active sandboxes** ({total_fleet_cnt} registered){baseline_note} | "
-        f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and Windows Server 2022 Datacenter (IIS + ASP.NET 4.8 + WUA COM) — reverted deterministically between runs. |"
+        f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and 6 genuine Windows Server generations (2008 R2 SP1 through 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |"
     )
     lines.append(
         f"| **Adversarial Semantic Validation Corpus** | **{corpus.get('passedScenarios', 0)}/{corpus.get('totalScenarios', 0)} PASS** "
@@ -517,7 +517,7 @@ def render_report_markdown(
     lines.append("")
     lines.append(
         "Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, pinned unpatched point-release baselines "
-        "(ephemeral `--rm` containers for package upgrades), a full-kernel Ubuntu 22.04.0 GA VM, and a full-kernel Windows Server 2022 Datacenter VM (IIS + ASP.NET 4.8 + WUA COM) with deterministic snapshot reversion "
+        "(ephemeral `--rm` containers for package upgrades), a full-kernel Ubuntu 22.04.0 GA VM, and 6 genuine Microsoft Windows Server Hyper-V VMs (2008 R2 SP1, 2012 R2, 2016, 2019, 2022, and 2025 — IIS + ASP.NET + WUA COM) with deterministic snapshot reversion "
         "(plus the 4 vetted Linux distributions verified independently via GitHub Actions 9-Gate CI):"
     )
     lines.append("")
