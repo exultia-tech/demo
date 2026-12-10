@@ -1,12 +1,12 @@
-<!-- exultia-lab-fingerprint: e8452c7cd204808b0008f73811d4be328f0ba495c584c4e9d26f3ce89ce0440a -->
+<!-- exultia-lab-fingerprint: 128f1ced46d2d30b2625c2e732d637416a46c8ec730d4307d85465894ef79142 -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record, SHA-256 digest, and Ed25519 signature.
 
-- **Report Generated (UTC):** `2026-12-10 20:12Z`  
-- **Latest Lab Verification (UTC):** `2026-12-10 19:51Z`  
+- **Report Generated (UTC):** `2026-12-10 22:38Z`  
+- **Latest Lab Verification (UTC):** `2026-12-10 20:15Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Public CVE Proof Catalog:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · **Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)  
 - **Live Public API Source:** [`https://exultia.tech/api/validation/lab-report`](https://exultia.tech/api/validation/lab-report)
@@ -17,12 +17,12 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **34,867** total (`+8,535` last 7d / `+19,149` last 30d) | Newly disclosed CVEs & security advisories are continuously ingested daily. |
-| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **5,379** verified (`+4,506` 24h / `+5,379` 7d / `+5,379` 30d) | Remediations are executed and verified across live multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`). |
-| **Fail-Closed Queue / Honest Abstentions** | **18,222** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **34,915** total (`+8,583` last 7d / `+19,197` last 30d) | Newly disclosed CVEs & security advisories are continuously ingested daily. |
+| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **5,380** verified (`+4,224` 24h / `+5,380` 7d / `+5,380` 30d) | Remediations are executed and verified across live multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`). |
+| **Fail-Closed Queue / Honest Abstentions** | **18,228** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
 | **Continuous Multi-OS Lab Fleet** | **30 active sandboxes** (30 registered) (including **11** pinned/full-kernel Linux & Windows Server vulnerable baselines) | Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and 6 genuine Windows Server generations (2008 R2 SP1 through 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |
 | **Adversarial Semantic Validation Corpus** | **115/115 PASS** (`100%` precision, `0%` false remediations, `100%` abstention accuracy) | Verified against adversarial false-positive, wrong-package substitution, and cross-OS edge cases. |
-| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #39](https://github.com/exultia-tech/demo/actions/runs/48475493197) (`2026-12-10 04:54Z`) | End-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation on Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
+| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ⚠️ **FAILURE** — [Run #42](https://github.com/exultia-tech/demo/actions/runs/48653886656) (`2026-12-10 21:39Z`) (last pass: [#39](https://github.com/exultia-tech/demo/actions/runs/48475493197)) | End-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation on Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
 
 ## 2. How to Read the 5-Step Lab Proof Gates
 
@@ -46,11 +46,11 @@ Below is a diverse live sample of the most recently validated advisories across 
 
 | Verified (UTC) | CVE / Advisory (Proof & FBOM) | Severity | Issue & Implemented Rule | 4 Vetted Distros | Full Fleet | Gate Proof |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-10 20:15Z` | [`CVE-2026-105519`](https://exultia.tech/cve/cve-2026-105519) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008239)) | 🟠 `HIGH` (8.1) | Microsoft Internet Information Services Remote Code Execution Vulnerability<br>`EXPR-WINDOWS-MSRC-KB-WUA` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **6/6** PASS (24 N/A) | `WUA_SYNTAX_AND_COM_VERIFIED` (145130ms) |
 | `2026-12-10 19:51Z` | [`CVE-2024-38063`](https://exultia.tech/cve/cve-2024-38063) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2024-08-00000001)) | 🔴 `CRITICAL` (9.8) **KEV** | Windows TCP/IP Stack IPv6 Packet Processing Remote Code Execution<br>`EXPR-WINDOWS-TCPIP-IPV6-MITIGATION` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **6/6** PASS (24 N/A) | `GATE:1:0:0:0:1` (13828ms) |
 | `2026-12-10 19:51Z` | [`CVE-2026-145290`](https://exultia.tech/cve/cve-2026-145290) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94007122)) | 🟡 `MEDIUM` (4.7) | Windows SMB Information Disclosure Vulnerability<br>`EXPR-WINDOWS-SMB-MITIGATION` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **6/6** PASS (24 N/A) | `GATE:1:0:0:0:1` (8822ms) |
 | `2026-12-10 19:51Z` | [`CVE-2026-142725`](https://exultia.tech/cve/cve-2026-142725) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94007033)) | 🟡 `MEDIUM` (6.5) | Windows SMB Server Information Disclosure Vulnerability<br>`EXPR-WINDOWS-SMB-MITIGATION` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **6/6** PASS (24 N/A) | `GATE:1:0:0:0:1` (8822ms) |
 | `2026-12-10 19:50Z` | [`CVE-2026-33096`](https://exultia.tech/cve/cve-2026-33096) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94003604)) | 🟠 `HIGH` (7.5) | Microsoft HTTP.sys Denial of Service Vulnerability<br>`EXPR-WINDOWS-MSRC-KB-WUA` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **6/6** PASS (24 N/A) | `WUA_SYNTAX_AND_COM_VERIFIED` (5299ms) |
-| `2026-12-10 19:43Z` | [`CVE-2026-69597`](https://exultia.tech/cve/cve-2026-69597) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94000836)) | 🟠 `HIGH` (7.1) | Windows HTTP.sys Elevation of Privilege Vulnerability<br>`EXPR-WINDOWS-MSRC-KB-WUA` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **6/6** PASS (24 N/A) | `WUA_SYNTAX_AND_COM_VERIFIED` (4609ms) |
 | `2026-12-10 19:37Z` | [`CVE-2026-49160`](https://exultia.tech/cve/cve-2026-49160) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94002627)) | 🟠 `HIGH` (7.5) | Microsoft HTTP.sys Denial of Service Vulnerability<br>`EXPR-WINDOWS-HTTPSYS-IIS2BLEED-MITIGATION` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **6/6** PASS (24 N/A) | `GATE:1:0:0:0:1` (7031ms) |
 | `2026-12-10 19:37Z` | [`CVE-2026-145705`](https://exultia.tech/cve/cve-2026-145705) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94007177)) | 🟠 `HIGH` (7.5) | Microsoft HTTP.sys Information Disclosure Vulnerability<br>`EXPR-WINDOWS-HTTPSYS-IIS2BLEED-MITIGATION` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **6/6** PASS (24 N/A) | `GATE:1:0:0:0:1` (7031ms) |
 | `2026-12-10 19:36Z` | [`CVE-2026-142748`](https://exultia.tech/cve/cve-2026-142748) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94007050)) | 🔴 `CRITICAL` (9.8) | Microsoft .NET Framework Remote Code Execution Vulnerability<br>`EXPR-WINDOWS-IIS-NEMESIIS-MITIGATION` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **6/6** PASS (24 N/A) | `GATE:1:0:0:0:1` (31304ms) |
@@ -69,6 +69,7 @@ Below is a diverse live sample of the most recently validated advisories across 
 
 | Verified (UTC) | Advisory | Rule Family | Tech | Passed / Applicable | FBOM SHA-256 Digest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-10 20:15Z` | [`CVE-2026-105519`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008239) | `EXPR-WINDOWS-MSRC-KB-WUA` | `windows` | `6/6` | `sha256:ca91c73160c1cff4…` |
 | `2026-12-10 19:51Z` | [`CVE-2024-38063`](https://exultia.tech/api/fbom?id=FBOM-UVI-2024-08-00000001) | `EXPR-WINDOWS-TCPIP-IPV6-MITIGATION` | `windows` | `6/6` | `sha256:9809d5860f61186f…` |
 | `2026-12-10 19:51Z` | [`CVE-2026-145290`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94007122) | `EXPR-WINDOWS-SMB-MITIGATION` | `windows` | `6/6` | `sha256:672471d5140ea0e7…` |
 | `2026-12-10 19:51Z` | [`CVE-2026-142725`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94007033) | `EXPR-WINDOWS-SMB-MITIGATION` | `windows` | `6/6` | `sha256:ca0881164fc581a1…` |
@@ -93,7 +94,6 @@ Below is a diverse live sample of the most recently validated advisories across 
 | `2026-12-10 19:43Z` | [`CVE-2026-69597`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94000836) | `EXPR-WINDOWS-MSRC-KB-WUA` | `windows` | `6/6` | `sha256:63383904449c06d5…` |
 | `2026-12-10 19:43Z` | [`CVE-2026-62811`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94001588) | `EXPR-WINDOWS-MSRC-KB-WUA` | `windows` | `6/6` | `sha256:da3f50b1ef5ad759…` |
 | `2026-12-10 19:43Z` | [`CVE-2026-47291`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94002584) | `EXPR-WINDOWS-MSRC-KB-WUA` | `windows` | `6/6` | `sha256:74a37a792dd15221…` |
-| `2026-12-10 19:42Z` | [`CVE-2026-50420`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94002843) | `EXPR-WINDOWS-MSRC-KB-WUA` | `windows` | `6/6` | `sha256:63cb5cd427748625…` |
 
 </details>
 
@@ -124,13 +124,13 @@ A core difference between deterministic remediation and hype is knowing when **n
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2026-12-10` | 1,149 | **4,191** | 1,253 | `████████████████` |
+| `2026-12-10` | 1,157 | **4,192** | 1,259 | `████████████████` |
 | `2026-12-09` | 87 | **1,188** | 16,969 | `██████████████` |
 | `2026-12-08` | 1,489 | **0** | 0 | `·` |
 | `2026-12-07` | 257 | **0** | 0 | `·` |
 | `2026-12-06` | 4,739 | **0** | 0 | `·` |
 | `2026-12-05` | 47 | **0** | 0 | `·` |
-| `2026-12-04` | 233 | **0** | 0 | `·` |
+| `2026-12-04` | 273 | **0** | 0 | `·` |
 | `2026-12-03` | 534 | **0** | 0 | `·` |
 | `2026-12-02` | 407 | **0** | 0 | `·` |
 | `2026-12-01` | 438 | **0** | 0 | `·` |
@@ -143,7 +143,7 @@ A core difference between deterministic remediation and hype is knowing when **n
 
 | Remediation Rule Family | Technology | Lab-Verified (30d) | Latest Verification (UTC) |
 | :--- | :--- | ---: | :--- |
-| `EXPR-WINDOWS-MSRC-KB-WUA` | `windows` | **4,130** | `2026-12-10 19:50Z` |
+| `EXPR-WINDOWS-MSRC-KB-WUA` | `windows` | **4,131** | `2026-12-10 20:15Z` |
 | `EXPR-OPENSSL-CRYPTO-POLICY` | `openssl` | **115** | `2026-12-09 23:21Z` |
 | `EXPR-GSTREAMER1-0-PLUGINS-BAD-PACKAGE-UPGRADE` | `gstreamer1-0-plugins-bad` | **92** | `2026-12-09 21:04Z` |
 | `EXPR-CURL-PROTOCOL-GUARD` | `curl` | **75** | `2026-12-09 23:19Z` |
@@ -326,7 +326,7 @@ Don't take a committed Markdown file at face value — every number above can be
 curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'
 
 # 2. Inspect any individual Fix Bill of Materials (FBOM-1.0) proof record
-curl -fsSL 'https://exultia.tech/api/fbom?id=FBOM-UVI-2024-08-00000001' | jq '.fbom | {fbomId, cveOrBundleId, verificationOrigin, provenance}'
+curl -fsSL 'https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008239' | jq '.fbom | {fbomId, cveOrBundleId, verificationOrigin, provenance}'
 
 # 3. Verify live Ed25519 signatures, 1-byte tamper rejection, and fail-closed abstentions (no root, no Exultia code)
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
