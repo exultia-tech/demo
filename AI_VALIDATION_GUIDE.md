@@ -4,13 +4,13 @@ Want to hand validation container or VM setup off to your AI assistant of choice
 
 The prompt instructs the assistant to **verify corporate network/TLS connectivity first**, build **isolated, disposable validation environments** (containers or VMs) across Exultia's vetted distributions, prove live Vantage feed remediation (`EXPOSED -> FIXED -> RESTORED`) using independent OS tools, and tear down all temporary artifacts cleanly afterward.
 
-> **Related Docs:** [`README.md`](README.md) · [**`LAB_VALIDATION_REPORT.md`**](LAB_VALIDATION_REPORT.md) *(live 24-sandbox lab proof, no setup needed)* · [**Public CVE Proofs**](https://exultia.tech/cve) · [`EVALUATION.md`](EVALUATION.md) · [`MICROVM_LAB.md`](MICROVM_LAB.md) · [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
+> **Related Docs:** [`README.md`](README.md) · [**`LAB_VALIDATION_REPORT.md`**](LAB_VALIDATION_REPORT.md) *(live 30-sandbox Linux & Windows Server lab proof, no setup needed)* · [**Public CVE Proofs**](https://exultia.tech/cve) · [`EVALUATION.md`](EVALUATION.md) · [`MICROVM_LAB.md`](MICROVM_LAB.md) · [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
 
 ---
 
 ## Before You Start (What to Have Ready)
 
-1. **Isolated Runtime:** Local **Docker** or **Podman**, or a disposable Linux VM (`Ubuntu 24.04`, `Debian 12`, `Rocky Linux 9`, or `Alpine Linux 3.21`).
+1. **Isolated Runtime:** Local **Docker** or **Podman**, a disposable Linux VM (`Ubuntu 24.04`, `Debian 12`, `Rocky Linux 9`, or `Alpine Linux 3.21`), or a disposable **Windows Server** VM (`2016`, `2019`, `2022`, or `2025` for native `exultia.exe` / `install.ps1` validation).
 2. **Optional Personal Access Token (`exultia_pat_*`):** Create one under **Account → API & Tokens** at [`https://exultia.tech/account?tab=tokens`](https://exultia.tech/account?tab=tokens).
    - Unauthenticated live API checks share a **15 calls/day** per-IP ceiling (which corporate NAT gateways can exhaust quickly).
    - Registered Free/Community accounts include full PAT functionality within **500 shared API calls/month**, and new accounts start with a **14-day Enterprise Free Trial** (unlimited calls).
@@ -36,7 +36,8 @@ Never print, log, or commit `exultia_pat_*` tokens in plain text or repo files. 
 Before building images or running installers, test outbound connectivity (using `--proxy` / `--cacert` if provided) to:
 - `https://exultia.tech/api/provenance/key` (must return HTTP `200` + Ed25519 key JSON)
 - `https://download.exultia.tech/SHA256SUMS.txt` and `https://exultia.tech/releases/SHA256SUMS.txt` (must return HTTP `200`)
-- If `EXULTIA_OPERATOR_KEY` is provided: `https://exultia.tech/api/patches/feed?os=ubuntu&limit=5` with `Authorization: Bearer <token>` (must return HTTP `200` + JSON + Ed25519 `feedMetadata`). Otherwise test `https://exultia.tech/api/demo/patches/feed?os=ubuntu&limit=5`.
+- `https://mirror.exultia.tech/manifest.json` (static signed failover mirror; must return HTTP `200`)
+- If `EXULTIA_OPERATOR_KEY` is provided: `https://exultia.tech/api/patches/feed?os=ubuntu&limit=5` and `https://exultia.tech/api/threat-feed?os=windows&limit=3` with `Authorization: Bearer <token>` (must return HTTP `200` + JSON + Ed25519 `feedMetadata`). Otherwise test `https://exultia.tech/api/demo/patches/feed?os=ubuntu&limit=5`.
 
 Classify and report any failure explicitly:
 - TLS certificate / unknown issuer error -> missing or incorrect corporate `--ca-cert` root CA bundle.
@@ -69,9 +70,10 @@ Classify and report any failure explicitly:
 
 | Destination | Port | Purpose |
 | :--- | :--- | :--- |
-| `exultia.tech` | `443` | Installer (`install.sh`), Ed25519 provenance keys/attestation, Vantage `/api/patches/feed`, daemon sync |
-| `download.exultia.tech` | `443` | Primary release tarball (`exultia-linux.tar.gz`) and `SHA256SUMS.txt` manifest |
-| Your OS distro mirrors | `80` / `443` | Native package updates triggered by `exultia patch --vendor` (e.g., Ubuntu/Debian/Rocky/Alpine mirrors) |
+| `exultia.tech` | `443` | Installers (`install.sh`, `install.ps1`), Ed25519 provenance keys/attestation, Vantage `/api/patches/feed` & `/api/threat-feed?os=all\|linux\|windows`, daemon sync |
+| `download.exultia.tech` | `443` | Primary release binaries (`exultia-linux.tar.gz`, `exultia.exe`) and `SHA256SUMS.txt` manifest |
+| `mirror.exultia.tech` | `443` | Static Ed25519-signed failover snapshot mirror for sandbox-verified patches & air-gapped bundles |
+| Your OS distro mirrors / Windows Update | `80` / `443` | Native package updates (`apt`/`dnf`/`apk`) or WUA COM updates triggered by `exultia patch --vendor` |
 
 ### Common Corporate Connectivity Issues & Fixes
 
