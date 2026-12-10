@@ -330,15 +330,15 @@ def render_report_markdown(
     )
     active_cnt = int(summary.get("activeSandboxTargetsCount") or 0)
     total_fleet_cnt = int(summary.get("registeredFleetDescriptorsCount") or len(fleet))
-    vuln_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") == "vulnerable-baseline")
+    vuln_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") in ("vulnerable-baseline", "windows-hyperv"))
     baseline_note = (
-        f" (including **{vuln_cnt}** pinned/full-kernel vulnerable baselines)"
+        f" (including **{vuln_cnt}** pinned/full-kernel Linux & Windows Server vulnerable baselines)"
         if vuln_cnt
         else ""
     )
     lines.append(
         f"| **Continuous Multi-OS Lab Fleet** | **{active_cnt} active sandboxes** ({total_fleet_cnt} registered){baseline_note} | "
-        f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, and Alpine — including unpatched point-release Docker baselines & a full-kernel Hyper-V Ubuntu 22.04.0 GA VM reverted deterministically between runs. |"
+        f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and Windows Server 2022 Datacenter (IIS + ASP.NET 4.8 + WUA COM) — reverted deterministically between runs. |"
     )
     lines.append(
         f"| **Adversarial Semantic Validation Corpus** | **{corpus.get('passedScenarios', 0)}/{corpus.get('totalScenarios', 0)} PASS** "
@@ -517,17 +517,17 @@ def render_report_markdown(
     lines.append("")
     lines.append(
         "Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, pinned unpatched point-release baselines "
-        "(ephemeral `--rm` containers for package upgrades), and a full-kernel Hyper-V Ubuntu 22.04.0 GA VM with deterministic snapshot reversion "
-        "(plus the 4 vetted production distributions verified independently via GitHub Actions 9-Gate CI):"
+        "(ephemeral `--rm` containers for package upgrades), a full-kernel Ubuntu 22.04.0 GA VM, and a full-kernel Windows Server 2022 Datacenter VM (IIS + ASP.NET 4.8 + WUA COM) with deterministic snapshot reversion "
+        "(plus the 4 vetted Linux distributions verified independently via GitHub Actions 9-Gate CI):"
     )
     lines.append("")
     if fleet:
         cat_labels = {
             "vetted-linux": "Vetted Linux (Continuous Lab + 9-Gate CI)",
-            "vulnerable-baseline": "Vulnerable Baseline (Pinned Point-Release / Hyper-V Full Kernel)",
+            "vulnerable-baseline": "Vulnerable Baseline (Pinned Point-Release / Full-Kernel Linux VM)",
             "extended-linux": "Extended Linux Matrix (Continuous Lab)",
             "bsd-qemu": "BSD QEMU VM (Optional Lab Target)",
-            "windows-hyperv": "Legacy Fleet Descriptor (Inactive)",
+            "windows-hyperv": "Windows Server Vulnerable Baseline (IIS + ASP.NET 4.8 + WUA COM)",
         }
         lines.append("| Target ID | Operating System / Distribution | Package Manager | Lab Tier |")
         lines.append("| :--- | :--- | :--- | :--- |")
