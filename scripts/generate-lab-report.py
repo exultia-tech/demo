@@ -377,7 +377,7 @@ def render_report_markdown(
     lines.append("| `GATE:1:2:1:0:1` | **Honest Fail-Closed Abstention:** Remediation exited `2` (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) with zero host mutation; advisory is **not** promoted to `LAB_AND_VENDOR_VERIFIED`. |")
     lines.append("")
     lines.append(
-        "> **Baseline Reset Note (2026-12-09):** All remediation proofs were wiped and rebuilt from scratch under the strict 24-sandbox gate (eliminating legacy `NOT_APPLICABLE` passes, retired CentOS 7 / FreeBSD / Windows slots, and historical synthetic rows). Any counts prior to `2026-12-09` in `lab-reports/` reflect the pre-reset corpus."
+        "> **Baseline History Note (2026-12-09 / 2026-12-10):** All remediation proofs were wiped and rebuilt from scratch on `2026-12-09` under the strict multi-OS gate (eliminating legacy `NOT_APPLICABLE` passes, retired CentOS 7 / FreeBSD slots, and historical synthetic rows); on `2026-12-10`, 6 genuine Windows Server Hyper-V baselines (`2008 R2 SP1` through `2025`) were added to bring the active fleet to 30 sandboxes. Any counts prior to `2026-12-09` in `lab-reports/` reflect the pre-reset corpus."
     )
     lines.append("")
     lines.append("---")
@@ -527,7 +527,7 @@ def render_report_markdown(
             "vulnerable-baseline": "Vulnerable Baseline (Pinned Point-Release / Full-Kernel Linux VM)",
             "extended-linux": "Extended Linux Matrix (Continuous Lab)",
             "bsd-qemu": "BSD QEMU VM (Optional Lab Target)",
-            "windows-hyperv": "Windows Server Vulnerable Baseline (IIS + ASP.NET 4.8 + WUA COM)",
+            "windows-hyperv": "Windows Server Vulnerable Baseline (IIS + ASP.NET + WUA COM)",
         }
         lines.append("| Target ID | Operating System / Distribution | Package Manager | Lab Tier |")
         lines.append("| :--- | :--- | :--- | :--- |")
