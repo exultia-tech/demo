@@ -4,7 +4,7 @@ Rolling daily snapshots (most recent 30 days) committed automatically by [`.gith
 
 | Date (UTC) | Daily Lab Digest | Snapshot Summary |
 | :--- | :--- | :--- |
-| `2026-12-11` | [`2026-12-11.md`](2026-12-11.md) | `19,214` lab-verified FBOMs (`+13,928` 24h) · `35,033` advisories tracked |
+| `2026-12-11` | [`2026-12-11.md`](2026-12-11.md) | `19,233` lab-verified FBOMs (`+13,941` 24h) · `35,036` advisories tracked |
 | `2026-12-10` | [`2026-12-10.md`](2026-12-10.md) | `5,380` lab-verified FBOMs (`+4,224` 24h) · `34,915` advisories tracked |
 | `2026-12-09` | [`2026-12-09.md`](2026-12-09.md) | `1,156` lab-verified FBOMs (`+1,156` 24h) · `33,358` advisories tracked |
 | `2026-12-08` | [`2026-12-08.md`](2026-12-08.md) | `18,522` lab-verified FBOMs (`+79` 24h) · `31,743` advisories tracked |
