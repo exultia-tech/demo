@@ -177,12 +177,13 @@ git clone --depth=1 https://github.com/exultia-tech/demo.git && cd demo
 git clone --depth=1 https://github.com/exultia-tech/demo.git && cd demo
 sudo ./verify.sh --full
 
-# Run a single gate (e.g. Gate 1 read-only or Gate 9 with reproducible seed/count):
+# Run a single gate (e.g. Gate 1 read-only or Gate 9 with reproducible seed/count — requires EXULTIA_OPERATOR_KEY for >10 / --seed):
 sudo ./verify.sh --full --gate 1
-COMPROMISE_SAMPLE_COUNT=50 COMPROMISE_SEED=42 sudo bash scripts/verify-exultia.sh --gate 9
+sudo EXULTIA_OPERATOR_KEY="exultia_pat_..." COMPROMISE_SAMPLE_COUNT=50 COMPROMISE_SEED=42 bash scripts/verify-exultia.sh --gate 9
 
 # Interactive Compromise Mode (break disposable VM first, inspect EXPOSED scorecard, fix manually):
-sudo python3 scripts/verify-compromise-250.py --count 250 --confirm-test-host --keep-compromised
+# (Unauthenticated runs automatically cap at 10 random items; set EXULTIA_OPERATOR_KEY for up to 250)
+sudo EXULTIA_OPERATOR_KEY="exultia_pat_..." python3 scripts/verify-compromise-250.py --count 250 --confirm-test-host --keep-compromised
 sudo exultia drift fix && sudo exultia patch --all --force --feed-url file:///tmp/exultia-compromise-250-feed.json --os all
 ```
 
@@ -214,7 +215,7 @@ After any 9-gate run, inspect:
 - `evidence/gate1_provenance.json` through `evidence/gate9_compromise_250.json` — Raw per-gate JSON and before/after OS probe outputs.
 
 **Key honest evaluation guarantees:**
-- **Host-Relevant Filtering in Gate 9 (No `N/A` Padding):** Sampling `COMPROMISE_SAMPLE_COUNT=250` checks **250/250 Ed25519 signatures**, then tests controls and packages actually present on that host (typically **~17–60 confirmed fixes + 27/27 independent OS probes** per distro). Uninstalled software reports `NOT_APPLICABLE`, unpinned packages cannot claim `REMEDIATION_VERIFIED` (`unpinnedFalseVerified == []`), and `PENDING_REBOOT` / `UNSUPPORTED` states are reported explicitly.
+- **Host-Relevant Pre-Filtering in Gate 9 (No `N/A` Padding):** Gate 9 pre-filters the Vantage feed to controls and packages actually present on that host, then samples up to `COMPROMISE_SAMPLE_COUNT` items (`<= 10` unauthenticated demo items; up to `250` with `EXULTIA_OPERATOR_KEY`), verifies **100% of sampled Ed25519 signatures**, and **fails the gate** if any sampled item produces `NOT_APPLICABLE`, `UNSUPPORTED`, `PENDING_REBOOT`, or `unpinnedFalseVerified` (abstentions and kernel reboots are verified explicitly in Gates 1, 6, and 8).
 - **Attestation Scope:** Software SHA-256 hash-chained `remediation_eventlog.jsonl` + Ed25519 host key works across all Linux hosts and containers; hardware TPM 2.0 PCR 16 extension (`tpm_pcr_extend = true`) is opt-in where hardware TPM 2.0 exists.
 
 When ready for **Stage 4 (Rings 0 → 1 → 2 Fleet Rollout)**, see [`EVALUATION.md`](EVALUATION.md#stage-4--interpreting-evidence--moving-to-production) and the [Exultia User Guide](https://exultia.tech/wiki).
@@ -225,9 +226,9 @@ When ready for **Stage 4 (Rings 0 → 1 → 2 Fleet Rollout)**, see [`EVALUATION
 
 | Gate | Claim Under Test | Exultia Action | Independent Proof (Non-Exultia Check) |
 | :--- | :--- | :--- | :--- |
-| **1** | Vantage feed is Ed25519-signed, resists fallback & retired `/api/argent/*` returns 410 | *(Pure zero-Exultia Python)* | Fetches `/api/provenance/key` & `/api/patches/feed`, recomputes canonical SHA-256 + Ed25519 via OS `python3-cryptography`, rejects a 1-byte mutated digest, confirms retired `/api/argent/*` returns HTTP 410, and verifies `CVE-2026-136158` (Valkey JSON) carries `ABSTAIN-*` without `redis-server`. |
+| **1** | Vantage feed is Ed25519-signed, resists fallback & retired `/api/argent/*` returns 410 | *(Pure zero-Exultia Python)* | Fetches `/api/provenance/key` & `/api/demo/patches/feed` (or `/api/patches/feed` with `EXULTIA_OPERATOR_KEY`), recomputes canonical SHA-256 + Ed25519 via OS `python3-cryptography`, rejects a 1-byte mutated digest, confirms retired `/api/argent/*` returns HTTP 410, and verifies `CVE-2026-136158` (Valkey JSON) carries `ABSTAIN-*` without `redis-server`. |
 | **2** | Binary delivery verifies SHA-256 + SLSA L2 DSSE provenance | `install.sh` (`EXULTIA_REQUIRE_CHECKSUM=1`, `EXULTIA_REQUIRE_PROVENANCE=1`) | Asserts `/usr/local/bin/exultia` is `700 root:root` and its `sha256sum` matches `https://exultia.tech/downloads/exultia/SHA256SUMS.txt`. |
-| **3** | Live Vantage hotfix remediation & deterministic rollback work across runtime guards | `exultia patch --cve <RANDOM_ID> --force` & `rollback` | Randomly samples a live reversible Vantage runtime-guard advisory (`sshd`, `sysctl`, `modprobe` blacklist, IP blocklist, DNS sinkhole) and verifies `EXPOSED -> FIXED -> RESTORED` via independent OS probes. |
+| **3** | Live Vantage hotfix remediation & deterministic rollback work across runtime guards | `exultia patch --cve <RANDOM_ID> --force` & `rollback` | Randomly samples a live reversible Vantage CVE runtime-guard advisory (`sshd`, `sysctl`, `nftables`, `modprobe` kernel-module guard) and verifies `EXPOSED -> FIXED -> RESTORED` via independent OS probes. |
 | **4** | Live Vantage kernel network guard mitigates safely without breaking traffic | `exultia patch --cve CVE-2026-98432` & `rollback` | Inspects live `nft list table ip exultia_cve_2026_98432`, verifies normal TCP loopback handshake passes, and confirms table removal after rollback. |
 | **5** | Daemon native OS vendor-update engine upgrades a real vulnerable package | `exultia patch --vendor` | Downgrades/prepares a real host package across distro package managers (`apt`/`dpkg-query`, `dnf`/`rpm`, `apk`) and proves vendor upgrade succeeds via native package queries. |
 | **6** | Semantic gate fails closed instead of substituting wrong OS packages | `exultia patch --cve CVE-2026-136158` | Asserts non-zero exit code and confirms `redis-server` is **not** installed via `dpkg-query` / `rpm` / `apk`. |

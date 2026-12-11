@@ -9,7 +9,7 @@ Workflow:
      independently (pure Python + OS cryptography, zero Exultia code imported).
   3. Backs up target host files and live kernel sysctls, then deliberately injects real
      OS-level misconfigurations across runtime guards (sshd, nftables, sysctls, modprobe
-     blacklists, perimeter blocklists/sinkholes) plus 10 safe SOX/PCI baseline controls,
+     blacklists) plus 10 safe SOX/PCI baseline controls,
      while strictly preserving SSH access and never weakening /etc/shadow permissions.
   4. Runs independent OS probes (sshd -T, sysctl -n, nft, ip route blackhole, file checks) to
      prove every injected control is genuinely EXPOSED before Exultia runs.
@@ -1266,7 +1266,7 @@ def main() -> int:
         if args.seed is not None:
             print("[Demo Mode] Ignoring --seed; unauthenticated demo runs always use cryptographic OS randomness.")
         print(
-            "[Demo Mode] Evaluating a limited random subset only. To secure real systems (Free Community tier within daily quota\n"
+            "[Demo Mode] Evaluating a limited random subset only. To secure real systems (Free Community tier: 500 shared API calls/month\n"
             "            or Enterprise unlimited), sign up at https://exultia.tech/register and onboard your Personal Access Token."
         )
 

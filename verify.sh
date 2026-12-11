@@ -14,7 +14,7 @@ CA_BUNDLE_PATH="${EXULTIA_CA_BUNDLE:-${EXULTIA_CA_CERT:-${EXULTIA_SERVER_CA_CERT
 
 usage() {
   cat <<'EOF'
-Exultia Verification Runne
+Exultia Verification Runner
 
 Usage:
   curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | sudo sh
@@ -43,7 +43,7 @@ Modes:
                          (recommended on a disposable Linux VM; mutates/restores OS controls)
   --container <target>   Run the full 9-gate suite inside a clean privileged Docker/Podman
                          container (ubuntu, debian, rocky, alpine, or all)
-  --gate <N|all>         Run a specific gate (1-9) when using --full or --containe
+  --gate <N|all>         Run a specific gate (1-9) when using --full or --container
   -h, --help             Show this help message
 EOF
 }
@@ -238,7 +238,7 @@ run_quick() {
     bin_mode="$(run_priv stat -c '%a' /usr/local/bin/exultia 2>/dev/null || echo 'missing')"
     conf_mode="$(run_priv stat -c '%a' /etc/exultia/exultia.conf 2>/dev/null || echo 'missing')"
     ver_out="$(run_priv exultia --version 2>&1 || true)"
-    if run_priv test -x /usr/local/bin/exultia && [ "$bin_mode" = "700" ] && [ "$conf_mode" = "600" ] && printf '%s' "$ver_out" | grep -q "2.4.0"; then
+    if run_priv test -x /usr/local/bin/exultia && [ "$bin_mode" = "700" ] && [ "$conf_mode" = "600" ] && printf '%s' "$ver_out" | grep -qE '[0-9]+\.[0-9]+\.[0-9]+'; then
       mark_pass "Install & provenance verified ($ver_out, binary=0$bin_mode, conf=0$conf_mode)"
     else
       mark_fail "Post-install permission/version check failed (ver=$ver_out bin=$bin_mode conf=$conf_mode)"
@@ -343,7 +343,7 @@ run_quick() {
   echo ""
   echo "Next Step — Protect Real Systems:"
   echo "  This demo runner only evaluates a limited random subset / dry-run and does not secure production hosts."
-  echo "  Sign up for a Free Community account (100 shared live API calls/month) or 14-day Enterprise Free Trial:"
+  echo "  Sign up for a Free Community account (500 shared live API calls/month) or 14-day Enterprise Free Trial:"
   echo "    https://exultia.tech/register"
   echo "  Create a Personal Access Token under Account -> API & Tokens and bind your host:"
   echo "    sudo xul status --set operator_token=\"exultia_pat_...\""

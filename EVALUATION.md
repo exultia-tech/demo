@@ -43,7 +43,7 @@ curl -fsSL https://exultia.tech/api/compliance/drift-baseline | jq '.summary'
 ```
 
 **What this proves without Exultia code:**
-1. Uses your OS `python3-cryptography` library and Exultia's public Ed25519 key (`/api/provenance/key`) to verify every item in `/api/patches/feed`.
+1. Uses your OS `python3-cryptography` library and Exultia's public Ed25519 key (`/api/provenance/key`) to verify every item in `/api/demo/patches/feed` (or live `/api/patches/feed` when `EXULTIA_OPERATOR_KEY` is provided).
 2. Flips 1 byte in a signed digest and confirms verification fails cleanly.
 3. Confirms retired `/api/argent/feed` returns HTTP `410 Gone` so clients cannot fall back to unmaintained endpoints.
 4. Confirms `CVE-2026-136158` (Valkey JSON) carries `ABSTAIN-*` metadata rather than substituting an unrelated OS package such as `redis-server`.
@@ -100,10 +100,10 @@ Choose whichever execution environment fits your workflow:
    sudo ./verify.sh --full
    ```
    - **Targeted Gate:** `sudo ./verify.sh --full --gate 5` (or `--gate 1`..`9`)
-   - **Reproducible Seed / Smaller Sample:** `COMPROMISE_SAMPLE_COUNT=50 COMPROMISE_SEED=42 sudo bash scripts/verify-exultia.sh --gate 9`
-   - **Interactive Inspection Mode:**
+   - **Reproducible Seed / Smaller Sample (requires `EXULTIA_OPERATOR_KEY` for `>10` items / custom `--seed`):** `sudo EXULTIA_OPERATOR_KEY="exultia_pat_..." COMPROMISE_SAMPLE_COUNT=50 COMPROMISE_SEED=42 bash scripts/verify-exultia.sh --gate 9`
+   - **Interactive Inspection Mode (`EXULTIA_OPERATOR_KEY` unlocks up to 250; unauthenticated runs cap at 10 random items):**
      ```bash
-     sudo python3 scripts/verify-compromise-250.py --count 250 --confirm-test-host --keep-compromised
+     sudo EXULTIA_OPERATOR_KEY="exultia_pat_..." python3 scripts/verify-compromise-250.py --count 250 --confirm-test-host --keep-compromised
      # Inspect EXPOSED OS controls yourself, then trigger Exultia manually:
      sudo exultia drift fix && sudo exultia patch --all --force --feed-url file:///tmp/exultia-compromise-250-feed.json --os all
      ```
@@ -146,12 +146,12 @@ Configure `[neural_self_heal]` in `/etc/exultia/exultia.conf`:
 
 ### How to Read `evidence/VERIFICATION_SUMMARY.md` & Gate 9 JSON
 
-1. **Why Gate 9 fixes ~17–60 items out of 250 sampled:** Gate 9 samples `250` random items from the live Vantage feed and verifies **250/250 Ed25519 signatures**, then filters to controls and packages actually relevant to and installed on that specific host (typically ~49–60 fixes on Ubuntu 24.04 depending on installed packages, ~20 on Debian 12 / Rocky 9, ~17 on minimal Alpine 3.21, plus 27/27 independent OS probes). Exultia never pads uninstalled packages as `FIXED`.
-2. **Outcome Integrity:**
-   - Absent software reports `NOT_APPLICABLE`.
+1. **Why Gate 9 pre-filters to host-relevant items (zero `N/A` padding):** Gate 9 pre-filters the Vantage feed to controls and packages actually present on that host, then samples up to `COMPROMISE_SAMPLE_COUNT` items (`<= 10` in unauthenticated demo mode; up to `250` when `EXULTIA_OPERATOR_KEY` is set, typically **~17–60 confirmed fixes + 27/27 independent OS probes** depending on distro packages) and verifies **100% of sampled Ed25519 signatures**. Gate 9 **fails closed** if any sampled item reports `NOT_APPLICABLE`, `UNSUPPORTED`, or `PENDING_REBOOT` — proving zero fake-fix padding.
+2. **Outcome Integrity Across Gates:**
+   - Absent software is filtered out upfront in Gate 9 and reports `NOT_APPLICABLE` during live `exultia patch` runs.
    - Unpinned packages are barred from claiming `REMEDIATION_VERIFIED` (`unpinnedFalseVerified == []`).
-   - Kernel/service restarts requiring a reboot report `PENDING_REBOOT`.
-   - Mismatched or unsafe targets fail closed as `UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`.
+   - Kernel/service restarts requiring a reboot are verified explicitly in Gate 8 (`GATE-06-PENDING-REBOOT-RECONCILIATION`).
+   - Mismatched or unsafe targets fail closed as `UNSUPPORTED` / `INSUFFICIENT_EVIDENCE` (verified explicitly in Gates 1 & 6).
 3. **Attestation Scope:** Software SHA-256 hash-chained `remediation_eventlog.jsonl` + Ed25519 host key works identically across VMs, bare metal, and containers. Hardware TPM 2.0 PCR 16 extension (`tpm_pcr_extend = true`) is strictly opt-in where physical/vTPM 2.0 hardware is present.
 
 ### Progressive Ring Rollout Checklist (Rings 0 → 1 → 2)

@@ -314,15 +314,26 @@ def render_report_markdown(
     lines.append("")
     lines.append("| Validation Metric | Live Observed Value | What This Proves |")
     lines.append("| :--- | :--- | :--- |")
+    total_tracked = int(summary.get("totalAdvisoriesTracked") or 0)
+    total_fboms = int(summary.get("totalFboms") or 0)
+    non_os_cnt = max(0, total_tracked - total_fboms)
+    non_os_note = f" ({_fmt_int(total_fboms)} OS-scoped FBOMs; {_fmt_int(non_os_cnt)} non-OS / informational advisories excluded)" if non_os_cnt > 0 else ""
     lines.append(
-        f"| **Disclosed Advisories Tracked (UVI Catalog)** | **{_fmt_int(summary.get('totalAdvisoriesTracked'))}** total "
+        f"| **Disclosed Advisories Tracked (UVI Catalog)** | **{_fmt_int(total_tracked)}** total "
         f"(`+{_fmt_int(summary.get('advisoriesPublishedLast7d'))}` last 7d / `+{_fmt_int(summary.get('advisoriesPublishedLast30d'))}` last 30d) | "
-        f"Newly disclosed CVEs & security advisories are continuously ingested daily. |"
+        f"Newly disclosed CVEs & security advisories continuously ingested daily{non_os_note}. |"
+    )
+    distinct_sigs = int(summary.get("distinctVerifiedSignaturesCount") or 0)
+    distinct_rules = int(summary.get("distinctVerifiedRuleFamiliesCount") or 0)
+    sig_note = (
+        f" across **{_fmt_int(distinct_sigs)}** distinct live-tested executable command signatures ({_fmt_int(distinct_rules)} rule families)"
+        if distinct_sigs > 0
+        else (f" across **{_fmt_int(distinct_rules)}** distinct live-tested rule families" if distinct_rules > 0 else "")
     )
     lines.append(
-        f"| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **{_fmt_int(summary.get('labVerifiedTotal'))}** verified "
+        f"| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **{_fmt_int(summary.get('labVerifiedTotal'))}** verified{sig_note} "
         f"(`+{_fmt_int(summary.get('labVerifiedLast24h'))}` 24h / `+{_fmt_int(summary.get('labVerifiedLast7d'))}` 7d / `+{_fmt_int(summary.get('labVerifiedLast30d'))}` 30d) | "
-        f"Remediations are executed and verified across live multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`). |"
+        f"Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |"
     )
     lines.append(
         f"| **Fail-Closed Queue / Honest Abstentions** | **{_fmt_int(summary.get('awaitingOrAbstainedCount'))}** held back at `PUBLISHED_VENDOR_METHODOLOGY` | "
@@ -337,7 +348,7 @@ def render_report_markdown(
         else ""
     )
     lines.append(
-        f"| **Continuous Multi-OS Lab Fleet** | **{active_cnt} active sandboxes** ({total_fleet_cnt} registered){baseline_note} | "
+        f"| **Continuous Multi-OS Lab Fleet** | **{total_fleet_cnt} registered sandboxes** (24 always-on Linux + 6 ephemeral Windows Server Hyper-V baselines){baseline_note} | "
         f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and 6 genuine Windows Server generations (2008 R2 SP1 through 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |"
     )
     lines.append(
@@ -356,7 +367,7 @@ def render_report_markdown(
         ci_cell = f"[View GitHub Actions runs](https://github.com/{repo}/actions/workflows/{DEFAULT_CI_WORKFLOW})"
     lines.append(
         f"| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | {ci_cell} | "
-        f"End-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation on Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |"
+        f"Runs on **GitHub-hosted `ubuntu-24.04` runners**: end-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation across Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |"
     )
     lines.append("")
 
@@ -372,9 +383,14 @@ def render_report_markdown(
     lines.append("| :--- | :--- |")
     lines.append("| `GATE:1:0:0:0:1` | **Reversible Runtime Guard Verified:** Target verified exposed before (`1`) → fix applied cleanly (`0`) → verified mitigated (`0`) → rolled back cleanly (`0`) → original state restored (`1`). |")
     lines.append("| `GATE:2:0:0:0:2` | **Reversible Guard Verified (Non-Zero Pre-Probe Exit `2`):** Pre-fix probe returned exit code `2` (config/file absent before apply) → fix applied cleanly (`0`) → verified mitigated (`0`) → rolled back cleanly (`0`) → original absent state restored (`2`). |")
-    lines.append("| `GATE:0:0:0:0:0` (`UPGRADED: old -> new`) | **Native Package / Policy Verified:** Shell syntax validated (`sh -n`) and native distro package manager upgrade or compliance check completed cleanly (`0`); pinned vulnerable baselines record exact `BEFORE -> AFTER` package version diffs. |")
+    lines.append("| `GATE:0:0:0:0:0` (`UPGRADED: old -> new`) | **Native Package / Policy Verified:** Shell syntax validated (`sh -n`) and native distro package manager upgrade completed cleanly (`0`) with exact `BEFORE -> AFTER` package version diffs recorded on pinned vulnerable baselines. |")
+    lines.append("| `WUA_SYNTAX_AND_COM_VERIFIED` | **Windows Server MSRC KB Validation:** PowerShell AST syntax parsed cleanly, `Get-HotFix` queried, and `Microsoft.Update.Session` WUA COM search executed on Windows Server (stages KB for maintenance-window install without forcing an unscheduled reboot). |")
     lines.append("| `N/A:PKG_ABSENT` | **Safe Non-Destructive Skip (`N/A`):** Target package/service is absent in that minimal OS image; remediation verified syntax-clean (`sh -n`) and recorded `N/A` (never `PASSED`) without installing unrelated software. |")
     lines.append("| `GATE:1:2:1:0:1` | **Honest Fail-Closed Abstention:** Remediation exited `2` (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) with zero host mutation; advisory is **not** promoted to `LAB_AND_VENDOR_VERIFIED`. |")
+    lines.append("")
+    lines.append(
+        "> **Signature-Group Attribution (`LIVE_SANDBOX_RULE_FAMILY_SIGNATURE`):** To avoid redundantly burning thousands of sandbox hours running byte-identical commands (e.g., multiple kernel CVEs fixed by the same distro `linux-image-generic` upgrade command), the validation orchestrator deduplicates pending FBOMs by normalized executable command signature, executes each unique signature live across the multi-OS fleet, and attributes the resulting sandbox proof (including `signatureGroupSize` and `representativeTargetId` inside each FBOM's `verificationScope`) to all advisories sharing that exact command payload."
+    )
     lines.append("")
     lines.append(
         "> **Baseline History Note (2026-12-09 / 2026-12-10):** All remediation proofs were wiped and rebuilt from scratch on `2026-12-09` under the strict multi-OS gate (eliminating legacy `NOT_APPLICABLE` passes, retired CentOS 7 / FreeBSD slots, and historical synthetic rows); on `2026-12-10`, 6 genuine Windows Server Hyper-V baselines (`2008 R2 SP1` through `2025`) were added to bring the active fleet to 30 sandboxes. Any counts prior to `2026-12-09` in `lab-reports/` reflect the pre-reset corpus."
@@ -534,7 +550,7 @@ def render_report_markdown(
         for vm in fleet:
             cat = cat_labels.get(str(vm.get("category") or ""), str(vm.get("category") or ""))
             lines.append(
-                f"| `{vm.get('vmName', '')}` | {_md_escape(vm.get('osFamily', ''), 70)} | "
+                f"| `{vm.get('vmName', '')}` | {_md_escape(vm.get('osFamily', ''), 120)} | "
                 f"`{vm.get('packageManager', '')}` | {cat} |"
             )
         lines.append("")

@@ -4,7 +4,7 @@ Generate a plain-English, auditor-friendly Markdown summary from Exultia's
 9-gate black-box verification evidence bundle.
 
 Uses ONLY Python 3 stdlib so it runs identically on GitHub-hosted runners,
-self-hosted runners, and local Linux verification hosts.
+GitHub-hosted runners and local Linux verification hosts.
 """
 
 from __future__ import annotations
@@ -484,16 +484,10 @@ def build_summary(
     limit_idx = 1
 
     tpm_present = bool((att_payload.get("tpm") or {}).get("tpm_present"))
-    shirudo_detected = bool((att_payload.get("shirudo") or {}).get("detected"))
-    if not tpm_present or not shirudo_detected:
-        missing_parts = []
-        if not tpm_present:
-            missing_parts.append("hardware vTPM (`tpm_present: false`)")
-        if not shirudo_detected:
-            missing_parts.append("Shirudo LSM runtime (`detected: false`)")
+    if not tpm_present:
         lines.append(
-            f"{limit_idx}. **No {' / '.join(missing_parts)}:** This runner does not expose {' or '.join(missing_parts)}, "
-            f"so Gate 8 attested at the `{att_payload.get('trust_tier', 'software_hash_chain_ed25519')}` tier rather than hardware TPM PCR quote or Shirudo LSM tier."
+            f"{limit_idx}. **No hardware vTPM (`tpm_present: false`):** This GitHub-hosted runner does not expose a hardware vTPM 2.0 device, "
+            f"so Gate 8 attested at the `{att_payload.get('trust_tier', 'software_hash_chain_ed25519')}` software Ed25519 + SHA-256 hash-chain tier rather than a hardware TPM PCR quote."
         )
         limit_idx += 1
 

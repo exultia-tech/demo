@@ -674,7 +674,7 @@ gate_9() {
   if [ "$DEMO_MODE" -eq 1 ]; then
     log_gate "GATE 9: Demo random subset remediation (up to ${COMPROMISE_SAMPLE_COUNT} randomly chosen items)"
     echo "[Demo Mode] Unauthenticated demo runs remediate a limited, totally random subset from the 30-day lagged demo feed and always restore the host."
-    echo "[Demo Mode] To protect real hosts (Free Community tier within daily quota, or Enterprise unlimited), sign up at https://exultia.tech/register and onboard your Personal Access Token."
+    echo "[Demo Mode] To protect real hosts (Free Community tier: 500 shared API calls/month, or Enterprise unlimited), sign up at https://exultia.tech/register and onboard your Personal Access Token."
   else
     log_gate "GATE 9: ${COMPROMISE_SAMPLE_COUNT} host-relevant confirmed fixes (zero N/A padding)"
   fi

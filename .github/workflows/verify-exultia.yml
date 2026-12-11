@@ -30,7 +30,7 @@ concurrency:
 jobs:
   blackbox-verify:
     name: Independent 9-Gate Verification (Ubuntu 24.04)
-    runs-on: ${{ fromJSON(github.repository == 'exultia-tech/demo' && '["self-hosted", "linux", "x64", "exultia-demo"]' || '"ubuntu-24.04"') }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       COMPROMISE_SAMPLE_COUNT: ${{ github.event.inputs.compromise_count || '' }}
