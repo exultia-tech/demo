@@ -45,8 +45,8 @@ jobs:
       - name: Install independent OS audit tools (python3-cryptography, openssh-server, nftables, jq)
         run: |
           rm -rf "$EVIDENCE_DIR" && mkdir -p "$EVIDENCE_DIR"
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq python3-cryptography openssh-server nftables jq
+          sudo apt-get -o DPkg::Lock::Timeout=60 update -qq
+          sudo apt-get -o DPkg::Lock::Timeout=60 install -y -qq python3-cryptography openssh-server nftables jq
 
       - name: "Gate 1: Independent Ed25519 provenance, tamper test & abstention JSON"
         id: gate1
