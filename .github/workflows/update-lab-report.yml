@@ -29,6 +29,8 @@ concurrency:
 jobs:
   update-report:
     name: Refresh Live Multi-OS Validation Lab Report
+    # Only auto-commit scheduled/push report refreshes on the canonical repo so forks never diverge.
+    if: github.repository == 'exultia-tech/demo' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
