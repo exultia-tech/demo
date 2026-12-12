@@ -139,22 +139,88 @@ def _sev_badge(severity: str, cvss: Any, kev: bool) -> str:
     return f"⚪ `{sev}`{cvss_txt}{kev_txt}"
 
 
-def _vetted_distro_strip(vetted: Dict[str, Any]) -> str:
-    labels = [("ubuntu", "Ubu"), ("debian", "Deb"), ("rocky", "Rky"), ("alpine", "Alp")]
+def _status_strip(
+    mapping: Dict[str, Any], labels: List[Tuple[str, str]]
+) -> Tuple[str, bool, int, int]:
+    """Return (formatted_strip, has_active_pass_or_fail, na_count, present_count)."""
     parts: List[str] = []
+    has_active = False
+    na_count = 0
+    present_count = 0
     for key, short in labels:
-        entry = vetted.get(key)
+        entry = mapping.get(key)
         if not isinstance(entry, dict):
             parts.append(f"{short}:·")
             continue
+        present_count += 1
         st = str(entry.get("status") or "").upper()
         if st == "PASSED":
             parts.append(f"{short}:✅")
+            has_active = True
         elif st == "FAILED":
             parts.append(f"{short}:❌")
+            has_active = True
         else:
             parts.append(f"{short}:N/A")
-    return " ".join(parts)
+            na_count += 1
+    return " ".join(parts), has_active, na_count, present_count
+
+
+def _vetted_distro_strip(vetted: Dict[str, Any]) -> str:
+    labels = [("ubuntu", "Ubu"), ("debian", "Deb"), ("rocky", "Rky"), ("alpine", "Alp")]
+    strip, _, _, _ = _status_strip(vetted, labels)
+    return strip
+
+
+def _windows_lab_strip(windows_vms: Dict[str, Any]) -> str:
+    labels = [
+        ("ws2025", "WS25"),
+        ("ws2022", "WS22"),
+        ("ws2019", "WS19"),
+        ("ws2016", "WS16"),
+        ("ws2012r2", "WS12R2"),
+        ("ws2008r2", "WS08R2"),
+    ]
+    strip, _, _, _ = _status_strip(windows_vms, labels)
+    return strip
+
+
+def _os_matrix_cell(item: Dict[str, Any]) -> str:
+    linux_labels = [("ubuntu", "Ubu"), ("debian", "Deb"), ("rocky", "Rky"), ("alpine", "Alp")]
+    win_labels = [
+        ("ws2025", "WS25"),
+        ("ws2022", "WS22"),
+        ("ws2019", "WS19"),
+        ("ws2016", "WS16"),
+        ("ws2012r2", "WS12R2"),
+        ("ws2008r2", "WS08R2"),
+    ]
+    vetted = item.get("vettedDistros") or {}
+    win_vms = item.get("windowsLabVms") or {}
+
+    linux_strip, linux_active, linux_na, linux_present = _status_strip(vetted, linux_labels)
+    win_strip, win_active, win_na, win_present = _status_strip(win_vms, win_labels)
+
+    if linux_active and win_active:
+        return f"`{linux_strip}`<br>`{win_strip}`"
+
+    if win_active:
+        if linux_present > 0 and linux_na == linux_present:
+            return f"`{win_strip}`<br>`Linux: {linux_na} N/A`"
+        return f"`{win_strip}`<br>`{linux_strip}`"
+
+    if win_present > 0:
+        if win_na == win_present:
+            return f"`{linux_strip}`<br>`Win: {win_na} N/A`"
+        return f"`{linux_strip}`<br>`{win_strip}`"
+
+    rule = str(item.get("ruleFamilyId") or "").upper()
+    p = int(item.get("passedSandboxes") or 0)
+    f = int(item.get("failedSandboxes") or 0)
+    if rule.startswith("EXPR-WINDOWS-") and (p + f) > 0:
+        return f"`Win: {p}/{p + f} PASS`<br>`Linux: {linux_na or 4} N/A`"
+
+    return f"`{linux_strip}`"
 
 
 def _ascii_bar(value: int, max_val: int, width: int = 16) -> str:
@@ -206,11 +272,21 @@ def compute_content_fingerprint(report: Dict[str, Any], ci_runs: List[Dict[str, 
     """Hash all substantive fields (excluding volatile generatedAt) to prevent empty no-op commits."""
     summary = dict(report.get("summary") or {})
     canonical = {
+        "reportFormatVersion": 2,
         "summary": summary,
         "dailyVelocity": report.get("dailyVelocity") or [],
         "topRuleFamiliesLast30d": report.get("topRuleFamiliesLast30d") or [],
         "recentVerifiedIds": [
-            (x.get("fbomId"), x.get("verifiedAt"), x.get("sha256Digest"))
+            (
+                x.get("fbomId"),
+                x.get("verifiedAt"),
+                x.get("sha256Digest"),
+                sorted(
+                    (k, (v or {}).get("status"))
+                    for k, v in (x.get("windowsLabVms") or {}).items()
+                    if isinstance(v, dict)
+                ),
+            )
             for x in (report.get("recentVerifiedHighlights") or [])
         ],
         "latestChronoIds": [
@@ -405,11 +481,13 @@ def render_report_markdown(
     lines.append(
         "Below is a diverse live sample of the most recently validated advisories across runtime guards, "
         "crypto policies, kernel fixes, OS packages, and application dependencies. Click any CVE ID "
-        "to inspect its formatted advisory + interactive **FBOM-1.0 Proof Matrix**, or click `FBOM` for the raw JSON."
+        "to inspect its formatted advisory + interactive **FBOM-1.0 Proof Matrix**, or click `FBOM` for the raw JSON.  \n"
+        "_Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (Alpine) · "
+        "Windows Server Lab VMs: `WS25` (2025), `WS22` (2022), `WS19` (2019), `WS16` (2016), `WS12R2` (2012 R2), `WS08R2` (2008 R2)._"
     )
     lines.append("")
     if highlights:
-        lines.append("| Verified (UTC) | CVE / Advisory (Proof & FBOM) | Severity | Issue & Implemented Rule | 4 Vetted Distros | Full Fleet | Gate Proof |")
+        lines.append("| Verified (UTC) | CVE / Advisory (Proof & FBOM) | Severity | Issue & Implemented Rule | Vetted Linux & Windows VMs | Full Fleet | Gate Proof |")
         lines.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
         for item in highlights[:20]:
             cve = str(item.get("cveId") or item.get("targetId") or "")
@@ -423,7 +501,7 @@ def render_report_markdown(
             title = _md_escape(item.get("title") or "", max_len=78)
             rule = str(item.get("ruleFamilyId") or "")
             desc = f"{title}<br>`{rule}`"
-            vetted_strip = _vetted_distro_strip(item.get("vettedDistros") or {})
+            os_matrix_cell = _os_matrix_cell(item)
             p = int(item.get("passedSandboxes") or 0)
             f = int(item.get("failedSandboxes") or 0)
             na = int(item.get("notApplicableSandboxes") or 0)
@@ -433,7 +511,7 @@ def render_report_markdown(
             ms = int(item.get("sampleDurationMs") or 0)
             gate_cell = f"`{gate}`" + (f" ({ms}ms)" if ms > 0 else "")
             lines.append(
-                f"| `{_fmt_utc_short(item.get('verifiedAt'))}` | {cve_link} | {sev} | {desc} | `{vetted_strip}` | {fleet_cell} | {gate_cell} |"
+                f"| `{_fmt_utc_short(item.get('verifiedAt'))}` | {cve_link} | {sev} | {desc} | {os_matrix_cell} | {fleet_cell} | {gate_cell} |"
             )
     else:
         lines.append("_No recent lab-verified entries returned by API._")
