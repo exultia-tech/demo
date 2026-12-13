@@ -1,11 +1,11 @@
-<!-- exultia-lab-fingerprint: a97a6aa35b54a99ce77e570e34a13dc8393afe7d77afce837e87bdd3315ee4b8 -->
+<!-- exultia-lab-fingerprint: 21db3b73b27a1c213e6d694cacbfe94f5e0cbe1c27a709f535569edef3506bed -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record, SHA-256 digest, and Ed25519 signature.
 
-- **Report Generated (UTC):** `2026-12-12 21:21Z`  
+- **Report Generated (UTC):** `2026-12-13 01:45Z`  
 - **Latest Lab Verification (UTC):** `2026-12-12 17:56Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Public CVE Proof Catalog:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · **Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)  
@@ -17,9 +17,9 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **35,320** total (`+8,172` last 7d / `+18,413` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (23,659 OS-scoped FBOMs; 11,661 non-OS / informational advisories excluded). |
-| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,987** verified across **159** distinct live-tested rule families (`+48` 24h / `+18,987` 7d / `+18,987` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
-| **Fail-Closed Queue / Honest Abstentions** | **4,672** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **35,353** total (`+7,991` last 7d / `+18,165` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (23,666 OS-scoped FBOMs; 11,687 non-OS / informational advisories excluded). |
+| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,983** verified across **919** distinct live-tested executable command signatures (159 rule families) (`+46` 24h / `+18,983` 7d / `+18,983` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
+| **Fail-Closed Queue / Honest Abstentions** | **4,683** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
 | **Continuous Multi-OS Lab Fleet** | **30 registered sandboxes** (24 always-on Linux + 6 ephemeral Windows Server Hyper-V baselines) (including **11** pinned/full-kernel Linux & Windows Server vulnerable baselines) | Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and 6 genuine Windows Server generations (2008 R2 SP1 through 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |
 | **Adversarial Semantic Validation Corpus** | **115/115 PASS** (`100%` precision, `0%` false remediations, `100%` abstention accuracy) | Verified against adversarial false-positive, wrong-package substitution, and cross-OS edge cases. |
 | **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #44](https://github.com/exultia-tech/demo/actions/runs/48829446178) (`2026-12-11 16:50Z`) | Runs on **GitHub-hosted `ubuntu-24.04` runners**: end-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation across Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
@@ -55,13 +55,12 @@ _Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (
 | `2026-12-10 19:37Z` | [`CVE-2026-49160`](https://exultia.tech/cve/cve-2026-49160) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94002627)) | 🟠 `HIGH` (7.5) | Microsoft HTTP.sys Denial of Service Vulnerability<br>`EXPR-WINDOWS-HTTPSYS-IIS2BLEED-MITIGATION` | `WS25:✅ WS22:✅ WS19:✅ WS16:✅ WS12R2:✅ WS08R2:✅`<br>`Linux: 4 N/A` | **6/6** PASS (24 N/A) | `GATE:1:0:0:0:1` (7031ms) |
 | `2026-12-10 19:37Z` | [`CVE-2026-145705`](https://exultia.tech/cve/cve-2026-145705) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94007177)) | 🟠 `HIGH` (7.5) | Microsoft HTTP.sys Information Disclosure Vulnerability<br>`EXPR-WINDOWS-HTTPSYS-IIS2BLEED-MITIGATION` | `WS25:✅ WS22:✅ WS19:✅ WS16:✅ WS12R2:✅ WS08R2:✅`<br>`Linux: 4 N/A` | **6/6** PASS (24 N/A) | `GATE:1:0:0:0:1` (7031ms) |
 | `2026-12-12 17:56Z` | [`CVE-2026-143757`](https://exultia.tech/cve/cve-2026-143757) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008765)) | 🟠 `HIGH` (7.5) | CVE-2026-143757: In the Linux kernel, the Vulnerability<br>`EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **1/1** PASS (29 N/A) | `GATE:0:0:0:0:0` (84709ms) |
-| `2026-12-12 17:16Z` | [`CVE-2026-150649`](https://exultia.tech/cve/cve-2026-150649) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000334)) | 🔴 `CRITICAL` (9.4) | CVE-2026-150649 - Letta through 0.16.8 Default PostgreSQL Superuser Credentia…<br>`EXPR-POSTGRESQL-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **4/4** PASS (26 N/A) | `GATE:0:0:0:0:0` (26294ms) |
 | `2026-12-12 15:56Z` | [`CVE-2026-143718`](https://exultia.tech/cve/cve-2026-143718) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008758)) | 🟠 `HIGH` (7.0) | CVE-2026-143718: In the Linux kernel, the Vulnerability<br>`EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **1/1** PASS (29 N/A) | `GATE:0:0:0:0:0` (91763ms) |
 | `2026-12-12 15:46Z` | [`CVE-2026-150646`](https://exultia.tech/cve/cve-2026-150646) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00001031)) | 🟠 `HIGH` (8.2) | CVE-2026-150646 - FFmpeg through 9.1 Heap Out-of-Bounds Read via libswscale B…<br>`EXPR-FFMPEG-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **3/3** PASS (27 N/A) | `GATE:0:0:0:0:0` (11310ms) |
 | `2026-12-12 10:35Z` | [`CVE-2026-137154`](https://exultia.tech/cve/cve-2026-137154) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91137154)) | 🟡 `MEDIUM` (6.1) | unbound (unbound) Debian security update<br>`EXPR-UNBOUND-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **1/1** PASS (29 N/A) | `GATE:0:0:0:0:0` (29500ms) |
 | `2026-12-12 10:35Z` | [`CVE-2026-134918`](https://exultia.tech/cve/cve-2026-134918) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91134918)) | 🟡 `MEDIUM` (6.1) | unbound (unbound) Debian security update<br>`EXPR-UNBOUND-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **1/1** PASS (29 N/A) | `GATE:0:0:0:0:0` (29500ms) |
-| `2026-12-12 04:27Z` | [`CVE-2026-150513`](https://exultia.tech/cve/cve-2026-150513) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00001037)) | 🟠 `HIGH` (8.2) | CVE-2026-150513 - Luzifer nginx-sso before 0.27.8 Incorrect Authorization via…<br>`EXPR-NGINX-HTTP-HARDENING` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **4/4** PASS (26 N/A) | `GATE:2:0:0:0:2` (46130ms) |
-| `2026-12-11 20:26Z` | [`CVE-2026-136495`](https://exultia.tech/cve/cve-2026-136495) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000632)) | 🟠 `HIGH` (8.2) | CVE-2026-136495 - PostgreSQL Anonymizer: masked roles can reach RESTRICTED fu…<br>`EXPR-POSTGRESQL-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **4/4** PASS (26 N/A) | `GATE:0:0:0:0:0` (385837ms) |
+| `2026-12-11 19:58Z` | [`CVE-2026-136492`](https://exultia.tech/cve/cve-2026-136492) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000639)) | 🟠 `HIGH` (8.2) | CVE-2026-136492 - PostgreSQL Anonymizer: CREATE TABLE AS and SELECT INTO bypa…<br>`EXPR-POSTGRESQL-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **4/4** PASS (26 N/A) | `GATE:0:0:0:0:0` (450771ms) |
+| `2026-12-11 19:58Z` | [`CVE-2026-136493`](https://exultia.tech/cve/cve-2026-136493) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000640)) | 🟠 `HIGH` (8.2) | CVE-2026-136493 - PostgreSQL Anonymizer: a table owner can inject SQL into th…<br>`EXPR-POSTGRESQL-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **4/4** PASS (26 N/A) | `GATE:0:0:0:0:0` (450771ms) |
 | `2026-12-11 18:36Z` | [`CVE-2026-138296`](https://exultia.tech/cve/cve-2026-138296) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91138296)) | 🟡 `MEDIUM` (6.1) | p7zip (p7zip) Debian security update<br>`EXPR-P7ZIP-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **1/1** PASS (29 N/A) | `GATE:0:0:0:0:0` (31723ms) |
 | `2026-12-11 18:23Z` | [`CVE-2026-150135`](https://exultia.tech/cve/cve-2026-150135) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000324)) | 🔴 `CRITICAL` (9.4) | CVE-2026-150135 - Sudo 1.9.8 through 1.9.17p2 NULL Pointer Dereference in sud…<br>`EXPR-SUDO-POLKIT-BOUNDARY` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅`<br>`Win: 6 N/A` | **23/23** PASS (7 N/A) | `GATE:1:0:0:0:1` (12165ms) |
 | `2026-12-11 18:18Z` | [`CVE-2026-150003`](https://exultia.tech/cve/cve-2026-150003) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00001059)) | 🟠 `HIGH` (8.2) | CVE-2026-150003 - FFmpeg 8.0 through 9.1 NULL Pointer Dereference via libswsc…<br>`EXPR-FFMPEG-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **3/3** PASS (27 N/A) | `GATE:0:0:0:0:0` (466605ms) |
@@ -70,6 +69,7 @@ _Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (
 | `2026-12-11 16:23Z` | [`CVE-2026-11850`](https://exultia.tech/cve/cve-2026-11850) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-07-00000062)) | 🟡 `MEDIUM` (6.1) | USN-8585-1: Kerberos vulnerabilities<br>`EXPR-KRB5-ADMIN-SERVER-PACKAGE-UPGRADE` | `Ubu:✅ Deb:✅ Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **11/11** PASS (19 N/A) | `GATE:0:0:0:0:0` (13006ms) |
 | `2026-12-11 16:23Z` | [`CVE-2026-112316`](https://exultia.tech/cve/cve-2026-112316) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00035264)) | 🟡 `MEDIUM` (6.1) | USN-9202-1: Kerberos vulnerabilities<br>`EXPR-KRB5-ADMIN-SERVER-PACKAGE-UPGRADE` | `Ubu:✅ Deb:✅ Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **11/11** PASS (19 N/A) | `GATE:0:0:0:0:0` (13006ms) |
 | `2026-12-11 16:21Z` | [`CVE-2025-1376`](https://exultia.tech/cve/cve-2025-1376) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00035267)) | 🟡 `MEDIUM` (6.1) | USN-9200-1: elfutils vulnerabilities<br>`EXPR-DEBUGINFOD-PACKAGE-UPGRADE` | `Ubu:✅ Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **6/6** PASS (24 N/A) | `GATE:0:0:0:0:0` (8076ms) |
+| `2026-12-11 16:21Z` | [`CVE-2025-1352`](https://exultia.tech/cve/cve-2025-1352) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00035266)) | 🟡 `MEDIUM` (6.1) | USN-9200-1: elfutils vulnerabilities<br>`EXPR-DEBUGINFOD-PACKAGE-UPGRADE` | `Ubu:✅ Deb:N/A Rky:N/A Alp:N/A`<br>`Win: 6 N/A` | **6/6** PASS (24 N/A) | `GATE:0:0:0:0:0` (8076ms) |
 
 <details>
 <summary><strong>Expand Raw Chronological Latest 25 Lab Verifications (with FBOM SHA-256 Digests)</strong></summary>
@@ -77,7 +77,6 @@ _Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (
 | Verified (UTC) | Advisory | Rule Family | Tech | Passed / Applicable | FBOM SHA-256 Digest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `2026-12-12 17:56Z` | [`CVE-2026-143757`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008765) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:6850438ab723008d…` |
-| `2026-12-12 17:16Z` | [`CVE-2026-150649`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000334) | `EXPR-POSTGRESQL-PACKAGE-UPGRADE` | `postgresql` | `4/4` | `sha256:aa1c931562baa60c…` |
 | `2026-12-12 15:56Z` | [`CVE-2026-143718`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008758) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:b5b674ee8dd33d40…` |
 | `2026-12-12 15:56Z` | [`CVE-2026-143724`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008759) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:5b1f00783ad8b22e…` |
 | `2026-12-12 15:56Z` | [`CVE-2026-143725`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008760) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:fe92fd259d36aeca…` |
@@ -101,6 +100,7 @@ _Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (
 | `2026-12-12 11:58Z` | [`CVE-2026-143556`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008731) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:4859d4afc42a43e9…` |
 | `2026-12-12 11:58Z` | [`CVE-2026-143557`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008732) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:2d5a28f17bff483b…` |
 | `2026-12-12 11:58Z` | [`CVE-2026-143558`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008733) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:46086abbf7c9cb60…` |
+| `2026-12-12 10:35Z` | [`CVE-2026-137154`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91137154) | `EXPR-UNBOUND-PACKAGE-UPGRADE` | `dns` | `1/1` | `sha256:f98af38c10ff9bbe…` |
 
 </details>
 
@@ -131,12 +131,13 @@ A core difference between deterministic remediation and hype is knowing when **n
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2026-12-12` | 82 | **48** | 24 | `███████` |
-| `2026-12-11` | 59 | **13,888** | 432 | `████████████████` |
+| `2026-12-13` | 78 | **0** | 7 | `·` |
+| `2026-12-12` | 4 | **46** | 26 | `██████` |
+| `2026-12-11` | 59 | **13,886** | 434 | `████████████████` |
 | `2026-12-10` | 1,087 | **4,189** | 95 | `██████████████` |
 | `2026-12-09` | 87 | **862** | 4,121 | `███████████` |
 | `2026-12-08` | 1,486 | **0** | 0 | `·` |
-| `2026-12-07` | 309 | **0** | 0 | `·` |
+| `2026-12-07` | 342 | **0** | 0 | `·` |
 | `2026-12-06` | 4,848 | **0** | 0 | `·` |
 | `2026-12-05` | 214 | **0** | 0 | `·` |
 | `2026-12-04` | 331 | **0** | 0 | `·` |
@@ -144,7 +145,6 @@ A core difference between deterministic remediation and hype is knowing when **n
 | `2026-12-02` | 404 | **0** | 0 | `·` |
 | `2026-12-01` | 429 | **0** | 0 | `·` |
 | `2026-11-30` | 305 | **0** | 0 | `·` |
-| `2026-11-29` | 3 | **0** | 0 | `·` |
 
 ### Top Implemented Remediation Rule Families (Last 30 Days)
 
@@ -158,8 +158,8 @@ A core difference between deterministic remediation and hype is knowing when **n
 | `EXPR-IMAGEMAGICK-PACKAGE-UPGRADE` | `imagemagick` | **281** | `2026-12-11 09:32Z` |
 | `EXPR-FFMPEG-PACKAGE-UPGRADE` | `ffmpeg` | **214** | `2026-12-12 15:46Z` |
 | `EXPR-OPENJDK-PACKAGE-UPGRADE` | `openjdk` | **132** | `2026-12-11 09:02Z` |
-| `EXPR-POSTGRESQL-PACKAGE-UPGRADE` | `postgresql` | **120** | `2026-12-12 17:16Z` |
 | `EXPR-WIRESHARK-PACKAGE-UPGRADE` | `wireshark` | **117** | `2026-12-11 06:27Z` |
+| `EXPR-POSTGRESQL-PACKAGE-UPGRADE` | `postgresql` | **117** | `2026-12-11 19:58Z` |
 | `EXPR-OPENSSL-CRYPTO-POLICY` | `openssl` | **114** | `2026-12-09 21:23Z` |
 | `EXPR-NODEJS-PACKAGE-UPGRADE` | `nodejs` | **101** | `2026-12-11 09:38Z` |
 | `EXPR-APACHE-HTTPD-HARDENING` | `apache-httpd` | **85** | `2026-12-11 09:24Z` |
@@ -270,30 +270,30 @@ Real, redacted execution logs captured directly from Exultia's continuous multi-
 </details>
 
 <details>
-<summary><strong>Native OS Package & Crypto Policy Verification</strong> — <code>CVE-2026-150649</code> (<code>EXPR-POSTGRESQL-PACKAGE-UPGRADE</code>, verified <code>2026-12-12 17:16Z</code>)</summary>
+<summary><strong>Native OS Package & Crypto Policy Verification</strong> — <code>CVE-2026-150646</code> (<code>EXPR-FFMPEG-PACKAGE-UPGRADE</code>, verified <code>2026-12-12 15:46Z</code>)</summary>
 
-- **Advisory:** `CVE-2026-150649` — CVE-2026-150649 - Letta through 0.16.8 Default PostgreSQL Superuser Credentials Exposed via compose.yaml (`CRITICAL`)
-- **Live Proof JSON:** [FBOM-UVI-2026-12-00000334](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000334) | **SHA-256:** `sha256:aa1c931562baa60c3c498f260…` | **Interactive Proof Matrix:** [`exultia.tech/cve/cve-2026-150649`](https://exultia.tech/cve/cve-2026-150649)
-- **Sandbox Verdict:** `4 PASSED` · `0 FAILED` · `26 N/A`
+- **Advisory:** `CVE-2026-150646` — CVE-2026-150646 - FFmpeg through 9.1 Heap Out-of-Bounds Read via libswscale Bicubic Scaler Parameters (`HIGH`)
+- **Live Proof JSON:** [FBOM-UVI-2026-12-00001031](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00001031) | **SHA-256:** `sha256:3289a213c0af1b0797e1709da…` | **Interactive Proof Matrix:** [`exultia.tech/cve/cve-2026-150646`](https://exultia.tech/cve/cve-2026-150646)
+- **Sandbox Verdict:** `3 PASSED` · `0 FAILED` · `27 N/A`
 
 ```text
-[N/A   ] exultia-ws2025            | N/A                |      0ms | [exultia-ws2025] (Windows Server 2025 Datacenter (Build 26100 IIS + ASP.NET Baseline)) N/A — Fix (postgresql) is NOT_APPLICABLE on Windows.
-[N/A   ] exultia-ws2022            | N/A                |      0ms | [exultia-ws2022] (Windows Server 2022 Datacenter (Build 20348 IIS + ASP.NET 4.8 Baseline)) N/A — Fix (postgresql) is NOT_APPLICABLE on Windows.
-[N/A   ] exultia-ws2019            | N/A                |      0ms | [exultia-ws2019] (Windows Server 2019 Datacenter (Build 17763 IIS + ASP.NET 4.5 Baseline)) N/A — Fix (postgresql) is NOT_APPLICABLE on Windows.
-[N/A   ] exultia-ws2016            | N/A                |      0ms | [exultia-ws2016] (Windows Server 2016 Datacenter (Build 14393 IIS + ASP.NET 4.5 Baseline)) N/A — Fix (postgresql) is NOT_APPLICABLE on Windows.
-[N/A   ] exultia-ws2012r2          | N/A                |      0ms | [exultia-ws2012r2] (Windows Server 2012 R2 Datacenter (Build 9600 EOL IIS + ASP.NET Baseline)) N/A — Fix (postgresql) is NOT_APPLICABLE on Windows.
-[N/A   ] exultia-ws2008r2          | N/A                |      0ms | [exultia-ws2008r2] (Windows Server 2008 R2 SP1 Datacenter (Build 7601 EOL IIS + ASP.NET Baseline)) N/A — Fix (postgresql) is NOT_APPLICABLE on Windows.
-[PASSED] vm-hyperv-ubuntu-2204-ga  | GATE:0:0:0:0:0     |  48926ms | [vm-hyperv-ubuntu-2204-ga] (Ubuntu 22.04.0 GA (Hyper-V Full Kernel 5.15.0-25 Vulnerable Baseline)) UPGRADED: libpq5 14.2-1ubuntu1 -> 14.25-0ubuntu0.22.04.2, postgresql-14 14.2-1ubuntu1 -> 14.25-0ubuntu0.22.04.2 | sh -n OK; package check/upgrade verified in...
-[PASSED] vm-debian-12-pinned       | GATE:0:0:0:0:0     |  26294ms | [vm-debian-12-pinned] (Debian 12.0 Bookworm (Pinned 2023-06-12 Vulnerable Baseline)) UPGRADED: libpq5 15.3-0+deb12u1 -> 15.20-0+deb12u1, postgresql 15+248 -> 15+248+deb12u2, postgresql-15 15.3-0+deb12u1 -> 15.20-0+deb12u1 | sh -n OK; package check/upgrade v...
-[PASSED] vm-ubuntu-2204-pinned     | GATE:0:0:0:0:0     |  26002ms | [vm-ubuntu-2204-pinned] (Ubuntu 22.04.1 LTS Jammy (Pinned GA Vulnerable Baseline)) UPGRADED: libpq5 14.2-1ubuntu1 -> 14.25-0ubuntu0.22.04.2, postgresql-14 14.2-1ubuntu1 -> 14.25-0ubuntu0.22.04.2 | sh -n OK; package check/upgrade verified in 26002ms (GATE:0:...
-[PASSED] vm-almalinux-90-pinned    | GATE:0:0:0:0:0     |  19245ms | [vm-almalinux-90-pinned] (AlmaLinux 9.0 EL9 (Pinned GA Vulnerable Baseline)) UPGRADED: postgresql 13.7-1.el9_0 -> 13.23-11.el9_9, postgresql-server 13.7-1.el9_0 -> 13.23-11.el9_9 | sh -n OK; package check/upgrade verified in 19245ms (GATE:0:0:0:0:0); AlmaLi...
-[N/A   ] vm-alpine-321-pinned      | N/A:PKG_ABSENT     |    364ms | [vm-alpine-321-pinned] (Alpine Linux 3.21.0 (Pinned Vulnerable Baseline)) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
-[N/A   ] vm-ubuntu                 | N/A:PKG_ABSENT     |    461ms | [vm-ubuntu] (Ubuntu 24.04.5 LTS (Noble Numbat)) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
-[N/A   ] vm-debian                 | N/A:PKG_ABSENT     |    522ms | [vm-debian] (Debian GNU/Linux 12 (Bookworm)) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
-[N/A   ] vm-rocky                  | N/A:PKG_ABSENT     |    661ms | [vm-rocky] (Rocky Linux 9.4 / RHEL 9 (Blue Onyx)) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
-[N/A   ] vm-alpine                 | N/A:PKG_ABSENT     |   1696ms | [vm-alpine] (Alpine Linux v3.20 / Wolfi) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
-[N/A   ] vm-suse                   | N/A:PKG_ABSENT     |    461ms | [vm-suse] (SUSE Linux Enterprise / openSUSE Leap 15.6) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
-[N/A   ] vm-arch                   | N/A:PKG_ABSENT     |    589ms | [vm-arch] (Arch Linux Rolling) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
+[N/A   ] exultia-ws2025            | N/A                |      0ms | [exultia-ws2025] (Windows Server 2025 Datacenter (Build 26100 IIS + ASP.NET Baseline)) N/A — Fix (linux) is NOT_APPLICABLE on Windows.
+[N/A   ] exultia-ws2022            | N/A                |      0ms | [exultia-ws2022] (Windows Server 2022 Datacenter (Build 20348 IIS + ASP.NET 4.8 Baseline)) N/A — Fix (linux) is NOT_APPLICABLE on Windows.
+[N/A   ] exultia-ws2019            | N/A                |      0ms | [exultia-ws2019] (Windows Server 2019 Datacenter (Build 17763 IIS + ASP.NET 4.5 Baseline)) N/A — Fix (linux) is NOT_APPLICABLE on Windows.
+[N/A   ] exultia-ws2016            | N/A                |      0ms | [exultia-ws2016] (Windows Server 2016 Datacenter (Build 14393 IIS + ASP.NET 4.5 Baseline)) N/A — Fix (linux) is NOT_APPLICABLE on Windows.
+[N/A   ] exultia-ws2012r2          | N/A                |      0ms | [exultia-ws2012r2] (Windows Server 2012 R2 Datacenter (Build 9600 EOL IIS + ASP.NET Baseline)) N/A — Fix (linux) is NOT_APPLICABLE on Windows.
+[N/A   ] exultia-ws2008r2          | N/A                |      0ms | [exultia-ws2008r2] (Windows Server 2008 R2 SP1 Datacenter (Build 7601 EOL IIS + ASP.NET Baseline)) N/A — Fix (linux) is NOT_APPLICABLE on Windows.
+[PASSED] vm-hyperv-ubuntu-2204-ga  | GATE:0:0:0:0:0     |  51362ms | [vm-hyperv-ubuntu-2204-ga] (Ubuntu 22.04.0 GA (Hyper-V Full Kernel 5.15.0-25 Vulnerable Baseline)) UPGRADED: ffmpeg 7:4.4.1-3ubuntu5 -> 7:4.4.2-0ubuntu0.22.04.1 | sh -n OK; package check/upgrade verified in 51362ms (GATE:0:0:0:0:0); Reading package lists......
+[PASSED] vm-debian-12-pinned       | GATE:0:0:0:0:0     |  11310ms | [vm-debian-12-pinned] (Debian 12.0 Bookworm (Pinned 2023-06-12 Vulnerable Baseline)) UPGRADED: ffmpeg 7:5.1.3-1 -> 7:5.1.9-0+deb12u1 | sh -n OK; package check/upgrade verified in 11310ms (GATE:0:0:0:0:0); Reading package lists... Building dependency tree......
+[PASSED] vm-ubuntu-2204-pinned     | GATE:0:0:0:0:0     |  17647ms | [vm-ubuntu-2204-pinned] (Ubuntu 22.04.1 LTS Jammy (Pinned GA Vulnerable Baseline)) UPGRADED: ffmpeg 7:4.4.1-3ubuntu5 -> 7:4.4.2-0ubuntu0.22.04.1 | sh -n OK; package check/upgrade verified in 17647ms (GATE:0:0:0:0:0); Reading package lists... Building depend...
+[N/A   ] vm-almalinux-90-pinned    | N/A:PKG_ABSENT     |  11362ms | [vm-almalinux-90-pinned] (AlmaLinux 9.0 EL9 (Pinned GA Vulnerable Baseline)) N/A — NOT_APPLICABLE: target package not installed (not available in AlmaLinux 9.0 vault baseline) (syntax verified via sh -n; target package absent in sandbox)
+[N/A   ] vm-alpine-321-pinned      | N/A:PKG_ABSENT     |    205ms | [vm-alpine-321-pinned] (Alpine Linux 3.21.0 (Pinned Vulnerable Baseline)) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
+[N/A   ] vm-ubuntu                 | N/A:PKG_ABSENT     |    340ms | [vm-ubuntu] (Ubuntu 24.04.5 LTS (Noble Numbat)) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
+[N/A   ] vm-debian                 | N/A:PKG_ABSENT     |    376ms | [vm-debian] (Debian GNU/Linux 12 (Bookworm)) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
+[N/A   ] vm-rocky                  | N/A:PKG_ABSENT     |    432ms | [vm-rocky] (Rocky Linux 9.4 / RHEL 9 (Blue Onyx)) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
+[N/A   ] vm-alpine                 | N/A:PKG_ABSENT     |   1476ms | [vm-alpine] (Alpine Linux v3.20 / Wolfi) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
+[N/A   ] vm-suse                   | N/A:PKG_ABSENT     |    407ms | [vm-suse] (SUSE Linux Enterprise / openSUSE Leap 15.6) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
+[N/A   ] vm-arch                   | N/A:PKG_ABSENT     |    583ms | [vm-arch] (Arch Linux Rolling) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
 ```
 
 </details>
