@@ -253,4 +253,13 @@ When ready for **Stage 4 (Rings 0 → 1 → 2 Fleet Rollout)**, see [`EVALUATION
 - [`scripts/generate-lab-report.py`](scripts/generate-lab-report.py) — Fetches strictly public, sanitized validation proofs from `exultia.tech/api/validation/lab-report` and renders `LAB_VALIDATION_REPORT.md` + `lab-reports/YYYY-MM-DD.md`
 - [`.github/workflows/verify-exultia.yml`](.github/workflows/verify-exultia.yml) — GitHub Actions workflow running Gates 1–9 across Ubuntu 24.04, Debian 12, Rocky 9, and Alpine 3.21
 - [`.github/workflows/update-lab-report.yml`](.github/workflows/update-lab-report.yml) — Scheduled GitHub Actions workflow refreshing `LAB_VALIDATION_REPORT.md` and `lab-reports/` every 6 hours when new lab verifications land
-- [`LICENSE`](LICENSE) — MIT License
+- [`LICENSE`](LICENSE) — GNU GPLv3 (`GPL-3.0-or-later`)
+- [`NOTICE`](NOTICE) — Copyright & GNU GPLv3 attribution
+
+---
+
+## License
+
+Copyright (C) 2026 William Strika / Exultia Technologies, PBC
+
+Licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)** — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
