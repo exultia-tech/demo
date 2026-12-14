@@ -15,7 +15,7 @@ Rather than asking you to trust a vendor dashboard or canned output, every check
 >
 > **Ready to test it yourself?** Start with **Stage 0** or **Stage 1** below, read the detailed walkthrough in [**`EVALUATION.md`**](EVALUATION.md), or use the copy-pasteable AI setup prompt in [**`AI_VALIDATION_GUIDE.md`**](AI_VALIDATION_GUIDE.md) along with the [**Exultia Wiki Evaluation Roadmap**](https://exultia.tech/wiki).
 >
-> **Demo Scope vs. Securing Real Systems:** Unauthenticated demo runs use `/api/demo/patches/feed` (a 30-day lagged historical feed that returns a **totally random limited subset** of up to 25 advisories per request, with Gate 9 remediating at most 10 randomly chosen items and always restoring the host afterward). To protect real systems with live advisories, sign up at [**exultia.tech/register**](https://exultia.tech/register) (Free Community tier with full features & PATs capped at 500 shared API calls/month, or 14-day Enterprise Free Trial) and onboard your Personal Access Token (`exultia_pat_*`) via `sudo xul status --set operator_token="<YOUR_PAT>"` (or `EXULTIA_OPERATOR_KEY` for licensed CI verification).
+> **Demo Scope vs. Securing Real Systems:** Unauthenticated demo runs use `/api/demo/patches/feed` (a 30-day lagged historical feed that returns a **totally random limited subset** of up to 25 advisories per request, with Gate 9 remediating at most 10 randomly chosen items and always restoring the host afterward). The privileged host daemon itself is **source-available (`FSL-1.1-Apache-2.0`)** and reproducibly built at [`exultia-tech/linux`](https://github.com/exultia-tech/linux) and [`exultia-tech/windows`](https://github.com/exultia-tech/windows). To protect systems with live advisories, sign up at [**exultia.tech/register**](https://exultia.tech/register) (**$0 Community Edition** for up to **2 non-production/homelab hosts** within 500 shared API calls/month, **~$100/mo 5-host Team / Starter Fleet** for production, or **14-day Enterprise Free Trial**) and onboard your Personal Access Token (`exultia_pat_*`) via `sudo xul status --set operator_token="<YOUR_PAT>"` (or `EXULTIA_OPERATOR_KEY` for licensed CI verification).
 
 ---
 
@@ -130,7 +130,7 @@ sudo systemctl daemon-reload 2>/dev/null || true
 
 ### Windows Server Quick Start (`exultia.exe` + External Ed25519 `install.ps1`)
 
-On **Windows Server 2016, 2019, 2022, or 2025** (Administrator PowerShell), `install.ps1` downloads the native PE32+ `exultia.exe` binary, verifies its SHA-256 and **Ed25519 DSSE provenance** via pure managed C# *before executing the binary*, locks ACLs to `SYSTEM` + `Administrators`, and registers an hourly `ExultiaPatchDaemon` Scheduled Task (EOL **Windows Server 2008 R2 SP1** and **2012 R2** execute standalone PowerShell 2.0/4.0 compensating-control playbooks without requiring `exultia.exe`):
+On **Windows Server 2016, 2019, 2022, or 2025** (Administrator PowerShell), `install.ps1` downloads the native PE32+ `exultia.exe` binary, verifies its SHA-256 and **Ed25519 DSSE provenance** via pure managed C# *before executing the binary*, locks ACLs to `SYSTEM` + `Administrators`, and registers a 4-hour (`PT240M`) `ExultiaPatchDaemon` Scheduled Task (EOL **Windows Server 2008 R2 SP1** and **2012 R2** execute standalone PowerShell 2.0/4.0 compensating-control playbooks without requiring `exultia.exe`):
 
 ```powershell
 # 1. Install native exultia.exe (external Ed25519 DSSE verification pre-execution)

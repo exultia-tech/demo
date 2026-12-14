@@ -9,6 +9,7 @@ This guide explains **exactly what each evaluation stage checks, what it modifie
 - **AI-Assisted Setup Prompt:** [`AI_VALIDATION_GUIDE.md`](AI_VALIDATION_GUIDE.md)
 - **Live Platform Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
 - **Verification Harness Source:** [`https://github.com/exultia-tech/demo`](https://github.com/exultia-tech/demo)
+- **Source-Available Host Daemon (`FSL-1.1-Apache-2.0`):** [`https://github.com/exultia-tech/linux`](https://github.com/exultia-tech/linux) · [`https://github.com/exultia-tech/windows`](https://github.com/exultia-tech/windows)
 
 ---
 
