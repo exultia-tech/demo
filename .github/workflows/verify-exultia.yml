@@ -19,6 +19,10 @@ on:
         description: "Optional PRNG seed for reproducible Gate 9 sampling"
         required: false
         default: ""
+      strict_hash_match:
+        description: "Fail source-build proof jobs if rebuilt SHA-256 differs from official SLSA L2 DSSE subject digest"
+        required: false
+        default: "false"
   schedule:
     # Weekly automated proof run every Monday at 06:00 UTC
     - cron: "0 6 * * 1"
@@ -28,6 +32,118 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  slsa-release-attestations:
+    name: SLSA L2 DSSE Release Attestations (Linux & Windows)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout clean verification harness
+        uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install cryptography verifier dependency
+        run: python -m pip install --quiet cryptography
+      - name: Verify live Root-delegated Ed25519 SLSA L2 DSSE attestations (exultia & exultia.exe)
+        run: |
+          python scripts/verify-release-attestation.py --platform all | tee /tmp/attestation_proof.json
+          {
+            echo "## SLSA Build Level 2 DSSE Release Attestation Proof (Linux & Windows)"
+            echo ""
+            echo "Verified against pinned Root Ed25519 key (\`697387a02d023e171b2fc82d4d8b2cc2264816278caec71b191edad5fa570853\`), \`key_delegation.json\`, and \`SHA256SUMS.txt\`:"
+            echo ""
+            echo "\`\`\`json"
+            cat /tmp/attestation_proof.json
+            echo "\`\`\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  reproducible-source-linux:
+    name: Reproducible Source Build Proof (exultia-tech/linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    needs: slsa-release-attestations
+    steps:
+      - name: Checkout public Linux daemon source (exultia-tech/linux)
+        uses: actions/checkout@v4
+        with:
+          repository: exultia-tech/linux
+          ref: main
+      - name: Install Linux deterministic build toolchain (Ubuntu 24.04 Python 3.12)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-venv python3-dev gcc binutils patchelf squashfs-tools
+          /usr/bin/python3 -m venv /opt/exultia-build-venv || sudo /usr/bin/python3 -m venv /opt/exultia-build-venv
+          sudo chown -R "$USER:$USER" /opt/exultia-build-venv
+          /opt/exultia-build-venv/bin/pip install --quiet --upgrade pip setuptools wheel
+          /opt/exultia-build-venv/bin/pip install --quiet cython pyinstaller certifi staticx cryptography
+      - name: Build twice from source & verify deterministic SHA-256 equality
+        run: PYTHON_BIN=/opt/exultia-build-venv/bin/python3 bash scripts/build-reproducible-linux.sh --verify-determinism
+      - name: Run compiled Linux binary behavioral & version self-checks
+        run: |
+          ./dist/exultia --version
+          ./dist/exultia test --behavioral --json
+      - name: Compare against published Linux SLSA L2 DSSE subject digest
+        run: |
+          STRICT_FLAG=""
+          if [ "${{ github.event.inputs.strict_hash_match || 'false' }}" = "true" ]; then
+            STRICT_FLAG="--strict-hash-match"
+          fi
+          /opt/exultia-build-venv/bin/python3 scripts/verify-release-attestation.py --platform linux --local-linux dist/exultia $STRICT_FLAG | tee /tmp/linux_source_proof.json
+          SRC_COMMIT=$(git rev-parse --short HEAD)
+          {
+            echo "## Reproducible Linux Source Build Proof (\`exultia-tech/linux@${SRC_COMMIT}\`)"
+            echo ""
+            echo "- **Determinism Check (2 Independent Builds):** \`PASS\`"
+            echo "- **Compiled Binary Behavioral Self-Test:** \`PASS\`"
+            echo ""
+            echo "\`\`\`json"
+            cat /tmp/linux_source_proof.json
+            echo "\`\`\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  reproducible-source-windows:
+    name: Reproducible Source Build Proof (exultia-tech/windows)
+    runs-on: windows-2022
+    timeout-minutes: 20
+    needs: slsa-release-attestations
+    steps:
+      - name: Checkout public Windows Server daemon source (exultia-tech/windows)
+        uses: actions/checkout@v4
+        with:
+          repository: exultia-tech/windows
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Windows PE32+ build dependencies
+        shell: pwsh
+        run: python -m pip install --quiet pyinstaller certifi cryptography
+      - name: Build twice from source & verify deterministic SHA-256 equality
+        shell: pwsh
+        run: .\scripts\build-reproducible-windows.ps1 -VerifyDeterminism
+      - name: Run compiled Windows binary behavioral & version self-checks
+        shell: pwsh
+        run: |
+          .\dist\exultia.exe --version
+          .\dist\exultia.exe test --behavioral --json
+      - name: Compare against published Windows SLSA L2 DSSE subject digest
+        shell: pwsh
+        run: |
+          $strictArgs = if ("${{ github.event.inputs.strict_hash_match }}" -eq "true") { @("--strict-hash-match") } else { @() }
+          $outJson = python scripts/verify-release-attestation.py --platform windows --local-windows dist\exultia.exe @strictArgs
+          Write-Output $outJson
+          $srcCommit = (git rev-parse --short HEAD).Trim()
+          @(
+            "## Reproducible Windows Source Build Proof (``exultia-tech/windows@$srcCommit``)"
+            ""
+            "- **Determinism Check (2 Independent PE32+ Builds):** ``PASS``"
+            "- **Compiled Binary Behavioral Self-Test:** ``PASS``"
+            ""
+            '```json'
+            $outJson
+            '```'
+          ) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
   blackbox-verify:
     name: Independent 9-Gate Verification (Ubuntu 24.04)
     runs-on: ubuntu-24.04
