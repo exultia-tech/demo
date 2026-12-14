@@ -1,11 +1,11 @@
-<!-- exultia-lab-fingerprint: ff6e23348a286317eb0adfe4b5934ec2758f498f15302457443b47dcb43415a1 -->
+<!-- exultia-lab-fingerprint: b65dd80e4083772cf923fbb15bcd6e7b830e2af12b11bc5b6aa646abd6cd9eaf -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record, SHA-256 digest, and Ed25519 signature.
 
-- **Report Generated (UTC):** `2026-12-14 20:44Z`  
+- **Report Generated (UTC):** `2026-12-14 21:02Z`  
 - **Latest Lab Verification (UTC):** `2026-12-14 01:39Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Public CVE Proof Catalog:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · **Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)  
@@ -18,7 +18,7 @@
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
 | **Disclosed Advisories Tracked (UVI Catalog)** | **35,749** total (`+3,539` last 7d / `+16,163` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (23,904 OS-scoped FBOMs; 11,845 non-OS / informational advisories excluded). |
-| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,054** verified across **602** distinct live-tested executable command signatures (71 rule families) (`+7,094` 24h / `+18,054` 7d / `+18,054` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
+| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,054** verified across **602** distinct live-tested executable command signatures (71 rule families) (`+6,809` 24h / `+18,054` 7d / `+18,054` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
 | **Fail-Closed Queue / Honest Abstentions** | **5,850** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
 | **Continuous Multi-OS Lab Fleet** | **28 registered sandboxes** (24 always-on Linux + 4 supported Windows Server Hyper-V baselines) (including **9** pinned/full-kernel Linux & Windows Server vulnerable baselines) | Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and 4 supported Windows Server generations (2016, 2019, 2022 & 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |
 | **Adversarial Semantic Validation Corpus** | **115/115 PASS** (`100%` precision, `0%` false remediations, `100%` abstention accuracy) | Verified against adversarial false-positive, wrong-package substitution, and cross-OS edge cases. |
