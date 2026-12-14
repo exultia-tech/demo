@@ -178,8 +178,6 @@ def _windows_lab_strip(windows_vms: Dict[str, Any]) -> str:
         ("ws2022", "WS22"),
         ("ws2019", "WS19"),
         ("ws2016", "WS16"),
-        ("ws2012r2", "WS12R2"),
-        ("ws2008r2", "WS08R2"),
     ]
     strip, _, _, _ = _status_strip(windows_vms, labels)
     return strip
@@ -192,8 +190,6 @@ def _os_matrix_cell(item: Dict[str, Any]) -> str:
         ("ws2022", "WS22"),
         ("ws2019", "WS19"),
         ("ws2016", "WS16"),
-        ("ws2012r2", "WS12R2"),
-        ("ws2008r2", "WS08R2"),
     ]
     vetted = item.get("vettedDistros") or {}
     win_vms = item.get("windowsLabVms") or {}
@@ -423,9 +419,11 @@ def render_report_markdown(
         if vuln_cnt
         else ""
     )
+    win_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") == "windows-hyperv")
+    linux_cnt = max(0, total_fleet_cnt - win_cnt)
     lines.append(
-        f"| **Continuous Multi-OS Lab Fleet** | **{total_fleet_cnt} registered sandboxes** (24 always-on Linux + 6 ephemeral Windows Server Hyper-V baselines){baseline_note} | "
-        f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and 6 genuine Windows Server generations (2008 R2 SP1 through 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |"
+        f"| **Continuous Multi-OS Lab Fleet** | **{total_fleet_cnt} registered sandboxes** ({linux_cnt} always-on Linux + {win_cnt} supported Windows Server Hyper-V baselines){baseline_note} | "
+        f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and {win_cnt} supported Windows Server generations (2016, 2019, 2022 & 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |"
     )
     lines.append(
         f"| **Adversarial Semantic Validation Corpus** | **{corpus.get('passedScenarios', 0)}/{corpus.get('totalScenarios', 0)} PASS** "
@@ -469,7 +467,7 @@ def render_report_markdown(
     )
     lines.append("")
     lines.append(
-        "> **Baseline History Note (2026-12-09 / 2026-12-10):** All remediation proofs were wiped and rebuilt from scratch on `2026-12-09` under the strict multi-OS gate (eliminating legacy `NOT_APPLICABLE` passes, retired CentOS 7 / FreeBSD slots, and historical synthetic rows); on `2026-12-10`, 6 genuine Windows Server Hyper-V baselines (`2008 R2 SP1` through `2025`) were added to bring the active fleet to 30 sandboxes. Any counts prior to `2026-12-09` in `lab-reports/` reflect the pre-reset corpus."
+        "> **Baseline History Note (2026-12-09 / 2026-12-14):** All remediation proofs were wiped and rebuilt from scratch on `2026-12-09` under the strict multi-OS gate (eliminating legacy `NOT_APPLICABLE` passes, retired CentOS 7 / FreeBSD slots, and historical synthetic rows); EOL Windows Server 2008 R2 / 2012 R2 baselines were retired on `2026-12-14`, focusing the continuous fleet on 28 active sandboxes (24 Linux + 4 supported Windows Server generations: 2016, 2019, 2022, and 2025). Any counts prior to `2026-12-09` in `lab-reports/` reflect the pre-reset corpus."
     )
     lines.append("")
     lines.append("---")
@@ -483,7 +481,7 @@ def render_report_markdown(
         "crypto policies, kernel fixes, OS packages, and application dependencies. Click any CVE ID "
         "to inspect its formatted advisory + interactive **FBOM-1.0 Proof Matrix**, or click `FBOM` for the raw JSON.  \n"
         "_Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (Alpine) · "
-        "Windows Server Lab VMs: `WS25` (2025), `WS22` (2022), `WS19` (2019), `WS16` (2016), `WS12R2` (2012 R2), `WS08R2` (2008 R2)._"
+        "Windows Server Lab VMs: `WS25` (2025), `WS22` (2022), `WS19` (2019), `WS16` (2016)._"
     )
     lines.append("")
     if highlights:
@@ -611,7 +609,7 @@ def render_report_markdown(
     lines.append("")
     lines.append(
         "Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, pinned unpatched point-release baselines "
-        "(ephemeral `--rm` containers for package upgrades), a full-kernel Ubuntu 22.04.0 GA VM, and 6 genuine Microsoft Windows Server Hyper-V VMs (2008 R2 SP1, 2012 R2, 2016, 2019, 2022, and 2025 — IIS + ASP.NET + WUA COM) with deterministic snapshot reversion "
+        "(ephemeral `--rm` containers for package upgrades), a full-kernel Ubuntu 22.04.0 GA VM, and 4 supported Microsoft Windows Server Hyper-V VMs (2016, 2019, 2022, and 2025 — IIS + ASP.NET + WUA COM) with deterministic snapshot reversion "
         "(plus the 4 vetted Linux distributions verified independently via GitHub Actions 9-Gate CI):"
     )
     lines.append("")
