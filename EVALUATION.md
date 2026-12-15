@@ -3,8 +3,8 @@
 This guide explains **exactly what each evaluation stage checks, what it modifies (or leaves untouched), how to interpret the results honestly, and how to progress from a safe read-only audit to a proxied corporate pilot and staged fleet rollout**.
 
 - **Supported Vetted Linux Distributions:** Ubuntu 24.04, Debian 12, Rocky Linux 9 / RHEL, Alpine Linux 3.21
-- **Supported Windows Server Targets:** Windows Server 2016, 2019, 2022, and 2025 (native PE32+ `exultia.exe` & external Ed25519-verified `install.ps1`), plus standalone PowerShell 2.0/4.0 compensating controls lab-tested back to EOL Windows Server 2008 R2 SP1 and 2012 R2
-- **Live Continuous Validation Lab Report (No Lab Setup Required):** [`LAB_VALIDATION_REPORT.md`](LAB_VALIDATION_REPORT.md) ([daily archive](lab-reports/README.md)) *(30 active Linux & Windows Server sandboxes)*
+- **Supported Windows Server Targets:** Windows Server 2016, 2019, 2022, and 2025 (native PE32+ `exultia.exe` & external Ed25519-verified `install.ps1`)
+- **Live Continuous Validation Lab Report (No Lab Setup Required):** [`LAB_VALIDATION_REPORT.md`](LAB_VALIDATION_REPORT.md) ([daily archive](lab-reports/README.md)) *(28 active Linux & Windows Server sandboxes)*
 - **Public CVE Catalog & FBOM-1.0 Proof Matrix:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · [**Vantage Intelligence Feed (`All OS` / `Linux` / `Windows`)**](https://exultia.tech/app/uvi)
 - **AI-Assisted Setup Prompt:** [`AI_VALIDATION_GUIDE.md`](AI_VALIDATION_GUIDE.md)
 - **Live Platform Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
@@ -81,8 +81,6 @@ irm https://exultia.tech/install.ps1 | iex
 exultia status --json
 exultia patch --cve CVE-2026-142748 --os windows-server --dry-run
 ```
-
-*(For EOL **Windows Server 2008 R2 SP1** and **2012 R2**, copy the standalone PowerShell 2.0/4.0 compensating-control playbook directly from the CVE proof page, e.g. `https://exultia.tech/cve/cve-2026-142748`, without requiring `exultia.exe`.)*
 
 ---
 
