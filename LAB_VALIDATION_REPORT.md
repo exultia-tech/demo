@@ -1,11 +1,11 @@
-<!-- exultia-lab-fingerprint: b65dd80e4083772cf923fbb15bcd6e7b830e2af12b11bc5b6aa646abd6cd9eaf -->
+<!-- exultia-lab-fingerprint: f162b2c9c8f24cf68a2e0dc9bb5e07fa881932c7f5469b42f20b2b67418da521 -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record, SHA-256 digest, and Ed25519 signature.
 
-- **Report Generated (UTC):** `2026-12-14 21:02Z`  
+- **Report Generated (UTC):** `2026-12-15 12:35Z`  
 - **Latest Lab Verification (UTC):** `2026-12-14 01:39Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Public CVE Proof Catalog:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · **Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)  
@@ -17,12 +17,12 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **35,749** total (`+3,539` last 7d / `+16,163` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (23,904 OS-scoped FBOMs; 11,845 non-OS / informational advisories excluded). |
-| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,054** verified across **602** distinct live-tested executable command signatures (71 rule families) (`+6,809` 24h / `+18,054` 7d / `+18,054` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
-| **Fail-Closed Queue / Honest Abstentions** | **5,850** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **35,901** total (`+3,205` last 7d / `+16,251` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (23,929 OS-scoped FBOMs; 11,972 non-OS / informational advisories excluded). |
+| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,045** verified across **602** distinct live-tested executable command signatures (72 rule families) (`+0` 24h / `+18,045` 7d / `+18,045` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
+| **Fail-Closed Queue / Honest Abstentions** | **5,884** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
 | **Continuous Multi-OS Lab Fleet** | **28 registered sandboxes** (24 always-on Linux + 4 supported Windows Server Hyper-V baselines) (including **9** pinned/full-kernel Linux & Windows Server vulnerable baselines) | Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and 4 supported Windows Server generations (2016, 2019, 2022 & 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |
 | **Adversarial Semantic Validation Corpus** | **115/115 PASS** (`100%` precision, `0%` false remediations, `100%` abstention accuracy) | Verified against adversarial false-positive, wrong-package substitution, and cross-OS edge cases. |
-| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #49](https://github.com/exultia-tech/demo/actions/runs/49353274082) (`2026-12-14 17:53Z`) | Runs on **GitHub-hosted `ubuntu-24.04` runners**: end-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation across Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
+| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #53](https://github.com/exultia-tech/demo/actions/runs/49540488708) (`2026-12-15 12:31Z`) | Runs on **GitHub-hosted `ubuntu-24.04` runners**: end-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation across Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
 
 ## 2. How to Read the 5-Step Lab Proof Gates
 
@@ -76,7 +76,7 @@ _Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (
 
 | Verified (UTC) | Advisory | Rule Family | Tech | Passed / Applicable | FBOM SHA-256 Digest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-12-14 01:39Z` | [`CVE-2025-68615`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-93132815) | `EXPR-SNMPD-ZERO-DAY-ISOLATION` | `python` | `3/3` | `sha256:1bccd80b254c45aa…` |
+| `2026-12-14 01:39Z` | [`CVE-2025-68615`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-93132815) | `EXPR-SNMPD-ZERO-DAY-ISOLATION` | `network` | `3/3` | `sha256:b9db700450dec410…` |
 | `2026-12-14 01:39Z` | [`CVE-2026-138295`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91138295) | `EXPR-SNMPD-ZERO-DAY-ISOLATION` | `linux` | `24/24` | `sha256:df3c405c56bf0d7c…` |
 | `2026-12-14 01:39Z` | [`CVE-2026-89147`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00035524) | `EXPR-SNMPD-ZERO-DAY-ISOLATION` | `linux` | `3/3` | `sha256:20cabbfadc0f21f0…` |
 | `2026-12-14 01:38Z` | [`CVE-2026-98130`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-11-00003031) | `EXPR-KERNEL-MODPROBE-BLACKLIST-SCTP` | `kernel` | `24/24` | `sha256:288f9a42b6fa4467…` |
@@ -116,7 +116,7 @@ A core difference between deterministic remediation and hype is knowing when **n
 | `2026-12-13 19:44Z` | [`CVE-2026-148825`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91148825) | 🟠 `HIGH` (7.8) | `ABSTAIN-UNFIXED-AWAITING-VENDOR-FIX` | `ABSTAINED` | INSUFFICIENT_EVIDENCE: Abstained from generic synthesis. |
 | `2026-12-13 19:44Z` | [`CVE-2026-150108`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91150108) | 🟠 `HIGH` (7.8) | `ABSTAIN-UNFIXED-AWAITING-VENDOR-FIX` | `ABSTAINED` | INSUFFICIENT_EVIDENCE: Abstained from generic synthesis. |
 | `2026-12-13 19:44Z` | [`CVE-2026-150649`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000334) | 🔴 `CRITICAL` (9.4) | `ABSTAIN-THIRD-PARTY-APP-OR-EXTENSION` | `ABSTAINED` | INSUFFICIENT_EVIDENCE: Abstained from generic synthesis. |
-| `2026-12-13 19:44Z` | [`CVE-2026-96516`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008735) | 🟡 `MEDIUM` (6.6) | `ABSTAIN-UNSUPPORTED-GENERIC` | `ABSTAINED` | INSUFFICIENT_EVIDENCE: Abstained from generic synthesis. |
+| `2026-12-13 19:44Z` | [`CVE-2026-96516`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008735) | 🟠 `HIGH` (7.3) | `ABSTAIN-UNSUPPORTED-GENERIC` | `ABSTAINED` | INSUFFICIENT_EVIDENCE: Abstained from generic synthesis. |
 | `2026-12-13 19:44Z` | [`CVE-2026-121840`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008734) | 🔴 `CRITICAL` (9.1) | `ABSTAIN-UNSUPPORTED-GENERIC` | `ABSTAINED` | INSUFFICIENT_EVIDENCE: Abstained from generic synthesis. |
 | `2026-12-13 19:44Z` | [`CVE-2026-150513`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00001037) | 🟠 `HIGH` (8.2) | `ABSTAIN-THIRD-PARTY-APP-OR-EXTENSION` | `ABSTAINED` | INSUFFICIENT_EVIDENCE: Abstained from generic synthesis. |
 | `2026-12-13 19:44Z` | [`CVE-2026-85280`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94008524) | 🟠 `HIGH` (7.8) | `ABSTAIN-APP-DEPENDENCY-NO-OS-PACKAGE` | `ABSTAINED` | INSUFFICIENT_EVIDENCE: Abstained from generic synthesis. |
@@ -131,20 +131,20 @@ A core difference between deterministic remediation and hype is knowing when **n
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2026-12-14` | 100 | **79** | 31 | `███████` |
-| `2026-12-13` | 22 | **17,973** | 5,800 | `████████████████` |
+| `2026-12-15` | 84 | **0** | 10 | `·` |
+| `2026-12-14` | 41 | **79** | 46 | `███████` |
+| `2026-12-13` | 22 | **17,965** | 5,808 | `████████████████` |
 | `2026-12-12` | 4 | **0** | 0 | `·` |
-| `2026-12-11` | 68 | **2** | 1 | `██` |
+| `2026-12-11` | 68 | **1** | 2 | `█` |
 | `2026-12-10` | 1,088 | **0** | 1 | `·` |
-| `2026-12-09` | 87 | **0** | 17 | `·` |
-| `2026-12-08` | 1,692 | **0** | 0 | `·` |
+| `2026-12-09` | 88 | **0** | 17 | `·` |
+| `2026-12-08` | 1,810 | **0** | 0 | `·` |
 | `2026-12-07` | 478 | **0** | 0 | `·` |
 | `2026-12-06` | 4,848 | **0** | 0 | `·` |
 | `2026-12-05` | 214 | **0** | 0 | `·` |
 | `2026-12-04` | 331 | **0** | 0 | `·` |
 | `2026-12-03` | 531 | **0** | 0 | `·` |
 | `2026-12-02` | 404 | **0** | 0 | `·` |
-| `2026-12-01` | 429 | **0** | 0 | `·` |
 
 ### Top Implemented Remediation Rule Families (Last 30 Days)
 
@@ -156,9 +156,9 @@ A core difference between deterministic remediation and hype is knowing when **n
 | `EXPR-FIREFOX-ESR-PACKAGE-UPGRADE` | `firefox-esr` | **836** | `2026-12-13 21:39Z` |
 | `EXPR-IMAGEMAGICK-PACKAGE-UPGRADE` | `imagemagick` | **258** | `2026-12-13 21:20Z` |
 | `EXPR-FFMPEG-PACKAGE-UPGRADE` | `ffmpeg` | **235** | `2026-12-13 20:11Z` |
-| `EXPR-MYSQL-MARIADB-GUARD` | `mysql / mariadb` | **203** | `2026-12-13 21:43Z` |
+| `EXPR-MYSQL-MARIADB-GUARD` | `mysql / mariadb` | **202** | `2026-12-13 21:43Z` |
 | `EXPR-WIRESHARK-PACKAGE-UPGRADE` | `wireshark` | **117** | `2026-12-13 21:25Z` |
-| `EXPR-POSTGRESQL-PACKAGE-UPGRADE` | `postgresql` | **115** | `2026-12-14 00:36Z` |
+| `EXPR-POSTGRESQL-PACKAGE-UPGRADE` | `postgresql` | **114** | `2026-12-14 00:36Z` |
 | `EXPR-APACHE-HTTPD-HARDENING` | `apache-httpd` | **94** | `2026-12-14 00:34Z` |
 | `EXPR-WEBKIT2GTK-PACKAGE-UPGRADE` | `webkit2gtk` | **72** | `2026-12-13 21:27Z` |
 | `EXPR-ROUNDCUBE-PACKAGE-UPGRADE` | `roundcube` | **61** | `2026-12-13 21:28Z` |
@@ -213,7 +213,7 @@ Real, redacted execution logs captured directly from Exultia's continuous multi-
 <summary><strong>5-Step Reversible Runtime Guard (Exposed -> Mitigated -> Rolled Back)</strong> — <code>CVE-2025-68615</code> (<code>EXPR-SNMPD-ZERO-DAY-ISOLATION</code>, verified <code>2026-12-14 01:39Z</code>)</summary>
 
 - **Advisory:** `CVE-2025-68615` — RLSA-2026:0696: Important: net-snmp security update (`MEDIUM`)
-- **Live Proof JSON:** [FBOM-UVI-2026-01-93132815](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-93132815) | **SHA-256:** `sha256:1bccd80b254c45aa6db75da65…` | **Interactive Proof Matrix:** [`exultia.tech/cve/cve-2025-68615`](https://exultia.tech/cve/cve-2025-68615)
+- **Live Proof JSON:** [FBOM-UVI-2026-01-93132815](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-93132815) | **SHA-256:** `sha256:b9db700450dec410b75430704…` | **Interactive Proof Matrix:** [`exultia.tech/cve/cve-2025-68615`](https://exultia.tech/cve/cve-2025-68615)
 - **Sandbox Verdict:** `3 PASSED` · `0 FAILED` · `25 N/A`
 
 ```text
