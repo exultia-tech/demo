@@ -1410,7 +1410,19 @@ def reconcile_250_audit(
                         r"Verified\s+([a-zA-Z0-9.+_-]+)=[^\s]+\s+via distro security changelog\s+\((CVE-\d{4}-\d{4,})\)",
                         detail_txt,
                     )
-                    if chg_m and _verify_cve_in_host_changelog(chg_m.group(1), chg_m.group(2)):
+                    chg_verified = bool(chg_m and _verify_cve_in_host_changelog(chg_m.group(1), chg_m.group(2)))
+                    if not chg_verified:
+                        # Independently verify against host distro security changelogs when multi-primitive audit summaries truncate
+                        cand_cves = [c for c in ([cve] + [str(x).strip().upper() for pr in pkg_kern_prims for x in ((pr.get("params") or {}).get("cve_ids") or [])]) if c.startswith("CVE-")]
+                        cand_pkgs = sorted({pkg for pr in pkg_kern_prims for pkg in (((pr.get("params") or {}).get("packages") or {}).get(family) or ((pr.get("params") or {}).get("packages") or {}).get("ubuntu") or [])})
+                        for pkg_cand in cand_pkgs:
+                            for cve_cand in cand_cves:
+                                if _verify_cve_in_host_changelog(pkg_cand, cve_cand):
+                                    chg_verified = True
+                                    break
+                            if chg_verified:
+                                break
+                    if chg_verified:
                         verified_via_changelog += 1
                     else:
                         unpinned_false_verified.append({"id": snap_key or cve or pid, "rule": rule, "status": status, "reason": "unpinned_or_missing_changelog"})
