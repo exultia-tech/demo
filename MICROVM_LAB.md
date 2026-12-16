@@ -334,7 +334,7 @@ For targeted fleet-wide regression testing, run an **independent guest probe** b
 - Controls: `ctl.sshd.*` (parsed via `sshd -T`), `ctl.perm.*` (`stat -c '%a:%U:%G'` on `/etc/passwd`, `/etc/shadow`, `/etc/group`, `/etc/gshadow`, `/etc/sudoers`), `ctl.sysctl.*` (`ip_forward`, `randomize_va_space`, `accept_redirects`, `send_redirects`, `tcp_syncookies`)
 - `reboot.required` (`/var/run/reboot-required` or `needs-restarting -r`) and `exultia.version`
 
-| Scenario | Fault Injection | Exultia Command (v2.4.0 CLI) | Independent PASS Condition |
+| Scenario | Fault Injection | Exultia Command (CLI) | Independent PASS Condition |
 | :--- | :--- | :--- | :--- |
 | **`drift`** | Prepend insecure directives to `/etc/ssh/sshd_config` (so they win over drop-ins), `chmod 0644 /etc/shadow`, weaken sysctls | `exultia drift fix` *(and `exultia drift audit --json`; add `--compliance-mode industry_standard --approve-gated` for 78-control testing)* | Zero injected controls remain in their drifted state (`sshd -T`, `stat`, `sysctl`) and `drift audit --json` returns clean |
 | **`cve`** *(vendor)* | *(Frozen older baseline)* | `exultia patch --vendor` | Pending security (or total) updates decrease; capture `rebooted=yes\|no` via `boot.btime` (wait up to 10m on SSH drop for auto-reboots) |

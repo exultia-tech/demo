@@ -183,7 +183,7 @@ def build_summary(
     for gid, _ in GATE_TITLES:
         resolved_outcomes[gid] = outcomes_in.get(gid) or _infer_outcome_from_evidence(gid, evidence_dir)
 
-    executed_outcomes = [v for v in resolved_outcomes.values() if v != "not_run"]
+    executed_outcomes = [v for v in resolved_outcomes.values() if v not in ("not_run", "skipped")]
     passed_count = sum(1 for v in resolved_outcomes.values() if v == "success")
     failed_gates = [gid for gid, v in resolved_outcomes.items() if v not in ("success", "not_run", "skipped")]
     overall_pass = bool(executed_outcomes) and len(failed_gates) == 0
@@ -220,6 +220,12 @@ def build_summary(
             f"**PASS ({passed_count}/{len(executed_outcomes)} executed gates passed).** "
             f"{run_label} executed on a {runner_desc} with **{len(unpinned_false or [])} false-verified claims**, "
             f"**{len(unexpected_fail)} unexpected failures**, and **{len(abstain_viol)} abstention violations**."
+        )
+    elif not executed_outcomes:
+        run_label = f"Run `{run_id}`" if run_id else "Verification run"
+        lines.append(
+            f"**FAIL (0/9 gates executed — runner setup failed before Gate 1).** "
+            f"{run_label} aborted prior to gate execution on a {runner_desc}."
         )
     else:
         run_label = f"Run `{run_id}`" if run_id else "Verification run"

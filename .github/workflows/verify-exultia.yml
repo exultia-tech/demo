@@ -70,6 +70,7 @@ jobs:
           ref: main
       - name: Install Linux deterministic build toolchain (Ubuntu 24.04 Python 3.12)
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft*.sources
           sudo apt-get update -qq
           sudo apt-get install -y -qq python3-venv python3-dev gcc binutils patchelf squashfs-tools
           /usr/bin/python3 -m venv /opt/exultia-build-venv || sudo /usr/bin/python3 -m venv /opt/exultia-build-venv
@@ -161,6 +162,7 @@ jobs:
       - name: Install independent OS audit tools (python3-cryptography, openssh-server, nftables, jq)
         run: |
           rm -rf "$EVIDENCE_DIR" && mkdir -p "$EVIDENCE_DIR"
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft*.sources
           sudo apt-get -o DPkg::Lock::Timeout=60 update -qq
           sudo apt-get -o DPkg::Lock::Timeout=60 install -y -qq python3-cryptography openssh-server nftables jq
 
