@@ -4,6 +4,7 @@ Rolling daily snapshots (most recent 30 days) committed automatically by [`.gith
 
 | Date (UTC) | Daily Lab Digest | Snapshot Summary |
 | :--- | :--- | :--- |
+| `2026-12-21` | [`2026-12-21.md`](2026-12-21.md) | Daily multi-OS validation lab snapshot |
 | `2026-12-20` | [`2026-12-20.md`](2026-12-20.md) | Daily multi-OS validation lab snapshot |
 | `2026-12-19` | [`2026-12-19.md`](2026-12-19.md) | Daily multi-OS validation lab snapshot |
 | `2026-12-18` | [`2026-12-18.md`](2026-12-18.md) | Daily multi-OS validation lab snapshot |
