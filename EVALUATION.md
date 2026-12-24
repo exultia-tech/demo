@@ -5,7 +5,7 @@ This guide explains **exactly what each evaluation stage checks, what it modifie
 - **Supported Vetted Linux Distributions:** Ubuntu 24.04, Debian 12, Rocky Linux 9 / RHEL, Alpine Linux 3.21
 - **Supported Windows Server Targets:** Windows Server 2016, 2019, 2022, and 2025 (native PE32+ `exultia.exe` & external Ed25519-verified `install.ps1`)
 - **Live Continuous Validation Lab Report (No Lab Setup Required):** [`LAB_VALIDATION_REPORT.md`](LAB_VALIDATION_REPORT.md) ([daily archive](lab-reports/README.md)) *(28 active Linux & Windows Server sandboxes)*
-- **Public CVE Catalog & FBOM-1.0 Proof Matrix:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · [**Vantage Intelligence Feed (`All OS` / `Linux` / `Windows`)**](https://exultia.tech/app/uvi)
+- **Public CVE Catalog & FBOM-1.0 Proof Matrix:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · [**Vantage Intelligence Feed (`All OS` / `Linux` / `Windows`)**](https://exultia.tech/vantage)
 - **AI-Assisted Setup Prompt:** [`AI_VALIDATION_GUIDE.md`](AI_VALIDATION_GUIDE.md)
 - **Live Platform Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
 - **Verification Harness Source:** [`https://github.com/exultia-tech/demo`](https://github.com/exultia-tech/demo)
