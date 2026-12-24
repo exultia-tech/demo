@@ -407,6 +407,15 @@ def render_report_markdown(
         f"(`+{_fmt_int(summary.get('labVerifiedLast24h'))}` 24h / `+{_fmt_int(summary.get('labVerifiedLast7d'))}` 7d / `+{_fmt_int(summary.get('labVerifiedLast30d'))}` 30d) | "
         f"Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |"
     )
+    indiv_cnt = summary.get("individualVerifiedCount")
+    cloned_cnt = summary.get("signatureClonedCount")
+    wua_cnt = summary.get("windowsWuaSyntaxCheckedCount")
+    if indiv_cnt is not None or cloned_cnt is not None or wua_cnt is not None:
+        lines.append(
+            f"| **Verification Scope Breakdown (`individual` / `signature-cloned` / `WUA syntax+COM`)** | "
+            f"**{_fmt_int(indiv_cnt)}** individually executed · **{_fmt_int(cloned_cnt)}** rule-family signature-attributed · **{_fmt_int(wua_cnt)}** Windows WUA syntax/COM checked | "
+            f"Explicitly separates direct single-CVE sandbox runs from `LIVE_SANDBOX_RULE_FAMILY_SIGNATURE` cloned proofs and `WUA_SYNTAX_AND_COM_VERIFIED` Windows KB syntax/COM searches (no forced reboot). |"
+        )
     lines.append(
         f"| **Fail-Closed Queue / Honest Abstentions** | **{_fmt_int(summary.get('awaitingOrAbstainedCount'))}** held back at `PUBLISHED_VENDOR_METHODOLOGY` | "
         f"Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |"
@@ -422,7 +431,7 @@ def render_report_markdown(
     win_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") == "windows-hyperv")
     linux_cnt = max(0, total_fleet_cnt - win_cnt)
     lines.append(
-        f"| **Continuous Multi-OS Lab Fleet** | **{total_fleet_cnt} registered sandboxes** ({linux_cnt} always-on Linux + {win_cnt} supported Windows Server Hyper-V baselines){baseline_note} | "
+        f"| **Continuous Multi-OS Lab Fleet** | **{total_fleet_cnt} registered sandboxes** ({linux_cnt} always-on Linux + {win_cnt} supported Windows Server Proxmox VE KVM baselines){baseline_note} | "
         f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and {win_cnt} supported Windows Server generations (2016, 2019, 2022 & 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |"
     )
     lines.append(
@@ -609,7 +618,7 @@ def render_report_markdown(
     lines.append("")
     lines.append(
         "Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, pinned unpatched point-release baselines "
-        "(ephemeral `--rm` containers for package upgrades), a full-kernel Ubuntu 22.04.0 GA VM, and 4 supported Microsoft Windows Server Hyper-V VMs (2016, 2019, 2022, and 2025 — IIS + ASP.NET + WUA COM) with deterministic snapshot reversion "
+        "(ephemeral `--rm` containers for package upgrades), a full-kernel Ubuntu 22.04.0 GA VM, and 4 supported Microsoft Windows Server Proxmox VE KVM VMs (2016, 2019, 2022, and 2025 — IIS + ASP.NET + WUA COM) with deterministic snapshot reversion "
         "(plus the 4 vetted Linux distributions verified independently via GitHub Actions 9-Gate CI):"
     )
     lines.append("")
