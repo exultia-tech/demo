@@ -31,6 +31,9 @@ concurrency:
   group: exultia-demo-verify
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   slsa-release-attestations:
     name: SLSA L2 DSSE Release Attestations (Linux & Windows)
