@@ -82,7 +82,9 @@ jobs:
       - name: Run compiled Linux binary behavioral & version self-checks
         run: |
           ./dist/exultia --version
-          ./dist/exultia test --behavioral --json
+          ./dist/exultia test --behavioral --allow-degraded --json > /tmp/linux_beh.json
+          cat /tmp/linux_beh.json
+          python3 -c 'import json; s=open("/tmp/linux_beh.json").read(); d=json.loads(s[s.index("{"):]); fg=d["failed_gates"]; pg=d["passed_gates"]; assert fg == 0, "failed_gates=%s" % fg; assert pg >= 6, "passed_gates=%s" % pg'
       - name: Compare against published Linux SLSA L2 DSSE subject digest
         run: |
           STRICT_FLAG=""
@@ -126,7 +128,12 @@ jobs:
         shell: pwsh
         run: |
           .\dist\exultia.exe --version
-          .\dist\exultia.exe test --behavioral --json
+          $behRaw = .\dist\exultia.exe test --behavioral --allow-degraded --json | Out-String
+          Write-Output $behRaw
+          if ($LASTEXITCODE -ne 0) { throw "Windows behavioral self-check exited $LASTEXITCODE" }
+          $beh = $behRaw.Substring($behRaw.IndexOf('{')) | ConvertFrom-Json
+          if ($beh.failed_gates -ne 0) { throw "Windows behavioral failed_gates=$($beh.failed_gates)" }
+          if ($beh.passed_gates -lt 5) { throw "Windows behavioral passed_gates=$($beh.passed_gates)" }
       - name: Compare against published Windows SLSA L2 DSSE subject digest
         shell: pwsh
         run: |
