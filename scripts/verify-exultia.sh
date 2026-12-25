@@ -638,7 +638,7 @@ gate_8() {
   run_priv exultia --config "$EVAL_CONF" sync \
     --feed-url "${VANTAGE_FEED_URL}?os=${HOST_FEED_OS}&limit=${SYNC_FEED_LIMIT}" \
     --dry-run | tee "$EVIDENCE_DIR/gate8_sync_dry_run.txt"
-  grep -q '\[Kinetic Daemon\] Cycle complete\.' "$EVIDENCE_DIR/gate8_sync_dry_run.txt"
+  grep -Eq '\[Kinetic Daemon\] (\[DRY-RUN\] )?Cycle complete\.' "$EVIDENCE_DIR/gate8_sync_dry_run.txt"
 
   run_priv exultia test --behavioral --json | tee "$EVIDENCE_DIR/gate8_behavioral_raw.txt"
   python3 - "$EVIDENCE_DIR/gate8_behavioral_raw.txt" "$EVIDENCE_DIR/gate8_behavioral.json" <<'PY'
