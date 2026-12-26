@@ -1,11 +1,11 @@
-<!-- exultia-lab-fingerprint: 396c4d8473cdf7c143b1eaa96ab122d3774ce48bb172f300381d3c874467b11e -->
+<!-- exultia-lab-fingerprint: 03814f53fd3d7107e1e24a47bd8872517a23d2aeb4a87fb4bcb6fb19badbe82d -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record, SHA-256 digest, and Ed25519 signature.
 
-- **Report Generated (UTC):** `2026-12-26 10:06Z`  
+- **Report Generated (UTC):** `2026-12-26 20:15Z`  
 - **Latest Lab Verification (UTC):** `2026-12-24 17:09Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Public CVE Proof Catalog:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · **Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)  
@@ -17,13 +17,13 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **41,571** total (`+1,664` last 7d / `+16,304` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (25,608 OS-scoped FBOMs; 15,963 non-OS / informational advisories excluded). |
-| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,899** verified across **1,701** distinct live-tested executable command signatures (684 rule families) (`+0` 24h / `+1,278` 7d / `+18,899` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **41,583** total (`+1,670` last 7d / `+16,316` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (25,608 OS-scoped FBOMs; 15,975 non-OS / informational advisories excluded). |
+| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,899** verified across **1,701** distinct live-tested executable command signatures (684 rule families) (`+0` 24h / `+1,274` 7d / `+18,899` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
 | **Verification Scope Breakdown (`individual` / `signature-cloned` / `WUA syntax+COM`)** | **927** individually executed · **17,972** rule-family signature-attributed · **4,134** Windows WUA syntax/COM checked | Explicitly separates direct single-CVE sandbox runs from `LIVE_SANDBOX_RULE_FAMILY_SIGNATURE` cloned proofs and `WUA_SYNTAX_AND_COM_VERIFIED` Windows KB syntax/COM searches (no forced reboot). |
 | **Fail-Closed Queue / Honest Abstentions** | **6,709** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
 | **Continuous Multi-OS Lab Fleet** | **28 registered sandboxes** (24 always-on Linux + 4 supported Windows Server Proxmox VE KVM baselines) (including **9** pinned/full-kernel Linux & Windows Server vulnerable baselines) | Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and 4 supported Windows Server generations (2016, 2019, 2022 & 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |
 | **Adversarial Semantic Validation Corpus** | **115/115 PASS** (`100%` precision, `0%` false remediations, `100%` abstention accuracy) | Verified against adversarial false-positive, wrong-package substitution, and cross-OS edge cases. |
-| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #70](https://github.com/exultia-tech/demo/actions/runs/51856139171) (`2026-12-25 22:16Z`) | Runs on **GitHub-hosted `ubuntu-24.04` runners**: end-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation across Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
+| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #71](https://github.com/exultia-tech/demo/actions/runs/51989448572) (`2026-12-26 18:24Z`) | Runs on **GitHub-hosted `ubuntu-24.04` runners**: end-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation across Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
 
 ## 2. How to Read the 5-Step Lab Proof Gates
 
@@ -132,7 +132,7 @@ A core difference between deterministic remediation and hype is knowing when **n
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2026-12-26` | 118 | **0** | 0 | `·` |
+| `2026-12-26` | 124 | **0** | 0 | `·` |
 | `2026-12-25` | 11 | **0** | 0 | `·` |
 | `2026-12-24` | 20 | **13** | 0 | `████` |
 | `2026-12-23` | 1,118 | **1,138** | 16 | `████████████` |
@@ -140,10 +140,10 @@ A core difference between deterministic remediation and hype is knowing when **n
 | `2026-12-21` | 47 | **17** | 16 | `█████` |
 | `2026-12-20` | 195 | **17** | 57 | `█████` |
 | `2026-12-19` | 17 | **35** | 11 | `██████` |
-| `2026-12-18` | 580 | **74** | 15 | `███████` |
-| `2026-12-17` | 459 | **2,754** | 1,386 | `█████████████` |
-| `2026-12-16` | 582 | **542** | 713 | `███████████` |
-| `2026-12-15` | 622 | **345** | 24 | `██████████` |
+| `2026-12-18` | 582 | **74** | 15 | `███████` |
+| `2026-12-17` | 458 | **2,754** | 1,386 | `█████████████` |
+| `2026-12-16` | 583 | **542** | 713 | `███████████` |
+| `2026-12-15` | 623 | **345** | 24 | `██████████` |
 | `2026-12-14` | 390 | **78** | 1 | `███████` |
 | `2026-12-13` | 89 | **13,797** | 279 | `████████████████` |
 
