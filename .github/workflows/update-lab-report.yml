@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "scripts/generate-lab-report.py"
+      - "scripts/verify-lab-evidence.py"
       - ".github/workflows/update-lab-report.yml"
   schedule:
     # Refresh every 6 hours (00:15, 06:15, 12:15, 18:15 UTC)
@@ -28,7 +29,7 @@ concurrency:
 
 jobs:
   update-report:
-    name: Refresh Live Multi-OS Validation Lab Report
+    name: Refresh Live Multi-OS Validation Lab Report & Proof Artifacts
     # Only auto-commit scheduled/push report refreshes on the canonical repo so forks never diverge.
     if: github.repository == 'exultia-tech/demo' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -39,7 +40,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Generate live Multi-OS Validation Lab Report & daily archive
+      - name: Install Ed25519 verifier dependency
+        run: python3 -m pip install --quiet cryptography
+
+      - name: Generate live Multi-OS Validation Lab Report, daily archive & tangible proof bundles
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FORCE_REWRITE: ${{ github.event.inputs.force_rewrite || 'false' }}
@@ -52,17 +56,50 @@ jobs:
             --repo "${GITHUB_REPOSITORY}" \
             --out LAB_VALIDATION_REPORT.md \
             --archive-dir lab-reports \
+            --evidence-dir lab-reports/evidence \
             --write-daily \
+            --write-evidence \
             --fail-on-leak \
             --write-commit-meta /tmp/lab_report_meta.json \
             ${EXTRA_ARGS}
 
-      - name: Publish report preview to GitHub Job Summary
+      - name: Cryptographically verify tangible lab proof artifacts (Ed25519 + SHA-256 + Before/After diffs)
+        run: |
+          mkdir -p .ci-tmp
+          python3 scripts/verify-lab-evidence.py \
+            --evidence-dir lab-reports/evidence \
+            --out .ci-tmp/evidence_verification.json \
+            --strict
+
+      - name: Upload downloadable lab proof artifact bundle
+        if: always() && hashFiles('lab-reports/evidence/EVIDENCE_MANIFEST.json') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: exultia-lab-evidence
+          path: |
+            LAB_VALIDATION_REPORT.md
+            lab-reports/evidence/
+            .ci-tmp/evidence_verification.json
+          retention-days: 30
+
+      - name: Publish report & verification summary to GitHub Job Summary
         if: always() && hashFiles('LAB_VALIDATION_REPORT.md') != ''
         run: |
+          if [ -f .ci-tmp/evidence_verification.json ]; then
+            {
+              echo "## Cryptographic Proof Artifact Verification (\`scripts/verify-lab-evidence.py --strict\`)"
+              echo ""
+              echo "\`\`\`json"
+              cat .ci-tmp/evidence_verification.json
+              echo "\`\`\`"
+              echo ""
+              echo "---"
+              echo ""
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
           cat LAB_VALIDATION_REPORT.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Commit & push updated report when new lab data is present
+      - name: Commit & push updated report and evidence artifacts when new lab data is present
         run: |
           if [ -z "$(git status --porcelain LAB_VALIDATION_REPORT.md lab-reports/)" ]; then
             echo "No changes to commit."
@@ -80,7 +117,9 @@ jobs:
           ver = int(meta.get("labVerifiedTotal") or 0)
           d24 = int(meta.get("labVerifiedLast24h") or 0)
           adv = int(meta.get("totalAdvisoriesTracked") or 0)
-          print(f"lab(report): {day} — {ver:,} lab-verified FBOMs (+{d24:,}/24h), {adv:,} advisories [skip ci]")
+          ev = int(meta.get("evidenceArtifactCount") or 0)
+          ev_note = f", {ev} signed proof bundles" if ev > 0 else ""
+          print(f"lab(report): {day} — {ver:,} lab-verified FBOMs (+{d24:,}/24h), {adv:,} advisories{ev_note} [skip ci]")
           PY
           )
 
