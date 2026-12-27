@@ -269,7 +269,7 @@ def compute_content_fingerprint(report: Dict[str, Any], ci_runs: List[Dict[str, 
     """Hash all substantive fields (excluding volatile generatedAt) to prevent empty no-op commits."""
     summary = dict(report.get("summary") or {})
     canonical = {
-        "reportFormatVersion": 3,
+        "reportFormatVersion": 4,
         "summary": summary,
         "dailyVelocity": report.get("dailyVelocity") or [],
         "topRuleFamiliesLast30d": report.get("topRuleFamiliesLast30d") or [],
@@ -439,6 +439,47 @@ def _render_proof_transcript(
                 f"Post-Rollback(rc={tr['postRollbackExitCode']} EXPOSED)"
             )
         out.append("")
+
+    host_ev_rows = [
+        (str(r.get("vmName") or ""), _sanitize_os_label(str(r.get("osFamily") or "")), r.get("hostEvidence"))
+        for r in fleet
+        if isinstance(r.get("hostEvidence"), dict)
+        and str((r.get("hostEvidence") or {}).get("beforeOutput") or "").strip()
+        and str((r.get("hostEvidence") or {}).get("afterOutput") or "").strip()
+    ]
+    if host_ev_rows:
+        out.append("--------------------------------------------------------------------------------")
+        out.append("B2. LIVE HOST COMMAND & CONFIG SNIPPETS (BEFORE -> AFTER -> ROLLBACK)")
+        out.append("--------------------------------------------------------------------------------")
+        for vm_name, os_fam, he in host_ev_rows:
+            out.append(f"=== [{vm_name}] {os_fam} (captured {he.get('capturedAt', '')}) ===")
+            if he.get("configPath"):
+                out.append(f"Config / Target : {he.get('configPath')}")
+            out.append(f"$ {he.get('inspectCommand', '')}")
+            out.append("")
+            out.append("--- HOST STATE BEFORE ---")
+            out.append(str(he.get("beforeOutput") or "").rstrip())
+            out.append("")
+            if he.get("applyCommand") and str(he.get("applyCommand")) != "[REDACTED]":
+                out.append(">>> COMMAND EXECUTED ON HOST <<<")
+                out.append(f"$ {str(he.get('applyCommand')).strip()}")
+            if he.get("applyOutput"):
+                out.append(">>> HOST APPLY OUTPUT <<<")
+                out.append(str(he.get("applyOutput")).rstrip())
+            out.append("")
+            out.append("+++ HOST STATE AFTER APPLY +++")
+            out.append(str(he.get("afterOutput") or "").rstrip())
+            cfg_after = str(he.get("configSnippetAfter") or "").strip()
+            after_txt = str(he.get("afterOutput") or "").strip()
+            if cfg_after and cfg_after != after_txt and cfg_after not in after_txt:
+                out.append("")
+                out.append(f"+++ CONFIG SNIPPET AFTER ({he.get('configPath') or 'host config'}) +++")
+                out.append(cfg_after)
+            if he.get("afterRollbackOutput"):
+                out.append("")
+                out.append("--- HOST STATE AFTER ROLLBACK (RESTORED) ---")
+                out.append(str(he.get("afterRollbackOutput")).rstrip())
+            out.append("")
 
     if category == "fail-closed-abstention":
         out.append("--------------------------------------------------------------------------------")
@@ -650,6 +691,26 @@ def generate_tangible_evidence_bundles(
         else:
             evidence_summary = f"**{passed_cnt}/{passed_cnt + failed_cnt}** sandboxes PASSED (`{rule_id}`)"
 
+        host_ev_samples: List[Dict[str, Any]] = []
+        for vm in fleet:
+            he = vm.get("hostEvidence")
+            if (
+                isinstance(he, dict)
+                and str(he.get("beforeOutput") or "").strip()
+                and str(he.get("afterOutput") or "").strip()
+            ):
+                host_ev_samples.append(
+                    {
+                        "vmName": str(vm.get("vmName") or ""),
+                        "osFamily": _sanitize_os_label(str(vm.get("osFamily") or "")),
+                        "inspectCommand": str(he.get("inspectCommand") or ""),
+                        "configPath": str(he.get("configPath") or ""),
+                        "beforeOutput": str(he.get("beforeOutput") or ""),
+                        "afterOutput": str(he.get("afterOutput") or ""),
+                        "afterRollbackOutput": str(he.get("afterRollbackOutput") or ""),
+                    }
+                )
+
         artifacts_meta.append(
             {
                 "cveId": cve_id,
@@ -670,6 +731,8 @@ def generate_tangible_evidence_bundles(
                 "packageDiffsCount": len(package_diffs),
                 "samplePackageDiffs": package_diffs[:4],
                 "runtimeTransitionsCount": len(runtime_transitions),
+                "hostEvidenceCount": len(host_ev_samples),
+                "sampleHostEvidence": host_ev_samples[:2],
                 "evidenceSummary": evidence_summary,
                 "fbomFile": fbom_filename,
                 "fbomFileSha256": _sha256_bytes(fbom_bytes),
@@ -916,6 +979,7 @@ def render_report_markdown(
         ev_prefix = "evidence/" if is_daily_snapshot else "lab-reports/evidence/"
         total_pkg_diffs = sum(int(a.get("packageDiffsCount") or 0) for a in evidence_artifacts)
         total_rt_trans = sum(int(a.get("runtimeTransitionsCount") or 0) for a in evidence_artifacts)
+        total_host_ev = sum(int(a.get("hostEvidenceCount") or 0) for a in evidence_artifacts)
         full_unredacted = sum(1 for a in evidence_artifacts if a.get("unredactedFullRecord"))
         lines.append("## 2. Tangible Lab Fix Artifacts (Before → After Proof Bundles)")
         lines.append("")
@@ -923,7 +987,8 @@ def render_report_markdown(
             f"Rather than publishing summary counts alone, every report refresh commits **{len(evidence_artifacts)} self-contained, "
             f"Root-delegated Ed25519-signed lab proof bundles** directly under [`{ev_prefix}`]({ev_prefix}README.md) "
             f"(and uploads them as an immutable GitHub Actions artifact `exultia-lab-evidence`). "
-            f"This snapshot captures **{total_pkg_diffs} observed `BEFORE → AFTER` OS package upgrades**, "
+            f"This snapshot captures **{total_host_ev} live host Before → After command & config snapshots**, "
+            f"**{total_pkg_diffs} observed `BEFORE → AFTER` OS package upgrades**, "
             f"**{total_rt_trans} verified 5-step reversible runtime guard transitions**, and **{full_unredacted} full unredacted canonical SHA-256 + Ed25519 proofs** — "
             f"independently verifiable offline via `python3 scripts/verify-lab-evidence.py --strict`:"
         )
@@ -943,10 +1008,54 @@ def render_report_markdown(
                 f"| {cve_cell} | `{a.get('category', '')}` | {a.get('evidenceSummary', '')} | {art_cell} | {crypto_cell} |"
             )
         lines.append("")
+
+        # Inline live host command & config snippet showcase (Before -> After -> Rollback)
+        snippet_items = [a for a in evidence_artifacts if a.get("sampleHostEvidence")]
+        if snippet_items:
+            lines.append("### Live Host Command & Config Snippets (Before → After → Rollback)")
+            lines.append("")
+            lines.append(
+                "Actual command output and configuration snippets captured directly on Exultia's Linux and Windows Server lab hosts "
+                "(cryptographically bound inside each signed `.fbom.json` above):"
+            )
+            lines.append("")
+            for idx, a in enumerate(snippet_items[:6]):
+                he = a["sampleHostEvidence"][0]
+                cve = str(a.get("cveId") or "")
+                open_attr = " open" if idx < 2 else ""
+                lines.append(f"<details{open_attr}>")
+                lines.append(
+                    f"<summary><strong><code>{cve}</code> — {a.get('label', '')}</strong> "
+                    f"(<code>{he.get('vmName', '')}</code> · <a href=\"{ev_prefix}{a['proofFile']}\">full multi-OS proof</a>)</summary>"
+                )
+                lines.append("")
+                if he.get("configPath"):
+                    lines.append(f"- **Host Config / Target:** `{he['configPath']}`")
+                lines.append(f"- **Host Inspection Command:** `{he.get('inspectCommand', '')}`")
+                lines.append("")
+                lines.append("```diff")
+                lines.append(f"# --- BEFORE ({he.get('vmName', '')}) ---")
+                for ln in str(he.get("beforeOutput") or "").splitlines()[:10]:
+                    safe_ln = ln.replace("```", "'''")
+                    lines.append(f"- {safe_ln}")
+                lines.append(f"# +++ AFTER APPLY ({he.get('vmName', '')}) +++")
+                for ln in str(he.get("afterOutput") or "").splitlines()[:14]:
+                    safe_ln = ln.replace("```", "'''")
+                    lines.append(f"+ {safe_ln}")
+                if he.get("afterRollbackOutput"):
+                    lines.append("# --- AFTER ROLLBACK (RESTORED) ---")
+                    for ln in str(he.get("afterRollbackOutput") or "").splitlines()[:8]:
+                        safe_ln = ln.replace("```", "'''")
+                        lines.append(f"  {safe_ln}")
+                lines.append("```")
+                lines.append("")
+                lines.append("</details>")
+                lines.append("")
+
         lines.append(
             f"> **Verify All Artifacts Offline (Zero Exultia Code):** Run `python3 scripts/verify-lab-evidence.py --strict` "
             f"to independently check [`SHA256SUMS.txt`]({ev_prefix}SHA256SUMS.txt), Root Ed25519 key delegation, operational Ed25519 signatures, "
-            f"unredacted canonical payload digests, and real `BEFORE != AFTER` fix diffs across all committed bundles."
+            f"unredacted canonical payload digests, live host Before/After snippets, and real `BEFORE != AFTER` fix diffs across all committed bundles."
         )
         lines.append("")
 

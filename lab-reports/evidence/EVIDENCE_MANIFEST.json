@@ -1,6 +1,6 @@
 {
   "schemaVersion": "EXULTIA-LAB-EVIDENCE-MANIFEST-1.0",
-  "generatedAt": "2026-12-27T15:24:52.314Z",
+  "generatedAt": "2026-12-27T15:54:30.694Z",
   "rootEd25519PublicKeyHex": "697387a02d023e171b2fc82d4d8b2cc2264816278caec71b191edad5fa570853",
   "verifierScript": "scripts/verify-lab-evidence.py",
   "artifactCount": 10,
@@ -13,7 +13,7 @@
       "ruleFamilyId": "EXPR-MEMCACHED-ZERO-DAY-ISOLATION",
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-23T11:56:56.534Z",
-      "sha256Digest": "sha256:df9592be49316989f54a400880bfe081e5fc2dfd6b3d87f6ef2de094c9898cc0",
+      "sha256Digest": "sha256:409feffe05065ff84f4bea75098c79f0e33a70bb30c4b48fd40814c0831f51d0",
       "keyId": "ed25519:d8f89c9269ecfd9e",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
@@ -24,11 +24,32 @@
       "packageDiffsCount": 0,
       "samplePackageDiffs": [],
       "runtimeTransitionsCount": 24,
+      "hostEvidenceCount": 4,
+      "sampleHostEvidence": [
+        {
+          "vmName": "vm-ubuntu",
+          "osFamily": "Ubuntu 24.04.5 LTS (Noble Numbat)",
+          "inspectCommand": "nft -nn list table inet exultia_memcached",
+          "configPath": "nftables:inet:exultia_memcached",
+          "beforeOutput": "Error: No such file or directory\nlist table inet exultia_memcached\n                ^^^^^^^^^^^^^^^^^",
+          "afterOutput": "table inet exultia_memcached {\n\tchain input {\n\t\ttype filter hook input priority 0; policy accept;\n\t\tiifname != \"lo\" tcp dport 11211 drop\n\t\tiifname != \"lo\" udp dport 11211 drop\n\t}\n}",
+          "afterRollbackOutput": "Error: No such file or directory\nlist table inet exultia_memcached\n                ^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "vmName": "vm-debian",
+          "osFamily": "Debian GNU/Linux 12 (Bookworm)",
+          "inspectCommand": "nft -nn list table inet exultia_memcached",
+          "configPath": "nftables:inet:exultia_memcached",
+          "beforeOutput": "Error: No such file or directory\nlist table inet exultia_memcached\n                ^^^^^^^^^^^^^^^^^",
+          "afterOutput": "table inet exultia_memcached {\n\tchain input {\n\t\ttype filter hook input priority 0; policy accept;\n\t\tiifname != \"lo\" tcp dport 11211 drop\n\t\tiifname != \"lo\" udp dport 11211 drop\n\t}\n}",
+          "afterRollbackOutput": "Error: No such file or directory\nlist table inet exultia_memcached\n                ^^^^^^^^^^^^^^^^^"
+        }
+      ],
       "evidenceSummary": "**24** sandboxes verified `GATE:1:0:0:0:1` (`Exposed → Mitigated → Rolled Back → Restored`)",
       "fbomFile": "CVE-2026-88821.fbom.json",
-      "fbomFileSha256": "23ac9beaa84aaa611a43a154bf9ee6ff4a998e3aa53aa585d2730cb6c17c085d",
+      "fbomFileSha256": "520654baca101905e0eebc58db61db3a39192de3bdc995572f945329ddf9b857",
       "proofFile": "CVE-2026-88821.proof.txt",
-      "proofFileSha256": "82b82eb0d3d7d1b84bf13c20e81203a8891b23736337a32d28ba64db6216b377"
+      "proofFileSha256": "4e717edf5d992102cc7c579b339c843abc1391e609eab0269ce6ec2d4a5c1541"
     },
     {
       "cveId": "CVE-2024-38063",
@@ -38,7 +59,7 @@
       "ruleFamilyId": "EXPR-WINDOWS-TCPIP-IPV6-MITIGATION",
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-13T21:10:55.233Z",
-      "sha256Digest": "sha256:38026af03fbff4fd16b0f507cd12dfaf68537dec98229e896219a11991864566",
+      "sha256Digest": "sha256:8c9c39552e2df2540ed45403d2d0e0d6d9a4f8901a16eaf04e172effb3a82cbe",
       "keyId": "ed25519:d8f89c9269ecfd9e",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
@@ -49,11 +70,32 @@
       "packageDiffsCount": 0,
       "samplePackageDiffs": [],
       "runtimeTransitionsCount": 4,
+      "hostEvidenceCount": 4,
+      "sampleHostEvidence": [
+        {
+          "vmName": "exultia-ws2025",
+          "osFamily": "Windows Server 2025 Datacenter (Build 26100 IIS + ASP.NET Baseline)",
+          "inspectCommand": "Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters' -Name DisabledComponents; Get-NetFirewallRule -DisplayName 'Exultia-IPv6-Guard'",
+          "configPath": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters + WindowsFirewall:Exultia-IPv6-Guard",
+          "beforeOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 0\nFirewallRule: Exultia-IPv6-Guard = (absent)",
+          "afterOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 255\nFirewallRule: DisplayName=Exultia-IPv6-Guard Enabled=True Direction=Inbound Action=Block RemoteAddress=::/1,8000::/1",
+          "afterRollbackOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 0\nFirewallRule: Exultia-IPv6-Guard = (absent)"
+        },
+        {
+          "vmName": "exultia-ws2022",
+          "osFamily": "Windows Server 2022 Datacenter (Build 20348 IIS + ASP.NET 4.8 Baseline)",
+          "inspectCommand": "Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters' -Name DisabledComponents; Get-NetFirewallRule -DisplayName 'Exultia-IPv6-Guard'",
+          "configPath": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters + WindowsFirewall:Exultia-IPv6-Guard",
+          "beforeOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 0\nFirewallRule: Exultia-IPv6-Guard = (absent)",
+          "afterOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 255\nFirewallRule: DisplayName=Exultia-IPv6-Guard Enabled=True Direction=Inbound Action=Block RemoteAddress=::/1,8000::/1",
+          "afterRollbackOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 0\nFirewallRule: Exultia-IPv6-Guard = (absent)"
+        }
+      ],
       "evidenceSummary": "**4** sandboxes verified `GATE:1:0:0:0:1` (`Exposed → Mitigated → Rolled Back → Restored`)",
       "fbomFile": "CVE-2024-38063.fbom.json",
-      "fbomFileSha256": "f003d0c277ab4ad3a5c9bb4c19a1d3c59d3553187ab1b8ea8a7dff7cbc1ff3e8",
+      "fbomFileSha256": "f99238e3075ebeb798d2e0be5c896349c75b6d07d24b157d007f98f9c7dfa037",
       "proofFile": "CVE-2024-38063.proof.txt",
-      "proofFileSha256": "68f300922c9fbce9804b232f0e04377833c129e2af58dd47577b3e66ff6e3e00"
+      "proofFileSha256": "8909964f6f5215ec5bb79eed7d954bfc754a6a74ef8f8462b6e21448ba6d2943"
     },
     {
       "cveId": "CVE-2026-148716",
@@ -63,7 +105,7 @@
       "ruleFamilyId": "EXPR-GLIBC-PACKAGE-UPGRADE",
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-24T01:13:15.624Z",
-      "sha256Digest": "sha256:31a796a6e31b7ed273abfb2e8078897fdf99ad78b325d72fa8e49d9d6fbe8e45",
+      "sha256Digest": "sha256:faa38ffd095d7a189316797c04ac4bbdba8935c4616cb55b14cd909235613587",
       "keyId": "ed25519:d8f89c9269ecfd9e",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
@@ -111,11 +153,32 @@
         }
       ],
       "runtimeTransitionsCount": 0,
+      "hostEvidenceCount": 3,
+      "sampleHostEvidence": [
+        {
+          "vmName": "vm-debian-12-pinned",
+          "osFamily": "Debian 12.0 Bookworm (Pinned 2023-06-12 Vulnerable Baseline)",
+          "inspectCommand": "dpkg-query -W -f='${Package}\\t${Version}\\n' libc6 libc-bin && ldd --version | head -n 1",
+          "configPath": "",
+          "beforeOutput": "libc-bin\t2.36-9\nlibc6\t2.36-9\nldd (Debian GLIBC 2.36-9) 2.36",
+          "afterOutput": "libc-bin\t2.36-9+deb12u15\nlibc6\t2.36-9+deb12u15\nldd (Debian GLIBC 2.36-9+deb12u15) 2.36",
+          "afterRollbackOutput": ""
+        },
+        {
+          "vmName": "vm-ubuntu-2204-pinned",
+          "osFamily": "Ubuntu 22.04.1 LTS Jammy (Pinned GA Vulnerable Baseline)",
+          "inspectCommand": "dpkg-query -W -f='${Package}\\t${Version}\\n' libc6 libc-bin && ldd --version | head -n 1",
+          "configPath": "",
+          "beforeOutput": "libc-bin\t2.35-0ubuntu3.1\nlibc6\t2.35-0ubuntu3.1\nldd (Ubuntu GLIBC 2.35-0ubuntu3.1) 2.35",
+          "afterOutput": "libc-bin\t2.35-0ubuntu3.20\nlibc6\t2.35-0ubuntu3.20\nldd (Ubuntu GLIBC 2.35-0ubuntu3.20) 2.35",
+          "afterRollbackOutput": ""
+        }
+      ],
       "evidenceSummary": "`libc-bin 2.39-0ubuntu8.13 → 2.39-0ubuntu8.14` (**13** package upgrades across **7** sandboxes)",
       "fbomFile": "CVE-2026-148716.fbom.json",
-      "fbomFileSha256": "3e0e6dfb0a7be06e9ed5b9264af468d31e3c8936863306166cb6080f160e2622",
+      "fbomFileSha256": "854571269a13cfc1e06f7d9a9405a71609a9d077916124fed2cf25dae9a45fa6",
       "proofFile": "CVE-2026-148716.proof.txt",
-      "proofFileSha256": "5a3e8210d6b3d4910a4f4e6cf2401de26c80903faa5775e24c4056bf39148a9a"
+      "proofFileSha256": "a31630d7ccd1f01c5859afc22df12f8fceca879e63c0c87e1f092135f227886c"
     },
     {
       "cveId": "CVE-2023-52879",
@@ -155,6 +218,8 @@
         }
       ],
       "runtimeTransitionsCount": 0,
+      "hostEvidenceCount": 0,
+      "sampleHostEvidence": [],
       "evidenceSummary": "`linux-image-generic 5.15.0.25.27 → 5.15.0.217.182` (**2** package upgrades across **1** sandboxes)",
       "fbomFile": "CVE-2023-52879.fbom.json",
       "fbomFileSha256": "17e4f04177b349e397c4984c0482246a57b80cc91fcc9a9b53c7f871ba6a567a",
@@ -180,6 +245,8 @@
       "packageDiffsCount": 0,
       "samplePackageDiffs": [],
       "runtimeTransitionsCount": 0,
+      "hostEvidenceCount": 0,
+      "sampleHostEvidence": [],
       "evidenceSummary": "Fail-closed `ABSTAIN-UNSUPPORTED-GENERIC` (`exit 2`, 0 host mutations, not promoted)",
       "fbomFile": "CVE-2026-106069.fbom.json",
       "fbomFileSha256": "b421a10e6f6636bda0b1c175310e61b8de7be6a7b490e7e47de473455db81f19",
@@ -194,7 +261,7 @@
       "ruleFamilyId": "EXPR-OPENSSH-PACKAGE-UPGRADE",
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-14T00:32:55.163Z",
-      "sha256Digest": "sha256:8cd68df0beef97c7da0c52d01f57a8ddbad9bc8bae113d476d1b8ee625c67f35",
+      "sha256Digest": "sha256:f91fdde8d7abfb22073b168ae451a2e2a4dd41cc065617e91249f08c5d58041e",
       "keyId": "ed25519:d8f89c9269ecfd9e",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
@@ -242,11 +309,32 @@
         }
       ],
       "runtimeTransitionsCount": 0,
+      "hostEvidenceCount": 3,
+      "sampleHostEvidence": [
+        {
+          "vmName": "vm-debian-12-pinned",
+          "osFamily": "Debian 12.0 Bookworm (Pinned 2023-06-12 Vulnerable Baseline)",
+          "inspectCommand": "dpkg-query -W -f='${Package}\\t${Version}\\n' openssh-server openssh-client openssl libssl3 && sshd -V",
+          "configPath": "",
+          "beforeOutput": "libssl3\t3.0.9-1\nopenssh-client\t1:9.2p1-2\nopenssh-server\t1:9.2p1-2\nopenssl\t3.0.9-1\nOpenSSH_9.2, OpenSSL 3.0.9 30 May 2023",
+          "afterOutput": "libssl3\t3.0.22-1~deb12u2\nopenssh-client\t1:9.2p1-2+deb12u10\nopenssh-server\t1:9.2p1-2+deb12u10\nopenssl\t3.0.22-1~deb12u2\nOpenSSH_9.2, OpenSSL 3.0.22 25 Aug 2026",
+          "afterRollbackOutput": ""
+        },
+        {
+          "vmName": "vm-ubuntu-2204-pinned",
+          "osFamily": "Ubuntu 22.04.1 LTS Jammy (Pinned GA Vulnerable Baseline)",
+          "inspectCommand": "dpkg-query -W -f='${Package}\\t${Version}\\n' openssh-server openssh-client",
+          "configPath": "",
+          "beforeOutput": "openssh-client\t1:8.9p1-3\nopenssh-server\t1:8.9p1-3",
+          "afterOutput": "openssh-client\t1:8.9p1-3ubuntu0.18\nopenssh-server\t1:8.9p1-3ubuntu0.18",
+          "afterRollbackOutput": ""
+        }
+      ],
       "evidenceSummary": "`libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**9** package upgrades across **3** sandboxes)",
       "fbomFile": "CVE-2024-6409.fbom.json",
-      "fbomFileSha256": "6bbeec227d7bb1b8dcb7a652b898cafb7f05363a5f185b2ac7847df0421b251a",
+      "fbomFileSha256": "a99cf84822507dd1980c2b31af4d873a40d5266d9f63d91315ae13f124b9bc40",
       "proofFile": "CVE-2024-6409.proof.txt",
-      "proofFileSha256": "167117bc89c1b87e2341a9d13df50e32d93a68379f0f492616c772c171fa95a1"
+      "proofFileSha256": "bceacc15a981b836f4e1c86ec416064eee9c7b5c45a67b18f011d2a9bd9d4b10"
     },
     {
       "cveId": "CVE-2017-0144",
@@ -256,7 +344,7 @@
       "ruleFamilyId": "EXPR-WINDOWS-SMB-MITIGATION",
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-13T20:34:43.512Z",
-      "sha256Digest": "sha256:68557b478ee30faf9459fcfe8648f9a2879423ef4c990fa9892d1bacefffeac5",
+      "sha256Digest": "sha256:311366c1b1672eec28d6f37fe0b514856122aa8c5894ec1d980d4b432284b528",
       "keyId": "ed25519:d8f89c9269ecfd9e",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
@@ -267,11 +355,32 @@
       "packageDiffsCount": 0,
       "samplePackageDiffs": [],
       "runtimeTransitionsCount": 4,
+      "hostEvidenceCount": 4,
+      "sampleHostEvidence": [
+        {
+          "vmName": "exultia-ws2025",
+          "osFamily": "Windows Server 2025 Datacenter (Build 26100 IIS + ASP.NET Baseline)",
+          "inspectCommand": "Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters' | Select SMB1,RequireSecuritySignature",
+          "configPath": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+          "beforeOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = (not set)\nRequireSecuritySignature = (not set)",
+          "afterOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = 0\nRequireSecuritySignature = 1",
+          "afterRollbackOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = (not set)\nRequireSecuritySignature = (not set)"
+        },
+        {
+          "vmName": "exultia-ws2022",
+          "osFamily": "Windows Server 2022 Datacenter (Build 20348 IIS + ASP.NET 4.8 Baseline)",
+          "inspectCommand": "Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters' | Select SMB1,RequireSecuritySignature",
+          "configPath": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+          "beforeOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = (not set)\nRequireSecuritySignature = 0",
+          "afterOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = 0\nRequireSecuritySignature = 1",
+          "afterRollbackOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = (not set)\nRequireSecuritySignature = 0"
+        }
+      ],
       "evidenceSummary": "**4** sandboxes verified `GATE:1:0:0:0:1` (`Exposed → Mitigated → Rolled Back → Restored`)",
       "fbomFile": "CVE-2017-0144.fbom.json",
-      "fbomFileSha256": "e7d5b2691e582a08ad68f58539871f95c4451b0ed18112cc639710c65d9f836c",
+      "fbomFileSha256": "4c79a8ffb4a8bdb7356beae61f3bad78f325555abb4f98a3b5cffe93c3e2023b",
       "proofFile": "CVE-2017-0144.proof.txt",
-      "proofFileSha256": "ef96e3fcbaee023b7eb6dbfe1982b2c759fbebe4a986812790542cc980d9d7cf"
+      "proofFileSha256": "734e675991784db969485cf1d4f427e8fd6f699e496a3458248eb5748fdabb90"
     },
     {
       "cveId": "CVE-2024-6387",
@@ -281,7 +390,7 @@
       "ruleFamilyId": "EXPR-OPENSSH-SSHD-DROPIN",
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-14T01:38:20.050Z",
-      "sha256Digest": "sha256:25a68ec72af239664abdfa615cae0620c0d75f914ef2a54db955db43a885d34b",
+      "sha256Digest": "sha256:faeeab98e3578bb25ce532706ed7b8d15a6633108de024466b08ab58b5a38c9b",
       "keyId": "ed25519:d8f89c9269ecfd9e",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
@@ -329,11 +438,32 @@
         }
       ],
       "runtimeTransitionsCount": 7,
+      "hostEvidenceCount": 3,
+      "sampleHostEvidence": [
+        {
+          "vmName": "vm-debian-12-pinned",
+          "osFamily": "Debian 12.0 Bookworm (Pinned 2023-06-12 Vulnerable Baseline)",
+          "inspectCommand": "sshd -T | grep -iE '^(logingracetime|maxauthtries)'; cat /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf",
+          "configPath": "/etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf",
+          "beforeOutput": "logingracetime 120\nmaxauthtries 6\n# /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf: (not present)",
+          "afterOutput": "logingracetime 0\nmaxauthtries 4\n# /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf\n# Exultia OpenSSH Guard (CVE-2024-6387)\nLoginGraceTime 0\nMaxAuthTries 4\nPermitEmptyPasswords no\nX11Forwarding no\nAllowAgentForwarding no",
+          "afterRollbackOutput": "logingracetime 120\nmaxauthtries 6\n# /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf: (not present)"
+        },
+        {
+          "vmName": "vm-ubuntu-2204-pinned",
+          "osFamily": "Ubuntu 22.04.1 LTS Jammy (Pinned GA Vulnerable Baseline)",
+          "inspectCommand": "sshd -T | grep -iE '^(logingracetime|maxauthtries)'; cat /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf",
+          "configPath": "/etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf",
+          "beforeOutput": "logingracetime 120\nmaxauthtries 6\n# /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf: (not present)",
+          "afterOutput": "logingracetime 0\nmaxauthtries 4\n# /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf\n# Exultia OpenSSH Guard (CVE-2024-6387)\nLoginGraceTime 0\nMaxAuthTries 4\nPermitEmptyPasswords no\nX11Forwarding no\nAllowAgentForwarding no",
+          "afterRollbackOutput": "logingracetime 120\nmaxauthtries 6\n# /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf: (not present)"
+        }
+      ],
       "evidenceSummary": "`libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**13** package upgrades across **4** sandboxes)",
       "fbomFile": "CVE-2024-6387.fbom.json",
-      "fbomFileSha256": "2a88f376721aad23375c8059b09229045f4f3adf32c6496088ee615ac9a787fe",
+      "fbomFileSha256": "8d606ff4cebccbcc99d1d0a9139f267be9ba7d9586e784cd7789c89d915af81b",
       "proofFile": "CVE-2024-6387.proof.txt",
-      "proofFileSha256": "f90f79e72027af9f1a2c451d85783f2ce93b7a8ab7f3118d1b2d7e8b208dd115"
+      "proofFileSha256": "b5f0f86849ccdbba077b12ebe8604009ab8a0ab8efd867ef7ea7097e82c4c472"
     },
     {
       "cveId": "CVE-2026-120665",
@@ -343,7 +473,7 @@
       "ruleFamilyId": "EXPR-OPENSSL-CRYPTO-POLICY",
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-13T21:42:55.185Z",
-      "sha256Digest": "sha256:2ca2b6d69138a79b4dcaab4a5e369782c6b518241edd07699568d94e6520567d",
+      "sha256Digest": "sha256:f6529068d3a573227ca97b1d884b25abcb37ba7038800ebf531fff1f23cfa317",
       "keyId": "ed25519:d8f89c9269ecfd9e",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
@@ -391,11 +521,32 @@
         }
       ],
       "runtimeTransitionsCount": 0,
+      "hostEvidenceCount": 4,
+      "sampleHostEvidence": [
+        {
+          "vmName": "vm-debian-12-pinned",
+          "osFamily": "Debian 12.0 Bookworm (Pinned 2023-06-12 Vulnerable Baseline)",
+          "inspectCommand": "dpkg-query -W -f='${Package}\\t${Version}\\n' openssl libssl3 && openssl version",
+          "configPath": "",
+          "beforeOutput": "libssl3\t3.0.9-1\nopenssl\t3.0.9-1\nOpenSSL 3.0.9 30 May 2023 (Library: OpenSSL 3.0.9 30 May 2023)",
+          "afterOutput": "libssl3\t3.0.22-1~deb12u2\nopenssl\t3.0.22-1~deb12u2\nOpenSSL 3.0.22 25 Aug 2026 (Library: OpenSSL 3.0.22 25 Aug 2026)",
+          "afterRollbackOutput": ""
+        },
+        {
+          "vmName": "vm-ubuntu-2204-pinned",
+          "osFamily": "Ubuntu 22.04.1 LTS Jammy (Pinned GA Vulnerable Baseline)",
+          "inspectCommand": "dpkg-query -W -f='${Package}\\t${Version}\\n' openssl libssl3 && openssl version",
+          "configPath": "",
+          "beforeOutput": "libssl3\t3.0.2-0ubuntu1.7\nopenssl\t3.0.2-0ubuntu1\nOpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)",
+          "afterOutput": "libssl3\t3.0.2-0ubuntu1.31\nopenssl\t3.0.2-0ubuntu1.31\nOpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)",
+          "afterRollbackOutput": ""
+        }
+      ],
       "evidenceSummary": "`libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**8** package upgrades across **4** sandboxes)",
       "fbomFile": "CVE-2026-120665.fbom.json",
-      "fbomFileSha256": "45cf83320adc915e8b5940fd782626d41caf59ef0d820c1ff7c8be931e75ef88",
+      "fbomFileSha256": "bd01f791609fe5d7a81f1e46c1cb215eb6d56fed8d5c90dc27d688642db438a7",
       "proofFile": "CVE-2026-120665.proof.txt",
-      "proofFileSha256": "af6a2b5fb4bc02bea5c4e9eb1e85d6123aaef9ba7e7e81c59e24292f4ca27567"
+      "proofFileSha256": "c9faffe17b4b578c7e3863f3f0c4a3368f2e3fccfbdf986610a53ad556b34d4f"
     },
     {
       "cveId": "CVE-2026-142748",
@@ -405,7 +556,7 @@
       "ruleFamilyId": "EXPR-WINDOWS-IIS-NEMESIIS-MITIGATION",
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-13T20:22:35.775Z",
-      "sha256Digest": "sha256:c6c9cfb704a119fee8ee1fbec22f2ec775024a20c6dc14cd1b2e10a68d135d6a",
+      "sha256Digest": "sha256:48d1f3067c2e2dbaddbc6fbc05b506a64b74ee0f327a16323c6018873ab53a1b",
       "keyId": "ed25519:d8f89c9269ecfd9e",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
@@ -416,11 +567,32 @@
       "packageDiffsCount": 0,
       "samplePackageDiffs": [],
       "runtimeTransitionsCount": 4,
+      "hostEvidenceCount": 4,
+      "sampleHostEvidence": [
+        {
+          "vmName": "exultia-ws2025",
+          "osFamily": "Windows Server 2025 Datacenter (Build 26100 IIS + ASP.NET Baseline)",
+          "inspectCommand": "Get-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter 'system.webServer/security/requestFiltering' (allowDoubleEscaping & denyUrlSequences)",
+          "configPath": "MACHINE/WEBROOT/APPHOST (applicationHost.config -> system.webServer/security/requestFiltering)",
+          "beforeOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = []",
+          "afterOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = [..., \"]",
+          "afterRollbackOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = []"
+        },
+        {
+          "vmName": "exultia-ws2022",
+          "osFamily": "Windows Server 2022 Datacenter (Build 20348 IIS + ASP.NET 4.8 Baseline)",
+          "inspectCommand": "Get-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter 'system.webServer/security/requestFiltering' (allowDoubleEscaping & denyUrlSequences)",
+          "configPath": "MACHINE/WEBROOT/APPHOST (applicationHost.config -> system.webServer/security/requestFiltering)",
+          "beforeOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = []",
+          "afterOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = [..., \"]",
+          "afterRollbackOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = []"
+        }
+      ],
       "evidenceSummary": "**4** sandboxes verified `GATE:1:0:0:0:1` (`Exposed → Mitigated → Rolled Back → Restored`)",
       "fbomFile": "CVE-2026-142748.fbom.json",
-      "fbomFileSha256": "b91df211efc1f7e7fe89c1ad9fb8fec5cdc17507381a08c7418c3b835c9ab189",
+      "fbomFileSha256": "7a85f229463447bef0e2bb0ff53b59a69b4daf68378678241d0900fe54760026",
       "proofFile": "CVE-2026-142748.proof.txt",
-      "proofFileSha256": "ab43d4aac98998c63ba79d10eeab2061c2873507fc0b4f41f2f2f360b54cedcf"
+      "proofFileSha256": "d8b060c2d7bbc30c5bed7ab08c9cbb1aef4d2363b604d3205833d03600412118"
     }
   ]
 }

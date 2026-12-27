@@ -270,6 +270,7 @@ def verify_bundle(evidence_dir: Path, strict: bool = True) -> Dict[str, Any]:
     canonical_hash_verified_count = 0
     total_pkg_upgrades = 0
     total_runtime_transitions = 0
+    total_host_evidence = 0
     abstention_proofs = 0
 
     for item in entries:
@@ -317,9 +318,21 @@ def verify_bundle(evidence_dir: Path, strict: bool = True) -> Dict[str, Any]:
         fleet = fbom.get("labFleetResults") or []
         upgrades_found: List[Dict[str, str]] = []
         transitions_found: List[Dict[str, Any]] = []
+        host_ev_found = 0
         for vm in fleet:
             status = str(vm.get("status") or "").upper()
             log = str(vm.get("redactedOutputLog") or "")
+            he = vm.get("hostEvidence")
+            if isinstance(he, dict):
+                b_out = str(he.get("beforeOutput") or "").strip()
+                a_out = str(he.get("afterOutput") or "").strip()
+                icmd = str(he.get("inspectCommand") or "").strip()
+                if not icmd or not b_out or not a_out:
+                    item_errors.append(f"{cve_id} ({vm.get('vmName')}): incomplete hostEvidence snapshot")
+                elif b_out == a_out:
+                    item_errors.append(f"{cve_id} ({vm.get('vmName')}): hostEvidence beforeOutput == afterOutput (no host change observed)")
+                else:
+                    host_ev_found += 1
             if status == "PASSED":
                 ups = _extract_upgrades(log)
                 for u in ups:
@@ -347,6 +360,7 @@ def verify_bundle(evidence_dir: Path, strict: bool = True) -> Dict[str, Any]:
 
         total_pkg_upgrades += len(upgrades_found)
         total_runtime_transitions += len(transitions_found)
+        total_host_evidence += host_ev_found
 
         origin = str(fbom.get("verificationOrigin") or "")
         rule_id = str((fbom.get("pipelineStages") or {}).get("stage2_synthesizeFix", {}).get("ruleFamilyId") or "")
@@ -371,6 +385,8 @@ def verify_bundle(evidence_dir: Path, strict: bool = True) -> Dict[str, Any]:
             item_errors.append(f"{cve_id}: {proof_rel} does not reference {fbom_id}")
         if str(prov.get("sha256Digest") or "") not in proof_txt:
             item_errors.append(f"{cve_id}: {proof_rel} does not reference provenance sha256Digest")
+        if host_ev_found > 0 and "HOST STATE BEFORE" not in proof_txt:
+            item_errors.append(f"{cve_id}: {proof_rel} missing rendered HOST STATE BEFORE/AFTER snippets")
 
         errors.extend(item_errors)
         artifact_reports.append(
@@ -384,6 +400,7 @@ def verify_bundle(evidence_dir: Path, strict: bool = True) -> Dict[str, Any]:
                 "unredactedFullRecord": not redacted_cmds,
                 "packageUpgradesObserved": len(upgrades_found),
                 "reversibleTransitionsObserved": len(transitions_found),
+                "hostEvidenceSnapshotsObserved": host_ev_found,
                 "errors": item_errors,
             }
         )
@@ -395,6 +412,8 @@ def verify_bundle(evidence_dir: Path, strict: bool = True) -> Dict[str, Any]:
             errors.append("Strict gate failed: zero 5-step reversible runtime guard transitions observed across bundle")
         if canonical_hash_verified_count == 0:
             errors.append("Strict gate failed: zero unredacted byte-for-byte SHA-256 verified FBOMs in bundle")
+        if total_host_evidence < 10:
+            errors.append(f"Strict gate failed: expected >= 10 live Before/After host evidence snapshots, found {total_host_evidence}")
 
     return {
         "schemaVersion": "EXULTIA-EVIDENCE-VERIFICATION-1.0",
@@ -408,6 +427,7 @@ def verify_bundle(evidence_dir: Path, strict: bool = True) -> Dict[str, Any]:
             "canonicalPayloadSha256Verified": canonical_hash_verified_count,
             "totalPackageUpgradesObserved": total_pkg_upgrades,
             "totalReversibleTransitionsObserved": total_runtime_transitions,
+            "totalHostEvidenceSnapshots": total_host_evidence,
             "failClosedAbstentionProofs": abstention_proofs,
         },
         "artifacts": artifact_reports,
