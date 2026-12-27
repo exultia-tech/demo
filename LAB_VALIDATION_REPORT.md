@@ -1,11 +1,11 @@
-<!-- exultia-lab-fingerprint: 281296ea7989c78ac7bd9226892ce18b423675e40afa1b08858028611413415e -->
+<!-- exultia-lab-fingerprint: 9e89a238353391d20d90e0d07e66bf4012043665691d84849a649fa6058f327a -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record, SHA-256 digest, and Ed25519 signature.
 
-- **Report Generated (UTC):** `2026-12-27 15:54Z`  
+- **Report Generated (UTC):** `2026-12-27 22:15Z`  
 - **Latest Lab Verification (UTC):** `2026-12-24 17:09Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Tangible Signed Proof Bundles:** [`lab-reports/evidence/`](lab-reports/evidence/README.md) (`10` signed FBOM-1.0 JSON + Before/After diff transcripts · [`SHA256SUMS.txt`](lab-reports/evidence/SHA256SUMS.txt))  
@@ -18,13 +18,13 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **41,590** total (`+1,658` last 7d / `+16,265` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (25,608 OS-scoped FBOMs; 15,982 non-OS / informational advisories excluded). |
-| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,899** verified across **1,701** distinct live-tested executable command signatures (684 rule families) (`+0` 24h / `+1,263` 7d / `+18,899` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **41,745** total (`+1,809` last 7d / `+16,418` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (25,608 OS-scoped FBOMs; 16,137 non-OS / informational advisories excluded). |
+| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,899** verified across **1,701** distinct live-tested executable command signatures (684 rule families) (`+0` 24h / `+1,257` 7d / `+18,899` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
 | **Verification Scope Breakdown (`individual` / `signature-cloned` / `WUA syntax+COM`)** | **927** individually executed · **17,972** rule-family signature-attributed · **4,134** Windows WUA syntax/COM checked | Explicitly separates direct single-CVE sandbox runs from `LIVE_SANDBOX_RULE_FAMILY_SIGNATURE` cloned proofs and `WUA_SYNTAX_AND_COM_VERIFIED` Windows KB syntax/COM searches (no forced reboot). |
 | **Fail-Closed Queue / Honest Abstentions** | **6,709** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
 | **Continuous Multi-OS Lab Fleet** | **28 registered sandboxes** (24 always-on Linux + 4 supported Windows Server Proxmox VE KVM baselines) (including **9** pinned/full-kernel Linux & Windows Server vulnerable baselines) | Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and 4 supported Windows Server generations (2016, 2019, 2022 & 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |
 | **Adversarial Semantic Validation Corpus** | **115/115 PASS** (`100%` precision, `0%` false remediations, `100%` abstention accuracy) | Verified against adversarial false-positive, wrong-package substitution, and cross-OS edge cases. |
-| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #74](https://github.com/exultia-tech/demo/actions/runs/52130152465) (`2026-12-27 15:27Z`) | Runs on **GitHub-hosted `ubuntu-24.04` runners**: end-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation across Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
+| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #75](https://github.com/exultia-tech/demo/actions/runs/52133525738) (`2026-12-27 15:54Z`) | Runs on **GitHub-hosted `ubuntu-24.04` runners**: end-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation across Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
 
 ## 2. Tangible Lab Fix Artifacts (Before → After Proof Bundles)
 
@@ -298,17 +298,17 @@ A core difference between deterministic remediation and hype is knowing when **n
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2026-12-27` | 101 | **0** | 0 | `·` |
-| `2026-12-26` | 31 | **0** | 0 | `·` |
+| `2026-12-27` | 107 | **0** | 0 | `·` |
+| `2026-12-26` | 30 | **0** | 0 | `·` |
 | `2026-12-25` | 6 | **0** | 0 | `·` |
 | `2026-12-24` | 20 | **13** | 0 | `█████` |
 | `2026-12-23` | 1,118 | **1,138** | 16 | `██████████████` |
 | `2026-12-22` | 140 | **89** | 36 | `█████████` |
-| `2026-12-21` | 47 | **17** | 16 | `██████` |
-| `2026-12-20` | 195 | **17** | 57 | `██████` |
-| `2026-12-19` | 17 | **35** | 11 | `███████` |
-| `2026-12-18` | 582 | **74** | 15 | `█████████` |
-| `2026-12-17` | 458 | **2,754** | 1,386 | `████████████████` |
+| `2026-12-21` | 184 | **17** | 16 | `██████` |
+| `2026-12-20` | 204 | **17** | 57 | `██████` |
+| `2026-12-19` | 18 | **35** | 11 | `███████` |
+| `2026-12-18` | 581 | **74** | 15 | `█████████` |
+| `2026-12-17` | 459 | **2,754** | 1,386 | `████████████████` |
 | `2026-12-16` | 584 | **542** | 713 | `█████████████` |
 | `2026-12-15` | 623 | **345** | 24 | `████████████` |
 | `2026-12-14` | 390 | **78** | 1 | `█████████` |
@@ -404,7 +404,7 @@ Real, redacted execution logs captured directly from Exultia's continuous multi-
 <summary><strong>Windows Server 2016 -> 2025 Deterministic Runtime Mitigation (4/4 Supported Fleet)</strong> — <code>CVE-2024-38063</code> (<code>EXPR-WINDOWS-TCPIP-IPV6-MITIGATION</code>, verified <code>2026-12-13 21:10Z</code>)</summary>
 
 - **Advisory:** `CVE-2024-38063` — Windows TCP/IP Stack IPv6 Packet Processing Remote Code Execution (`CRITICAL`)
-- **Live Proof JSON:** [FBOM-UVI-2024-08-00000001](https://exultia.tech/api/fbom?id=FBOM-UVI-2024-08-00000001) | **SHA-256:** `sha256:a1d0b85adc47a105b1ad75abf…` | **Interactive Proof Matrix:** [`exultia.tech/cve/cve-2024-38063`](https://exultia.tech/cve/cve-2024-38063)
+- **Live Proof JSON:** [FBOM-UVI-2024-08-00000001](https://exultia.tech/api/fbom?id=FBOM-UVI-2024-08-00000001) | **SHA-256:** `sha256:8c9c39552e2df2540ed45403d…` | **Interactive Proof Matrix:** [`exultia.tech/cve/cve-2024-38063`](https://exultia.tech/cve/cve-2024-38063)
 - **Sandbox Verdict:** `4 PASSED` · `0 FAILED` · `24 N/A`
 
 ```text
