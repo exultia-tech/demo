@@ -3,23 +3,23 @@
 [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml)
 
-An auditable, self-contained evaluation and verification harness for skeptical security and infrastructure engineers testing [Exultia](https://exultia.tech) across **4 vetted Linux distributions** (**Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9 / RHEL**, **Alpine Linux 3.21**) plus **Windows Server (2016 / 2019 / 2022 / 2025 via native PE32+ `exultia.exe` & `install.ps1`)**.
+An auditable, self-contained evaluation and verification harness for skeptical security and infrastructure engineers testing [Exultia](https://exultia.tech) across **4 vetted Linux distributions** (**Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9 / RHEL**, **Alpine Linux 3.21**). *(The standalone Windows Server daemon `exultia.exe` was retired in `v2.5.21`; Windows CVE advisories and PowerShell/GPO playbooks remain read-only in [Vantage](https://exultia.tech/vantage?os=windows).)*
 
-Rather than asking you to trust a vendor dashboard or canned output, every check runs against live `https://exultia.tech` feeds and verifies results using independent OS tools (`python3-cryptography`, `sha256sum`, `sshd -T`, `nft`, `dpkg-query` / `rpm` / `apk`, `sysctl`, and on Windows Server: `WebAdministration`, `Get-HotFix`, and `Microsoft.Update.Session` COM).
+Rather than asking you to trust a vendor dashboard or canned output, every check runs against live `https://exultia.tech` feeds and verifies results using independent OS tools (`python3-cryptography`, `sha256sum`, `sshd -T`, `nft`, `dpkg-query` / `rpm` / `apk`, and `sysctl`).
 
 > **Unified GitHub Actions Proof Hub (All Live CI Proofs in One Repository):** Every automated proof across the Exultia source-available ecosystem runs here in [**`exultia-tech/demo/actions`**](https://github.com/exultia-tech/demo/actions) rather than splitting CI workflows across repositories:
-> 1. **SLSA Build Level 2 DSSE Release Attestations:** Zero-Exultia verification (`scripts/verify-release-attestation.py --platform all`) of live Root-delegated Ed25519 signatures and `SHA256SUMS.txt` for both Linux (`exultia`) and Windows Server (`exultia.exe`).
-> 2. **Reproducible From-Source Build & Behavioral Proofs:** Clones the public `Elastic-2.0` (Elastic License 2.0) daemon repositories ([`exultia-tech/linux`](https://github.com/exultia-tech/linux) and [`exultia-tech/windows`](https://github.com/exultia-tech/windows)) on Ubuntu 24.04 and Windows Server 2022 runners, compiles twice deterministically to verify identical SHA-256 outputs, and runs behavioral self-tests (`test --behavioral --json`).
-> 3. **4-Distro 9-Gate Black-Box Verification:** Live end-to-end exploit guard, native package upgrade, 78-control Linux drift (Windows is audit-only / manual GPO), abstention, and SHA-256 rollback verification across **Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9**, and **Alpine Linux 3.21**.
-> 4. **Continuous Multi-OS Validation Lab Report & Tangible Proof Artifacts:** Auto-updated [**`LAB_VALIDATION_REPORT.md`**](LAB_VALIDATION_REPORT.md), [**`lab-reports/evidence/`**](lab-reports/evidence/README.md) (committed Root-delegated Ed25519-signed `FBOM-1.0` JSON bundles + `BEFORE → AFTER` package & runtime state diff transcripts, verifiable offline via `python3 scripts/verify-lab-evidence.py --strict`), and [**`lab-reports/`**](lab-reports/README.md) archive refreshed every 6 hours from our **28-sandbox Linux & Windows Server lab** (24 Linux + 4 supported Windows Server generations `2016–2025`), alongside the [**Public CVE Catalog & FBOM-1.0 Proof Matrix**](https://exultia.tech/cve).
+> 1. **SLSA Build Level 2 DSSE Release Attestations:** Zero-Exultia verification (`scripts/verify-release-attestation.py --platform linux`) of live Root-delegated Ed25519 signatures and `SHA256SUMS.txt` for the Linux daemon (`exultia`).
+> 2. **Reproducible From-Source Build & Behavioral Proofs:** Clones the public `Elastic-2.0` (Elastic License 2.0) Linux daemon repository ([`exultia-tech/linux`](https://github.com/exultia-tech/linux)) on Ubuntu 24.04 runners, compiles twice deterministically to verify identical SHA-256 outputs, and runs behavioral self-tests (`test --behavioral --json`).
+> 3. **4-Distro 9-Gate Black-Box Verification:** Live end-to-end exploit guard, native package upgrade, 78-control Linux drift, abstention, and SHA-256 rollback verification across **Ubuntu 24.04**, **Debian 12**, **Rocky Linux 9**, and **Alpine Linux 3.21**.
+> 4. **Continuous Linux Validation Lab Report & Tangible Proof Artifacts:** Auto-updated [**`LAB_VALIDATION_REPORT.md`**](LAB_VALIDATION_REPORT.md), [**`lab-reports/evidence/`**](lab-reports/evidence/README.md) (committed Root-delegated Ed25519-signed Linux `FBOM-1.0` JSON bundles + `BEFORE → AFTER` package & runtime state diff transcripts, verifiable offline via `python3 scripts/verify-lab-evidence.py --strict`), and [**`lab-reports/`**](lab-reports/README.md) archive refreshed every 6 hours from our **24-sandbox Linux validation lab** (19 distro containers + 4 pinned vulnerable baselines + 1 full-kernel Proxmox VE KVM Ubuntu 22.04.0 GA VM), alongside the [**Public CVE Catalog & FBOM-1.0 Proof Matrix**](https://exultia.tech/cve).
 >
-> **How Vantage Connects to the Exultia Daemon:** The [Vantage Intelligence Feed](https://exultia.tech/vantage) tracks **28 active primary sources** (incl. upstream ThreatFeed snapshot, **40,000+ advisories**) with an **`All OS` / `Linux` / `Windows`** filter toggle (`?os=all|linux|windows` on `/api/threat-feed`), hides unsupported clutter in the web feed while keeping fail-closed abstentions inspectable via API/CLI, verifies every executable fix across our 28-sandbox Linux & Windows Server fleet into a signed **FBOM-1.0** record, and serves signed guidance to the local `exultia` / `exultia.exe` daemon — which applies only what matches your host's installed packages/roles inside rollback-safe health checks. Live vulnerable-baseline proof examples: [`CVE-2026-142748`](https://exultia.tech/cve/cve-2026-142748) (NemesIIS / Windows IIS + ASP.NET), [`CVE-2026-145705`](https://exultia.tech/cve/cve-2026-145705) (iis2bleed / Windows HTTP.sys), [`CVE-2019-0708`](https://exultia.tech/cve/cve-2019-0708) (BlueKeep / Windows RDP), [`CVE-2017-0144`](https://exultia.tech/cve/cve-2017-0144) (EternalBlue / Windows SMBv1), [`CVE-2024-38063`](https://exultia.tech/cve/cve-2024-38063) (Windows TCP/IP IPv6), [`CVE-2026-120665`](https://exultia.tech/cve/cve-2026-120665) (OpenSSL), [`CVE-2024-6409`](https://exultia.tech/cve/cve-2024-6409) (OpenSSH), [`CVE-2026-3783`](https://exultia.tech/cve/cve-2026-3783) (curl), and [`CVE-2026-141596`](https://exultia.tech/cve/cve-2026-141596) (Expat).
+> **How Vantage Connects to the Exultia Daemon:** The [Vantage Intelligence Feed](https://exultia.tech/vantage) tracks **28 active primary sources** (incl. upstream ThreatFeed snapshot, **40,000+ advisories**) with an **`All OS` / `Linux` / `Windows`** filter toggle (`?os=all|linux|windows` on `/api/threat-feed`; Windows entries serve read-only advisories and PowerShell/GPO playbooks), hides unsupported clutter in the web feed while keeping fail-closed abstentions inspectable via API/CLI, verifies every executable Linux fix across our 24-sandbox Linux fleet into a signed **FBOM-1.0** record, and serves signed guidance to the local `exultia` / `xul` daemon — which applies only what matches your host's installed packages/roles inside rollback-safe health checks. Live Linux proof examples: [`CVE-2026-120665`](https://exultia.tech/cve/cve-2026-120665) (OpenSSL), [`CVE-2024-6409`](https://exultia.tech/cve/cve-2024-6409) (OpenSSH), [`CVE-2024-6387`](https://exultia.tech/cve/cve-2024-6387) (OpenSSH regreSSHion), [`CVE-2026-88821`](https://exultia.tech/cve/cve-2026-88821), and [`CVE-2026-148716`](https://exultia.tech/cve/cve-2026-148716).
 >
-> **Full Exultia Platform Suite:** Alongside the Linux & Windows Server daemon and Vantage feed, Exultia includes [**PureIDE**](https://exultia.tech/products/pure-ide) (governed VS Code / VSCodium builds restricting marketplace extension deployment with live Vantage CVE vetting) and [**Exultia Coach**](https://exultia.tech/app/coach) (2,000 server-graded cybersecurity & live-CVE practice exam questions across 13 tracks).
+> **Full Exultia Platform Suite:** Alongside the Linux daemon and Vantage feed, Exultia includes [**PureIDE**](https://exultia.tech/products/pure-ide) (governed VS Code / VSCodium builds restricting marketplace extension deployment with live Vantage CVE vetting) and [**Exultia Coach**](https://exultia.tech/app/coach) (2,000 server-graded cybersecurity & live-CVE practice exam questions across 13 tracks).
 >
 > **Ready to test it yourself?** Start with **Stage 0** or **Stage 1** below, read the detailed walkthrough in [**`EVALUATION.md`**](EVALUATION.md), or use the copy-pasteable AI setup prompt in [**`AI_VALIDATION_GUIDE.md`**](AI_VALIDATION_GUIDE.md) along with the [**Exultia Wiki Evaluation Roadmap**](https://exultia.tech/wiki).
 >
-> **Demo Scope vs. Securing Real Systems:** Unauthenticated demo runs use `/api/demo/patches/feed` (a 30-day lagged historical feed that returns a **totally random limited subset** of up to 25 advisories per request, with Gate 9 remediating at most 10 randomly chosen items and always restoring the host afterward). The privileged host daemon itself is **source-available (`Elastic-2.0` / Elastic License 2.0)** and reproducibly built at [`exultia-tech/linux`](https://github.com/exultia-tech/linux) and [`exultia-tech/windows`](https://github.com/exultia-tech/windows). To protect systems with live advisories, sign up at [**exultia.tech/register**](https://exultia.tech/register) (**$0 Community** across unlimited hosts within **500 shared API calls/month**, **14-day free trial**, or **$100/mo flat Enterprise** [`$80/mo` billed annually at `$960/yr`] with unlimited hosts and burst-limited API syncs) and onboard your Personal Access Token (`exultia_pat_*`) via `sudo xul status --set operator_token="<YOUR_PAT>"` (or `EXULTIA_OPERATOR_KEY` for licensed CI verification).
+> **Demo Scope vs. Securing Real Systems:** Unauthenticated demo runs use `/api/demo/patches/feed` (a 30-day lagged historical feed that returns a **totally random limited subset** of up to 25 advisories per request, with Gate 9 remediating at most 10 randomly chosen items and always restoring the host afterward). The privileged Linux host daemon itself is **source-available (`Elastic-2.0` / Elastic License 2.0)** and reproducibly built at [`exultia-tech/linux`](https://github.com/exultia-tech/linux). To protect systems with live advisories, sign up at [**exultia.tech/register**](https://exultia.tech/register) (**$0 Community** across unlimited hosts within **500 shared API calls/month**, **14-day free trial**, or **$100/mo flat Enterprise** [`$80/mo` billed annually at `$960/yr`] with unlimited hosts and burst-limited API syncs) and onboard your Personal Access Token (`exultia_pat_*`) via `sudo xul status --set operator_token="<YOUR_PAT>"` (or `EXULTIA_OPERATOR_KEY` for licensed CI verification).
 
 ---
 
@@ -44,17 +44,16 @@ Inspect live feed cryptography and fail-closed safety guarantees from any workst
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py
 python3 verify-provenance.py
 
-# Verify live Root-delegated Ed25519 SLSA Build Level 2 DSSE binary release attestations (Linux & Windows)
+# Verify live Root-delegated Ed25519 SLSA Build Level 2 DSSE binary release attestations (Linux)
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-release-attestation.py
-python3 verify-release-attestation.py --platform all
+python3 verify-release-attestation.py --platform linux
 
-# Inspect Exultia's Ed25519 provenance public key, signed static mirror, 115-scenario corpus, live 28-sandbox lab report & 78-control drift baseline
+# Inspect Exultia's Ed25519 provenance public key, signed static mirror, 115-scenario corpus, live 24-sandbox Linux lab report & 78-control drift baseline
 curl -fsSL https://exultia.tech/api/provenance/key | jq .
 curl -fsSL https://mirror.exultia.tech/manifest.json | jq '{generatedAt, snapshotSeq, verificationPolicy, feeds: (.feeds | keys), signed: (.signature != null)}'
 curl -fsSL https://exultia.tech/api/validation/corpus | jq '{totalScenarios, passedScenarios, failedScenarios}'
 curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'
 curl -fsSL "https://exultia.tech/api/threat-feed?os=windows&limit=3" | jq '{os: .queryParameters.os, matched: .matchedAdvisoriesCount, sample: [.advisories[] | {uviId, cve: .cveList[0]}]}'
-curl -fsSL "https://exultia.tech/api/fbom?id=CVE-2026-142748" | jq '.fbom | {fbomId, verificationOrigin, testedVms: (.labFleetResults | length)}'
 curl -fsSL "https://exultia.tech/api/fbom?id=CVE-2026-120665" | jq '.fbom | {fbomId, verificationOrigin, testedVms: (.labFleetResults | length)}'
 curl -fsSL https://exultia.tech/api/compliance/drift-baseline | jq '.summary'
 ```
@@ -136,20 +135,9 @@ sudo systemctl daemon-reload 2>/dev/null || true
 
 ---
 
-### Windows Server Quick Start (`exultia.exe` + External Ed25519 `install.ps1`)
+### Windows Server Advisories (Read-Only in Vantage)
 
-On **Windows Server 2016, 2019, 2022, or 2025** (Administrator PowerShell), `install.ps1` downloads the native PE32+ `exultia.exe` binary, verifies its SHA-256 and **Ed25519 DSSE provenance** via pure managed C# *before executing the binary*, locks ACLs to `SYSTEM` + `Administrators`, and registers a 4-hour (`PT240M`) `ExultiaPatchDaemon` Scheduled Task:
-
-```powershell
-# 1. Install native exultia.exe (external Ed25519 DSSE verification pre-execution)
-irm https://exultia.tech/install.ps1 | iex
-
-# 2. Verify host inventory & preview/apply NemesIIS (CVE-2026-142748) or iis2bleed (CVE-2026-145705)
-exultia status --json
-exultia patch --cve CVE-2026-142748 --os windows-server --dry-run
-exultia patch --cve CVE-2026-142748 --os windows-server
-exultia rollback CVE-2026-142748
-```
+The standalone Windows Server daemon (`exultia.exe` / `install.ps1`) was retired in `v2.5.21`. Windows Server CVE advisories and copy-paste PowerShell/GPO mitigation playbooks remain available read-only at [`https://exultia.tech/vantage?os=windows`](https://exultia.tech/vantage?os=windows).
 
 ---
 
@@ -255,12 +243,12 @@ When ready for **Stage 4 (Rings 0 → 1 → 2 Fleet Rollout)**, see [`EVALUATION
 - [`verify.sh`](verify.sh) — Single POSIX entrypoint supporting `--quick` (non-destructive 60s check), `--cleanup`, `--uninstall`, `--proxy`, `--no-proxy`, `--ca-cert`, `--full` (9-gate VM run), and `--container <ubuntu|debian|rocky|alpine|all>`
 - [`scripts/verify-exultia.sh`](scripts/verify-exultia.sh) — Auditable 9-gate Bash verification runner across Ubuntu, Debian, Rocky/RHEL, and Alpine
 - [`scripts/verify-provenance.py`](scripts/verify-provenance.py) — Standalone zero-Exultia-code Python 3 Ed25519 + canonical SHA-256 + tamper + abstention verifier (Gate 1)
-- [`scripts/verify-release-attestation.py`](scripts/verify-release-attestation.py) — Standalone zero-Exultia-code verifier for Root-delegated Ed25519 SLSA Build Level 2 DSSE binary release attestations (`exultia` & `exultia.exe`)
+- [`scripts/verify-release-attestation.py`](scripts/verify-release-attestation.py) — Standalone zero-Exultia-code verifier for Root-delegated Ed25519 SLSA Build Level 2 DSSE binary release attestations (`exultia` Linux ELF)
 - [`scripts/verify-gate3-vantage.py`](scripts/verify-gate3-vantage.py) — Random Vantage runtime-guard selector & `EXPOSED -> FIXED -> RESTORED` rollback verifier (Gate 3)
 - [`scripts/verify-compromise-250.py`](scripts/verify-compromise-250.py) — 250-item random live-feed compromise injector, Exultia auto-fix trigger & before/after OS verifier (Gate 9)
 - [`scripts/generate-plain-english-summary.py`](scripts/generate-plain-english-summary.py) — Generates human-readable verification summaries (`VERIFICATION_SUMMARY.md`) and GitHub step summaries
 - [`scripts/generate-lab-report.py`](scripts/generate-lab-report.py) — Fetches strictly public, sanitized validation proofs from `exultia.tech/api/validation/lab-report` and renders `LAB_VALIDATION_REPORT.md` + `lab-reports/YYYY-MM-DD.md`
-- [`.github/workflows/verify-exultia.yml`](.github/workflows/verify-exultia.yml) — Unified GitHub Actions proof workflow verifying SLSA L2 DSSE release attestations, reproducible source builds of `exultia-tech/linux` & `exultia-tech/windows`, and all 9 black-box gates across Ubuntu 24.04, Debian 12, Rocky 9, and Alpine 3.21
+- [`.github/workflows/verify-exultia.yml`](.github/workflows/verify-exultia.yml) — Unified GitHub Actions proof workflow verifying SLSA L2 DSSE release attestations, reproducible source builds of `exultia-tech/linux`, and all 9 black-box gates across Ubuntu 24.04, Debian 12, Rocky 9, and Alpine 3.21
 - [`.github/workflows/update-lab-report.yml`](.github/workflows/update-lab-report.yml) — Scheduled GitHub Actions workflow refreshing `LAB_VALIDATION_REPORT.md` and `lab-reports/` every 6 hours when new lab verifications land
 - [`LICENSE`](LICENSE) — GNU GPLv3 (`GPL-3.0-or-later`)
 - [`NOTICE`](NOTICE) — Copyright & GNU GPLv3 attribution

@@ -4,13 +4,13 @@ Want to hand validation container or VM setup off to your AI assistant of choice
 
 The prompt instructs the assistant to **verify corporate network/TLS connectivity first**, build **isolated, disposable validation environments** (containers or VMs) across Exultia's vetted distributions, prove live Vantage feed remediation (`EXPOSED -> FIXED -> RESTORED`) using independent OS tools, and tear down all temporary artifacts cleanly afterward.
 
-> **Related Docs:** [`README.md`](README.md) · [**`LAB_VALIDATION_REPORT.md`**](LAB_VALIDATION_REPORT.md) *(live 28-sandbox Linux & Windows Server lab proof, no setup needed)* · [**Public CVE Proofs**](https://exultia.tech/cve) · [`EVALUATION.md`](EVALUATION.md) · [`MICROVM_LAB.md`](MICROVM_LAB.md) · [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
+> **Related Docs:** [`README.md`](README.md) · [**`LAB_VALIDATION_REPORT.md`**](LAB_VALIDATION_REPORT.md) *(live 24-sandbox Linux lab proof, no setup needed)* · [**Public CVE Proofs**](https://exultia.tech/cve) · [`EVALUATION.md`](EVALUATION.md) · [`MICROVM_LAB.md`](MICROVM_LAB.md) · [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
 
 ---
 
 ## Before You Start (What to Have Ready)
 
-1. **Isolated Runtime:** Local **Docker** or **Podman**, a disposable Linux VM (`Ubuntu 24.04`, `Debian 12`, `Rocky Linux 9`, or `Alpine Linux 3.21`), or a disposable **Windows Server** VM (`2016`, `2019`, `2022`, or `2025` for native `exultia.exe` / `install.ps1` validation).
+1. **Isolated Runtime:** Local **Docker** or **Podman**, or a disposable Linux VM (`Ubuntu 24.04`, `Debian 12`, `Rocky Linux 9`, or `Alpine Linux 3.21`). *(The standalone Windows Server daemon was retired in `v2.5.21`; Windows advisories remain read-only in Vantage.)*
 2. **Optional Personal Access Token (`exultia_pat_*`):** Create one under **Account → API & Tokens** at [`https://exultia.tech/account?tab=tokens`](https://exultia.tech/account?tab=tokens).
    - Unauthenticated live API checks share a **15 calls/day** per-IP ceiling (which corporate NAT gateways can exhaust quickly).
    - Registered **Community** accounts ($0 forever) unlock every Exultia product across unlimited hosts (Exultia Daemon, Vantage real-time feeds, PureIDE custom builds, and Exultia Coach simulator + API/LMS) within one shared **500 API calls/month** global rate limit, **Enterprise** ($100/mo monthly or $80/mo billed annually at $960/yr) removes that monthly cap for unlimited (burst-limited) API usage and bulk full-catalog exports (`limit=all`) across unlimited hosts, and every new account starts with a **14-day free trial**.
@@ -70,10 +70,10 @@ Classify and report any failure explicitly:
 
 | Destination | Port | Purpose |
 | :--- | :--- | :--- |
-| `exultia.tech` | `443` | Installers (`install.sh`, `install.ps1`), Ed25519 provenance keys/attestation, Vantage `/api/patches/feed` & `/api/threat-feed?os=all\|linux\|windows`, daemon sync |
-| `download.exultia.tech` | `443` | Primary release binaries (`exultia-linux.tar.gz`, `exultia.exe`) and `SHA256SUMS.txt` manifest |
+| `exultia.tech` | `443` | Installer (`install.sh`), Ed25519 provenance keys/attestation, Vantage `/api/patches/feed` & `/api/threat-feed?os=all\|linux\|windows`, daemon sync |
+| `download.exultia.tech` | `443` | Primary Linux release artifacts (`exultia`, `exultia-linux.tar.gz`) and `SHA256SUMS.txt` manifest |
 | `mirror.exultia.tech` | `443` | Static Ed25519-signed failover snapshot mirror for sandbox-verified patches & air-gapped bundles |
-| Your OS distro mirrors / Windows Update | `80` / `443` | Native package updates (`apt`/`dnf`/`apk`) or WUA COM updates triggered by `exultia patch --vendor` |
+| Your OS distro mirrors | `80` / `443` | Native package updates (`apt`/`dnf`/`apk`) triggered by `exultia patch --vendor` |
 
 ### Common Corporate Connectivity Issues & Fixes
 

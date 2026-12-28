@@ -1,9 +1,9 @@
 {
   "schemaVersion": "EXULTIA-LAB-EVIDENCE-MANIFEST-1.0",
-  "generatedAt": "2026-12-28T06:15:50.603Z",
+  "generatedAt": "2026-12-28T07:23:35.865Z",
   "rootEd25519PublicKeyHex": "697387a02d023e171b2fc82d4d8b2cc2264816278caec71b191edad5fa570853",
   "verifierScript": "scripts/verify-lab-evidence.py",
-  "artifactCount": 10,
+  "artifactCount": 7,
   "artifacts": [
     {
       "cveId": "CVE-2026-88821",
@@ -50,52 +50,6 @@
       "fbomFileSha256": "e5111a967c67a42990a3063ff17eb94a721921c9660c9fc807e68901ae9fd8a1",
       "proofFile": "CVE-2026-88821.proof.txt",
       "proofFileSha256": "4e717edf5d992102cc7c579b339c843abc1391e609eab0269ce6ec2d4a5c1541"
-    },
-    {
-      "cveId": "CVE-2024-38063",
-      "fbomId": "FBOM-UVI-2024-08-00000001",
-      "category": "windows-guard",
-      "label": "Windows Server 2016 -> 2025 Deterministic Runtime Mitigation (4/4 Supported Fleet)",
-      "ruleFamilyId": "EXPR-WINDOWS-TCPIP-IPV6-MITIGATION",
-      "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
-      "verifiedAt": "2026-12-13T21:10:55.233Z",
-      "sha256Digest": "sha256:8c9c39552e2df2540ed45403d2d0e0d6d9a4f8901a16eaf04e172effb3a82cbe",
-      "keyId": "ed25519:d8f89c9269ecfd9e",
-      "ed25519Signed": true,
-      "hasRootKeyDelegation": true,
-      "unredactedFullRecord": true,
-      "passedSandboxes": 4,
-      "failedSandboxes": 0,
-      "notApplicableSandboxes": 24,
-      "packageDiffsCount": 0,
-      "samplePackageDiffs": [],
-      "runtimeTransitionsCount": 4,
-      "hostEvidenceCount": 4,
-      "sampleHostEvidence": [
-        {
-          "vmName": "exultia-ws2025",
-          "osFamily": "Windows Server 2025 Datacenter (Build 26100 IIS + ASP.NET Baseline)",
-          "inspectCommand": "Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters' -Name DisabledComponents; Get-NetFirewallRule -DisplayName 'Exultia-IPv6-Guard'",
-          "configPath": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters + WindowsFirewall:Exultia-IPv6-Guard",
-          "beforeOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 0\nFirewallRule: Exultia-IPv6-Guard = (absent)",
-          "afterOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 255\nFirewallRule: DisplayName=Exultia-IPv6-Guard Enabled=True Direction=Inbound Action=Block RemoteAddress=::/1,8000::/1",
-          "afterRollbackOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 0\nFirewallRule: Exultia-IPv6-Guard = (absent)"
-        },
-        {
-          "vmName": "exultia-ws2022",
-          "osFamily": "Windows Server 2022 Datacenter (Build 20348 IIS + ASP.NET 4.8 Baseline)",
-          "inspectCommand": "Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters' -Name DisabledComponents; Get-NetFirewallRule -DisplayName 'Exultia-IPv6-Guard'",
-          "configPath": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters + WindowsFirewall:Exultia-IPv6-Guard",
-          "beforeOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 0\nFirewallRule: Exultia-IPv6-Guard = (absent)",
-          "afterOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 255\nFirewallRule: DisplayName=Exultia-IPv6-Guard Enabled=True Direction=Inbound Action=Block RemoteAddress=::/1,8000::/1",
-          "afterRollbackOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\nDisabledComponents = 0\nFirewallRule: Exultia-IPv6-Guard = (absent)"
-        }
-      ],
-      "evidenceSummary": "**4** sandboxes verified `GATE:1:0:0:0:1` (`Exposed → Mitigated → Rolled Back → Restored`)",
-      "fbomFile": "CVE-2024-38063.fbom.json",
-      "fbomFileSha256": "b274040dcdd4743954d897add02e4243080eb16a6ee38b2d89a925e0a17d3e06",
-      "proofFile": "CVE-2024-38063.proof.txt",
-      "proofFileSha256": "8909964f6f5215ec5bb79eed7d954bfc754a6a74ef8f8462b6e21448ba6d2943"
     },
     {
       "cveId": "CVE-2026-148716",
@@ -337,52 +291,6 @@
       "proofFileSha256": "bceacc15a981b836f4e1c86ec416064eee9c7b5c45a67b18f011d2a9bd9d4b10"
     },
     {
-      "cveId": "CVE-2017-0144",
-      "fbomId": "FBOM-UVI-2017-03-00000001",
-      "category": "windows-guard",
-      "label": "Windows Server 2016–2025 EternalBlue SMBv1 Guard",
-      "ruleFamilyId": "EXPR-WINDOWS-SMB-MITIGATION",
-      "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
-      "verifiedAt": "2026-12-13T20:34:43.512Z",
-      "sha256Digest": "sha256:311366c1b1672eec28d6f37fe0b514856122aa8c5894ec1d980d4b432284b528",
-      "keyId": "ed25519:d8f89c9269ecfd9e",
-      "ed25519Signed": true,
-      "hasRootKeyDelegation": true,
-      "unredactedFullRecord": true,
-      "passedSandboxes": 4,
-      "failedSandboxes": 0,
-      "notApplicableSandboxes": 24,
-      "packageDiffsCount": 0,
-      "samplePackageDiffs": [],
-      "runtimeTransitionsCount": 4,
-      "hostEvidenceCount": 4,
-      "sampleHostEvidence": [
-        {
-          "vmName": "exultia-ws2025",
-          "osFamily": "Windows Server 2025 Datacenter (Build 26100 IIS + ASP.NET Baseline)",
-          "inspectCommand": "Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters' | Select SMB1,RequireSecuritySignature",
-          "configPath": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
-          "beforeOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = (not set)\nRequireSecuritySignature = (not set)",
-          "afterOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = 0\nRequireSecuritySignature = 1",
-          "afterRollbackOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = (not set)\nRequireSecuritySignature = (not set)"
-        },
-        {
-          "vmName": "exultia-ws2022",
-          "osFamily": "Windows Server 2022 Datacenter (Build 20348 IIS + ASP.NET 4.8 Baseline)",
-          "inspectCommand": "Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters' | Select SMB1,RequireSecuritySignature",
-          "configPath": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
-          "beforeOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = (not set)\nRequireSecuritySignature = 0",
-          "afterOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = 0\nRequireSecuritySignature = 1",
-          "afterRollbackOutput": "Registry: HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\nSMB1 = (not set)\nRequireSecuritySignature = 0"
-        }
-      ],
-      "evidenceSummary": "**4** sandboxes verified `GATE:1:0:0:0:1` (`Exposed → Mitigated → Rolled Back → Restored`)",
-      "fbomFile": "CVE-2017-0144.fbom.json",
-      "fbomFileSha256": "eb9e2dde1dabdba5848a3f9ebbf03567498b0f0a9f1c34d8c3ae243178faffd2",
-      "proofFile": "CVE-2017-0144.proof.txt",
-      "proofFileSha256": "734e675991784db969485cf1d4f427e8fd6f699e496a3458248eb5748fdabb90"
-    },
-    {
       "cveId": "CVE-2024-6387",
       "fbomId": "FBOM-UVI-2024-07-00000015",
       "category": "runtime-guard",
@@ -547,52 +455,6 @@
       "fbomFileSha256": "434d56be8f2a7254bc6962cf5361ddb73e632c7b0f2fe66b2bb09d14a2855a8a",
       "proofFile": "CVE-2026-120665.proof.txt",
       "proofFileSha256": "c9faffe17b4b578c7e3863f3f0c4a3368f2e3fccfbdf986610a53ad556b34d4f"
-    },
-    {
-      "cveId": "CVE-2026-142748",
-      "fbomId": "FBOM-UVI-2026-12-94007050",
-      "category": "windows-guard",
-      "label": "Windows Server 2016–2025 NemesIIS Request Filtering Guard",
-      "ruleFamilyId": "EXPR-WINDOWS-IIS-NEMESIIS-MITIGATION",
-      "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
-      "verifiedAt": "2026-12-13T20:22:35.775Z",
-      "sha256Digest": "sha256:48d1f3067c2e2dbaddbc6fbc05b506a64b74ee0f327a16323c6018873ab53a1b",
-      "keyId": "ed25519:d8f89c9269ecfd9e",
-      "ed25519Signed": true,
-      "hasRootKeyDelegation": true,
-      "unredactedFullRecord": false,
-      "passedSandboxes": 4,
-      "failedSandboxes": 0,
-      "notApplicableSandboxes": 24,
-      "packageDiffsCount": 0,
-      "samplePackageDiffs": [],
-      "runtimeTransitionsCount": 4,
-      "hostEvidenceCount": 4,
-      "sampleHostEvidence": [
-        {
-          "vmName": "exultia-ws2025",
-          "osFamily": "Windows Server 2025 Datacenter (Build 26100 IIS + ASP.NET Baseline)",
-          "inspectCommand": "Get-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter 'system.webServer/security/requestFiltering' (allowDoubleEscaping & denyUrlSequences)",
-          "configPath": "MACHINE/WEBROOT/APPHOST (applicationHost.config -> system.webServer/security/requestFiltering)",
-          "beforeOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = []",
-          "afterOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = [..., \"]",
-          "afterRollbackOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = []"
-        },
-        {
-          "vmName": "exultia-ws2022",
-          "osFamily": "Windows Server 2022 Datacenter (Build 20348 IIS + ASP.NET 4.8 Baseline)",
-          "inspectCommand": "Get-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Filter 'system.webServer/security/requestFiltering' (allowDoubleEscaping & denyUrlSequences)",
-          "configPath": "MACHINE/WEBROOT/APPHOST (applicationHost.config -> system.webServer/security/requestFiltering)",
-          "beforeOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = []",
-          "afterOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = [..., \"]",
-          "afterRollbackOutput": "IIS Config: MACHINE/WEBROOT/APPHOST -> system.webServer/security/requestFiltering\nallowDoubleEscaping = False\ndenyUrlSequences = []"
-        }
-      ],
-      "evidenceSummary": "**4** sandboxes verified `GATE:1:0:0:0:1` (`Exposed → Mitigated → Rolled Back → Restored`)",
-      "fbomFile": "CVE-2026-142748.fbom.json",
-      "fbomFileSha256": "fd86298a14a94ba77e0c3ed0c84e2d78efe751bc09cbf61be171e330cafb707d",
-      "proofFile": "CVE-2026-142748.proof.txt",
-      "proofFileSha256": "d8b060c2d7bbc30c5bed7ab08c9cbb1aef4d2363b604d3205833d03600412118"
     }
   ]
 }

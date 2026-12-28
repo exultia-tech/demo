@@ -17,5 +17,5 @@ We aim to acknowledge reports within **48 hours** and provide coordinated remedi
 ## Scope & Related Repositories
 
 - **Linux Daemon Source (`Elastic-2.0`):** `https://github.com/exultia-tech/linux`
-- **Windows Daemon Source (`Elastic-2.0`):** `https://github.com/exultia-tech/windows`
+- **Windows Daemon Archive (Retired in `v2.5.21`):** `https://github.com/exultia-tech/windows` (read-only advisories at `https://exultia.tech/vantage?os=windows`)
 - **Signed Release Checksums & Manifest:** `https://exultia.tech/releases/SHA256SUMS.txt` and `https://mirror.exultia.tech/manifest.json`

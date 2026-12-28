@@ -36,7 +36,7 @@ permissions:
 
 jobs:
   slsa-release-attestations:
-    name: SLSA L2 DSSE Release Attestations (Linux & Windows)
+    name: SLSA L2 DSSE Release Attestations (Linux)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -47,11 +47,11 @@ jobs:
           python-version: "3.12"
       - name: Install cryptography verifier dependency
         run: python -m pip install --quiet cryptography
-      - name: Verify live Root-delegated Ed25519 SLSA L2 DSSE attestations (exultia & exultia.exe)
+      - name: Verify live Root-delegated Ed25519 SLSA L2 DSSE attestations (exultia)
         run: |
-          python scripts/verify-release-attestation.py --platform all | tee /tmp/attestation_proof.json
+          python scripts/verify-release-attestation.py --platform linux | tee /tmp/attestation_proof.json
           {
-            echo "## SLSA Build Level 2 DSSE Release Attestation Proof (Linux & Windows)"
+            echo "## SLSA Build Level 2 DSSE Release Attestation Proof (Linux)"
             echo ""
             echo "Verified against pinned Root Ed25519 key (\`697387a02d023e171b2fc82d4d8b2cc2264816278caec71b191edad5fa570853\`), \`key_delegation.json\`, and \`SHA256SUMS.txt\`:"
             echo ""
@@ -106,54 +106,6 @@ jobs:
             cat /tmp/linux_source_proof.json
             echo "\`\`\`"
           } >> "$GITHUB_STEP_SUMMARY"
-
-  reproducible-source-windows:
-    name: Reproducible Source Build Proof (exultia-tech/windows)
-    runs-on: windows-2022
-    timeout-minutes: 20
-    needs: slsa-release-attestations
-    steps:
-      - name: Checkout public Windows Server daemon source (exultia-tech/windows)
-        uses: actions/checkout@v4
-        with:
-          repository: exultia-tech/windows
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-      - name: Install Windows PE32+ build dependencies
-        shell: pwsh
-        run: python -m pip install --quiet pyinstaller certifi cryptography
-      - name: Build twice from source & verify deterministic SHA-256 equality
-        shell: pwsh
-        run: .\scripts\build-reproducible-windows.ps1 -VerifyDeterminism
-      - name: Run compiled Windows binary behavioral & version self-checks
-        shell: pwsh
-        run: |
-          .\dist\exultia.exe --version
-          $behRaw = .\dist\exultia.exe test --behavioral --allow-degraded --json | Out-String
-          Write-Output $behRaw
-          if ($LASTEXITCODE -ne 0) { throw "Windows behavioral self-check exited $LASTEXITCODE" }
-          $beh = $behRaw.Substring($behRaw.IndexOf('{')) | ConvertFrom-Json
-          if ($beh.failed_gates -ne 0) { throw "Windows behavioral failed_gates=$($beh.failed_gates)" }
-          if ($beh.passed_gates -lt 5) { throw "Windows behavioral passed_gates=$($beh.passed_gates)" }
-      - name: Compare against published Windows SLSA L2 DSSE subject digest
-        shell: pwsh
-        run: |
-          $strictArgs = if ("${{ github.event.inputs.strict_hash_match }}" -eq "true") { @("--strict-hash-match") } else { @() }
-          $outJson = python scripts/verify-release-attestation.py --platform windows --local-windows dist\exultia.exe @strictArgs
-          Write-Output $outJson
-          $srcCommit = (git rev-parse --short HEAD).Trim()
-          @(
-            "## Reproducible Windows Source Build Proof (``exultia-tech/windows@$srcCommit``)"
-            ""
-            "- **Determinism Check (2 Independent PE32+ Builds):** ``PASS``"
-            "- **Compiled Binary Behavioral Self-Test:** ``PASS``"
-            ""
-            '```json'
-            $outJson
-            '```'
-          ) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
 
   blackbox-verify:
     name: Independent 9-Gate Verification (Ubuntu 24.04)

@@ -186,37 +186,8 @@ def _windows_lab_strip(windows_vms: Dict[str, Any]) -> str:
 
 def _os_matrix_cell(item: Dict[str, Any]) -> str:
     linux_labels = [("ubuntu", "Ubu"), ("debian", "Deb"), ("rocky", "Rky"), ("alpine", "Alp")]
-    win_labels = [
-        ("ws2025", "WS25"),
-        ("ws2022", "WS22"),
-        ("ws2019", "WS19"),
-        ("ws2016", "WS16"),
-    ]
     vetted = item.get("vettedDistros") or {}
-    win_vms = item.get("windowsLabVms") or {}
-
-    linux_strip, linux_active, linux_na, linux_present = _status_strip(vetted, linux_labels)
-    win_strip, win_active, win_na, win_present = _status_strip(win_vms, win_labels)
-
-    if linux_active and win_active:
-        return f"`{linux_strip}`<br>`{win_strip}`"
-
-    if win_active:
-        if linux_present > 0 and linux_na == linux_present:
-            return f"`{win_strip}`<br>`Linux: {linux_na} N/A`"
-        return f"`{win_strip}`<br>`{linux_strip}`"
-
-    if win_present > 0:
-        if win_na == win_present:
-            return f"`{linux_strip}`<br>`Win: {win_na} N/A`"
-        return f"`{linux_strip}`<br>`{win_strip}`"
-
-    rule = str(item.get("ruleFamilyId") or "").upper()
-    p = int(item.get("passedSandboxes") or 0)
-    f = int(item.get("failedSandboxes") or 0)
-    if rule.startswith("EXPR-WINDOWS-") and (p + f) > 0:
-        return f"`Win: {p}/{p + f} PASS`<br>`Linux: {linux_na or 4} N/A`"
-
+    linux_strip, _, _, _ = _status_strip(vetted, linux_labels)
     return f"`{linux_strip}`"
 
 
@@ -269,7 +240,7 @@ def compute_content_fingerprint(report: Dict[str, Any], ci_runs: List[Dict[str, 
     """Hash all substantive fields (excluding volatile generatedAt) to prevent empty no-op commits."""
     summary = dict(report.get("summary") or {})
     canonical = {
-        "reportFormatVersion": 4,
+        "reportFormatVersion": 5,
         "summary": summary,
         "dailyVelocity": report.get("dailyVelocity") or [],
         "topRuleFamiliesLast30d": report.get("topRuleFamiliesLast30d") or [],
@@ -278,11 +249,6 @@ def compute_content_fingerprint(report: Dict[str, Any], ci_runs: List[Dict[str, 
                 x.get("fbomId"),
                 x.get("verifiedAt"),
                 x.get("sha256Digest"),
-                sorted(
-                    (k, (v or {}).get("status"))
-                    for k, v in (x.get("windowsLabVms") or {}).items()
-                    if isinstance(v, dict)
-                ),
             )
             for x in (report.get("recentVerifiedHighlights") or [])
         ],
@@ -308,14 +274,11 @@ UPGRADE_ENTRY_RE = re.compile(
 # byte-for-byte canonical payload SHA-256 + Root-delegated Ed25519 + full commands offline.
 PINNED_UNREDACTED_EVIDENCE: List[Tuple[str, str, str, str]] = [
     ("CVE-2024-6409", "FBOM-UVI-2024-07-00000022", "package-upgrade", "Linux OpenSSH Package Upgrade (Pinned Baselines)"),
-    ("CVE-2024-38063", "FBOM-UVI-2024-08-00000001", "windows-guard", "Windows Server 2016–2025 IPv6 Runtime Guard"),
-    ("CVE-2017-0144", "FBOM-UVI-2017-03-00000001", "windows-guard", "Windows Server 2016–2025 EternalBlue SMBv1 Guard"),
     ("CVE-2024-6387", "FBOM-UVI-2024-07-00000015", "runtime-guard", "Linux OpenSSH regreSSHion Reversible Guard"),
 ]
 
 SUPPLEMENTAL_LIVE_EVIDENCE: List[Tuple[str, str, str, str]] = [
     ("CVE-2026-120665", "FBOM-UVI-2026-01-94120665", "package-upgrade", "Linux OpenSSL Package Upgrade (4 Pinned Baselines)"),
-    ("CVE-2026-142748", "CVE-2026-142748", "windows-guard", "Windows Server 2016–2025 NemesIIS Request Filtering Guard"),
 ]
 
 
@@ -553,8 +516,10 @@ def generate_tangible_evidence_bundles(
         seen_cves.add(key)
         selected.append((key, str(lookup or key).strip(), cat, lbl))
 
-    # 1. Dynamic fresh featured transcripts from live /api/validation/lab-report
+    # 1. Dynamic fresh featured transcripts from live /api/validation/lab-report (Linux-only as of v2.5.21)
     for tr in report.get("featuredTranscripts") or []:
+        if str(tr.get("category") or "").lower() == "windows-guard":
+            continue
         _add(
             str(tr.get("cveId") or ""),
             str(tr.get("fbomId") or tr.get("cveId") or ""),
@@ -566,7 +531,7 @@ def generate_tangible_evidence_bundles(
     for cve, lookup, cat, lbl in PINNED_UNREDACTED_EVIDENCE:
         _add(cve, lookup, cat, lbl)
 
-    # 3. Supplemental multi-OS pinned-baseline & Windows proofs
+    # 3. Supplemental multi-OS pinned-baseline Linux proofs
     for cve, lookup, cat, lbl in SUPPLEMENTAL_LIVE_EVIDENCE:
         if len(selected) >= 10:
             break
@@ -774,7 +739,7 @@ def generate_tangible_evidence_bundles(
         "# Exultia Tangible Lab Proof Artifacts",
         "",
         "Cryptographically signed, independently verifiable proof bundles generated directly from Exultia's "
-        "28-sandbox Linux & Windows Server validation lab. Each finding includes:",
+        "24-sandbox Linux validation lab. Each finding includes:",
         "",
         "- **`<CVE>.proof.txt`**: Unified-diff style `BEFORE -> AFTER` package upgrades, 5-step runtime state transitions (`Exposed -> Applied -> Mitigated -> Rolled Back -> Restored`), and verbatim sanitized lab execution logs.",
         "- **`<CVE>.fbom.json`**: Full `FBOM-1.0` JSON record with Root-delegated Ed25519 signature (`keyDelegation` + `provenance.signature`) verifiable offline against Exultia's pinned Root Ed25519 key (`697387a02d023e171b2fc82d4d8b2cc2264816278caec71b191edad5fa570853`).",
@@ -942,17 +907,15 @@ def render_report_markdown(
     )
     active_cnt = int(summary.get("activeSandboxTargetsCount") or 0)
     total_fleet_cnt = int(summary.get("registeredFleetDescriptorsCount") or len(fleet))
-    vuln_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") in ("vulnerable-baseline", "windows-hyperv"))
+    vuln_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") == "vulnerable-baseline")
     baseline_note = (
-        f" (including **{vuln_cnt}** pinned/full-kernel Linux & Windows Server vulnerable baselines)"
+        f" (including **{vuln_cnt}** pinned/full-kernel Linux vulnerable baselines)"
         if vuln_cnt
         else ""
     )
-    win_cnt = sum(1 for vm in fleet if str(vm.get("category") or "") == "windows-hyperv")
-    linux_cnt = max(0, total_fleet_cnt - win_cnt)
     lines.append(
-        f"| **Continuous Multi-OS Lab Fleet** | **{total_fleet_cnt} registered sandboxes** ({linux_cnt} always-on Linux + {win_cnt} supported Windows Server Proxmox VE KVM baselines){baseline_note} | "
-        f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, Alpine, and {win_cnt} supported Windows Server generations (2016, 2019, 2022 & 2025, IIS + ASP.NET + WUA COM) — reverted deterministically between runs. |"
+        f"| **Continuous Linux Lab Fleet** | **{total_fleet_cnt} registered Linux sandboxes**{baseline_note} | "
+        f"Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, and Alpine (incl. full-kernel Ubuntu 22.04.0 GA KVM VM) — reverted deterministically between runs. Windows Server daemon retired in `v2.5.21` (read-only advisories remain in Vantage). |"
     )
     lines.append(
         f"| **Adversarial Semantic Validation Corpus** | **{corpus.get('passedScenarios', 0)}/{corpus.get('totalScenarios', 0)} PASS** "
@@ -1015,7 +978,7 @@ def render_report_markdown(
             lines.append("### Live Host Command & Config Snippets (Before → After → Rollback)")
             lines.append("")
             lines.append(
-                "Actual command output and configuration snippets captured directly on Exultia's Linux and Windows Server lab hosts "
+                "Actual command output and configuration snippets captured directly on Exultia's Linux lab hosts "
                 "(cryptographically bound inside each signed `.fbom.json` above):"
             )
             lines.append("")
@@ -1081,7 +1044,7 @@ def render_report_markdown(
     )
     lines.append("")
     lines.append(
-        "> **Baseline History Note (2026-12-09 / 2026-12-14):** All remediation proofs were wiped and rebuilt from scratch on `2026-12-09` under the strict multi-OS gate (eliminating legacy `NOT_APPLICABLE` passes, retired CentOS 7 / FreeBSD slots, and historical synthetic rows); EOL Windows Server 2008 R2 / 2012 R2 baselines were retired on `2026-12-14`, focusing the continuous fleet on 28 active sandboxes (24 Linux + 4 supported Windows Server generations: 2016, 2019, 2022, and 2025). Any counts prior to `2026-12-09` in `lab-reports/` reflect the pre-reset corpus."
+        "> **Baseline History Note (2026-12-09 / 2026-12-14 / 2026-12-28):** All remediation proofs were wiped and rebuilt from scratch on `2026-12-09` under the strict multi-OS gate (eliminating legacy `NOT_APPLICABLE` passes, retired CentOS 7 / FreeBSD slots, and historical synthetic rows). EOL Windows Server 2008 R2 / 2012 R2 baselines were retired on `2026-12-14`. On `2026-12-28` (`v2.5.21`), the standalone Windows Server daemon (`exultia.exe`) and Windows Server lab VMs (`2016–2025`) were retired so the continuous fleet focuses 100% on **24 active Linux sandboxes** (Windows CVE advisories and PowerShell/GPO playbooks remain read-only in Vantage). Any counts prior to `2026-12-09` in `lab-reports/` reflect the pre-reset corpus."
     )
     lines.append("")
     lines.append("---")
@@ -1094,12 +1057,11 @@ def render_report_markdown(
         "Below is a diverse live sample of the most recently validated advisories across runtime guards, "
         "crypto policies, kernel fixes, OS packages, and application dependencies. Click any CVE ID "
         "to inspect its formatted advisory + interactive **FBOM-1.0 Proof Matrix**, or click `FBOM` for the raw JSON.  \n"
-        "_Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (Alpine) · "
-        "Windows Server Lab VMs: `WS25` (2025), `WS22` (2022), `WS19` (2019), `WS16` (2016)._"
+        "_Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (Alpine)._"
     )
     lines.append("")
     if highlights:
-        lines.append("| Verified (UTC) | CVE / Advisory (Proof & FBOM) | Severity | Issue & Implemented Rule | Vetted Linux & Windows VMs | Full Fleet | Gate Proof |")
+        lines.append("| Verified (UTC) | CVE / Advisory (Proof & FBOM) | Severity | Issue & Implemented Rule | Vetted Linux | Full Fleet | Gate Proof |")
         lines.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
         for item in highlights[:20]:
             cve = str(item.get("cveId") or item.get("targetId") or "")
@@ -1222,8 +1184,8 @@ def render_report_markdown(
     lines.append("## 6. Multi-OS Validation Lab Matrix")
     lines.append("")
     lines.append(
-        "Pending Vantage FBOMs are tested across isolated Linux distribution sandboxes, pinned unpatched point-release baselines "
-        "(ephemeral `--rm` containers for package upgrades), a full-kernel Ubuntu 22.04.0 GA VM, and 4 supported Microsoft Windows Server Proxmox VE KVM VMs (2016, 2019, 2022, and 2025 — IIS + ASP.NET + WUA COM) with deterministic snapshot reversion "
+        "Pending Vantage FBOMs are tested across 24 isolated Linux distribution sandboxes, pinned unpatched point-release baselines "
+        "(ephemeral `--rm` containers for package upgrades), and a full-kernel Ubuntu 22.04.0 GA Proxmox VE KVM VM with deterministic snapshot reversion "
         "(plus the 4 vetted Linux distributions verified independently via GitHub Actions 9-Gate CI):"
     )
     lines.append("")

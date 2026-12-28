@@ -3,13 +3,13 @@
 This guide explains **exactly what each evaluation stage checks, what it modifies (or leaves untouched), how to interpret the results honestly, and how to progress from a safe read-only audit to a proxied corporate pilot and staged fleet rollout**.
 
 - **Supported Vetted Linux Distributions:** Ubuntu 24.04, Debian 12, Rocky Linux 9 / RHEL, Alpine Linux 3.21
-- **Supported Windows Server Targets:** Windows Server 2016, 2019, 2022, and 2025 (native PE32+ `exultia.exe` & external Ed25519-verified `install.ps1`)
-- **Live Continuous Validation Lab Report (No Lab Setup Required):** [`LAB_VALIDATION_REPORT.md`](LAB_VALIDATION_REPORT.md) ([daily archive](lab-reports/README.md)) *(28 active Linux & Windows Server sandboxes)*
+- **Windows Server Intelligence (Read-Only):** Windows Server CVEs and copy-paste PowerShell/GPO playbooks remain read-only at [`https://exultia.tech/vantage?os=windows`](https://exultia.tech/vantage?os=windows) (the standalone `exultia.exe` daemon was retired in `v2.5.21`)
+- **Live Continuous Validation Lab Report (No Lab Setup Required):** [`LAB_VALIDATION_REPORT.md`](LAB_VALIDATION_REPORT.md) ([daily archive](lab-reports/README.md)) *(24 active Linux sandboxes)*
 - **Public CVE Catalog & FBOM-1.0 Proof Matrix:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · [**Vantage Intelligence Feed (`All OS` / `Linux` / `Windows`)**](https://exultia.tech/vantage)
 - **AI-Assisted Setup Prompt:** [`AI_VALIDATION_GUIDE.md`](AI_VALIDATION_GUIDE.md)
 - **Live Platform Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)
 - **Verification Harness Source:** [`https://github.com/exultia-tech/demo`](https://github.com/exultia-tech/demo)
-- **Source-Available Host Daemon (`Elastic-2.0` / Elastic License 2.0):** [`https://github.com/exultia-tech/linux`](https://github.com/exultia-tech/linux) · [`https://github.com/exultia-tech/windows`](https://github.com/exultia-tech/windows)
+- **Source-Available Host Daemon (`Elastic-2.0` / Elastic License 2.0):** [`https://github.com/exultia-tech/linux`](https://github.com/exultia-tech/linux)
 
 ---
 
@@ -71,16 +71,9 @@ curl -fsSL https://raw.githubusercontent.com/exultia-tech/demo/main/verify.sh | 
 6. **Sync & Daemon Cycle Dry-Run:** Executes `exultia sync --dry-run` and `exultia run --once --dry-run`.
 7. **Signed Event Log & Host Attestation:** Verifies hash-chained `/var/lib/exultia/remediation_eventlog.jsonl` and Ed25519 `exultia attest --json`.
 
-### Windows Server Stage 1 Quick Check (`install.ps1` + `exultia.exe`)
+### Windows Server Advisories (Read-Only in Vantage)
 
-On any test **Windows Server 2016, 2019, 2022, or 2025** host (Administrator PowerShell):
-
-```powershell
-# Verifies SHA-256 + Ed25519 DSSE provenance in managed C# before executing exultia.exe
-irm https://exultia.tech/install.ps1 | iex
-exultia status --json
-exultia patch --cve CVE-2026-142748 --os windows-server --dry-run
-```
+The standalone Windows Server daemon (`exultia.exe` / `install.ps1`) was retired in `v2.5.21`. Review Windows Server advisories and copy-paste PowerShell/GPO playbooks read-only at [`https://exultia.tech/vantage?os=windows`](https://exultia.tech/vantage?os=windows).
 
 ---
 
