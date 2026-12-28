@@ -1,6 +1,6 @@
 {
   "schemaVersion": "EXULTIA-LAB-EVIDENCE-MANIFEST-1.0",
-  "generatedAt": "2026-12-28T07:23:35.865Z",
+  "generatedAt": "2026-12-28T22:15:46.819Z",
   "rootEd25519PublicKeyHex": "697387a02d023e171b2fc82d4d8b2cc2264816278caec71b191edad5fa570853",
   "verifierScript": "scripts/verify-lab-evidence.py",
   "artifactCount": 7,
@@ -14,7 +14,7 @@
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-23T11:56:56.534Z",
       "sha256Digest": "sha256:409feffe05065ff84f4bea75098c79f0e33a70bb30c4b48fd40814c0831f51d0",
-      "keyId": "ed25519:d8f89c9269ecfd9e",
+      "keyId": "ed25519:697387a02d023e17",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
       "unredactedFullRecord": false,
@@ -47,9 +47,9 @@
       ],
       "evidenceSummary": "**24** sandboxes verified `GATE:1:0:0:0:1` (`Exposed → Mitigated → Rolled Back → Restored`)",
       "fbomFile": "CVE-2026-88821.fbom.json",
-      "fbomFileSha256": "e5111a967c67a42990a3063ff17eb94a721921c9660c9fc807e68901ae9fd8a1",
+      "fbomFileSha256": "556629ec277cde5bec0cbf8d62918cda5cadd0de0905822b183acc816355a603",
       "proofFile": "CVE-2026-88821.proof.txt",
-      "proofFileSha256": "4e717edf5d992102cc7c579b339c843abc1391e609eab0269ce6ec2d4a5c1541"
+      "proofFileSha256": "0dc1fe528358e13aa7b59da02e5a96ac2d38aaa617689bc9e7973fda1f5be809"
     },
     {
       "cveId": "CVE-2026-148716",
@@ -60,7 +60,7 @@
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-24T01:13:15.624Z",
       "sha256Digest": "sha256:faa38ffd095d7a189316797c04ac4bbdba8935c4616cb55b14cd909235613587",
-      "keyId": "ed25519:d8f89c9269ecfd9e",
+      "keyId": "ed25519:697387a02d023e17",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
       "unredactedFullRecord": false,
@@ -130,9 +130,9 @@
       ],
       "evidenceSummary": "`libc-bin 2.39-0ubuntu8.13 → 2.39-0ubuntu8.14` (**13** package upgrades across **7** sandboxes)",
       "fbomFile": "CVE-2026-148716.fbom.json",
-      "fbomFileSha256": "62a07e6eb371f8d268c61ac671387eb720b366a1ac278d769cecdfd4e704a179",
+      "fbomFileSha256": "5ab01b29049c60f09279458dedea41e7dcb356dda7a253929420c57856ebd0b1",
       "proofFile": "CVE-2026-148716.proof.txt",
-      "proofFileSha256": "a31630d7ccd1f01c5859afc22df12f8fceca879e63c0c87e1f092135f227886c"
+      "proofFileSha256": "1e1f4e3c848d69da6833ae52e03f2e8aba5c304f26fa28c84977cb6686e4c8ce"
     },
     {
       "cveId": "CVE-2023-52879",
@@ -143,7 +143,7 @@
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-24T17:09:56.128Z",
       "sha256Digest": "sha256:7b2fb01a944720da0cd1c8bcaca00fc9e5775f70af297f4b5da9f0961a039b62",
-      "keyId": "ed25519:d8f89c9269ecfd9e",
+      "keyId": "ed25519:697387a02d023e17",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
       "unredactedFullRecord": false,
@@ -176,9 +176,9 @@
       "sampleHostEvidence": [],
       "evidenceSummary": "`linux-image-generic 5.15.0.25.27 → 5.15.0.217.182` (**2** package upgrades across **1** sandboxes)",
       "fbomFile": "CVE-2023-52879.fbom.json",
-      "fbomFileSha256": "f75309ab88d6d6e3ef694782d1761ed9f5b0f4c7fa6d3ab8c60915b16c972139",
+      "fbomFileSha256": "90807125b77fd31f5bddcba62c3a365e08c88044351e956d8d2179bbf596f54a",
       "proofFile": "CVE-2023-52879.proof.txt",
-      "proofFileSha256": "409c9a6f4324f91a8723c8449c970c1026f4907ab1d28635c12aef4f873fcdd0"
+      "proofFileSha256": "719ca9fe24c276f4ee95aa675b536cb186daec077f60e8932319e0f321b7f950"
     },
     {
       "cveId": "CVE-2026-106069",
@@ -189,7 +189,7 @@
       "verificationOrigin": "PUBLISHED_VENDOR_METHODOLOGY",
       "verifiedAt": "2026-12-21T05:22:55.896Z",
       "sha256Digest": "sha256:e71375632bcac0ec3d8abbe37cc4d57d5370a8b4f3766c94e156018c5a109c6c",
-      "keyId": "ed25519:d8f89c9269ecfd9e",
+      "keyId": "ed25519:697387a02d023e17",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
       "unredactedFullRecord": true,
@@ -203,9 +203,9 @@
       "sampleHostEvidence": [],
       "evidenceSummary": "Fail-closed `ABSTAIN-UNSUPPORTED-GENERIC` (`exit 2`, 0 host mutations, not promoted)",
       "fbomFile": "CVE-2026-106069.fbom.json",
-      "fbomFileSha256": "d779f798a5ffb3a5f88c5042dec0cef7f4b00a9c98a909cb87f88a1cc5a98cd1",
+      "fbomFileSha256": "60052cad75219f09bb7275c7cec06977679ca57c2e4c9af8cca611834f331bf5",
       "proofFile": "CVE-2026-106069.proof.txt",
-      "proofFileSha256": "78002fd6ae05a3af8e024453191eb136c3ff42546908a36b6c8d69ecea83d34f"
+      "proofFileSha256": "9cdd11faf765c05452b46d580effdeff24d1a517303eb8c4c91bc20180c00464"
     },
     {
       "cveId": "CVE-2024-6409",
@@ -216,7 +216,7 @@
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-14T00:32:55.163Z",
       "sha256Digest": "sha256:f91fdde8d7abfb22073b168ae451a2e2a4dd41cc065617e91249f08c5d58041e",
-      "keyId": "ed25519:d8f89c9269ecfd9e",
+      "keyId": "ed25519:697387a02d023e17",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
       "unredactedFullRecord": true,
@@ -286,9 +286,9 @@
       ],
       "evidenceSummary": "`libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**9** package upgrades across **3** sandboxes)",
       "fbomFile": "CVE-2024-6409.fbom.json",
-      "fbomFileSha256": "d5396a87eb7f64fe0a4f7b7974f030b23a29377fe2cb95889c28ae68381e5e4b",
+      "fbomFileSha256": "a721b80e2e062877b040e499dccf4e17ede70a970b76eb4cb8d5963ac0162346",
       "proofFile": "CVE-2024-6409.proof.txt",
-      "proofFileSha256": "bceacc15a981b836f4e1c86ec416064eee9c7b5c45a67b18f011d2a9bd9d4b10"
+      "proofFileSha256": "ddf94205770d12de306b4deae2dfe2a0a1d0b8b69d3d9ac0c1c0e3eefea3f856"
     },
     {
       "cveId": "CVE-2024-6387",
@@ -299,7 +299,7 @@
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-14T01:38:20.050Z",
       "sha256Digest": "sha256:faeeab98e3578bb25ce532706ed7b8d15a6633108de024466b08ab58b5a38c9b",
-      "keyId": "ed25519:d8f89c9269ecfd9e",
+      "keyId": "ed25519:697387a02d023e17",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
       "unredactedFullRecord": true,
@@ -369,9 +369,9 @@
       ],
       "evidenceSummary": "`libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**13** package upgrades across **4** sandboxes)",
       "fbomFile": "CVE-2024-6387.fbom.json",
-      "fbomFileSha256": "932cbe64ea58eb63d8c7fe4ba791805ddaf25f96a9cb01c031ce54a47ba7a371",
+      "fbomFileSha256": "6d1f85882bdd34d874963759dc19934b495c7236c3699a76ad02174a92d5caa3",
       "proofFile": "CVE-2024-6387.proof.txt",
-      "proofFileSha256": "b5f0f86849ccdbba077b12ebe8604009ab8a0ab8efd867ef7ea7097e82c4c472"
+      "proofFileSha256": "fc692d80398339f915105773e7ff795ad82381250581189211bfab4d711f9c87"
     },
     {
       "cveId": "CVE-2026-120665",
@@ -382,7 +382,7 @@
       "verificationOrigin": "LAB_AND_VENDOR_VERIFIED",
       "verifiedAt": "2026-12-13T21:42:55.185Z",
       "sha256Digest": "sha256:f6529068d3a573227ca97b1d884b25abcb37ba7038800ebf531fff1f23cfa317",
-      "keyId": "ed25519:d8f89c9269ecfd9e",
+      "keyId": "ed25519:697387a02d023e17",
       "ed25519Signed": true,
       "hasRootKeyDelegation": true,
       "unredactedFullRecord": false,
@@ -452,9 +452,9 @@
       ],
       "evidenceSummary": "`libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**8** package upgrades across **4** sandboxes)",
       "fbomFile": "CVE-2026-120665.fbom.json",
-      "fbomFileSha256": "434d56be8f2a7254bc6962cf5361ddb73e632c7b0f2fe66b2bb09d14a2855a8a",
+      "fbomFileSha256": "a34feef67ade54790f44315cf12d455c8af141ab265874b37d1e4a16e1cab7df",
       "proofFile": "CVE-2026-120665.proof.txt",
-      "proofFileSha256": "c9faffe17b4b578c7e3863f3f0c4a3368f2e3fccfbdf986610a53ad556b34d4f"
+      "proofFileSha256": "0cdef6bfbda0a33059b68e6d7d7d82f714104a4d2efa4960c38c7d05fefb6b34"
     }
   ]
 }
