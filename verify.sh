@@ -343,7 +343,7 @@ run_quick() {
   echo ""
   echo "Next Step — Protect Real Systems:"
   echo "  This demo runner only evaluates a limited random subset / dry-run and does not secure production hosts."
-  echo "  Sign up for a Community account (\$0 forever, unlimited hosts, 500 shared API calls/month), 14-day free trial, or Enterprise (\$100/mo flat across unlimited hosts):"
+  echo "  Create a free Exultia account (\$0 forever, unlimited hosts, unlimited real-time access with 120 req/min fair-use burst limit; supported by donations at https://exultia.tech/donate):"
   echo "    https://exultia.tech/register"
   echo "  Create a Personal Access Token under Account -> API & Tokens and bind your host:"
   echo "    sudo xul status --set operator_token=\"exultia_pat_...\""

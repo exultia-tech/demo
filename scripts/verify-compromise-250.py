@@ -1479,7 +1479,7 @@ def main() -> int:
     if IS_DEMO_MODE and args.no_restore:
         sys.stderr.write(
             "[ERROR] --no-restore is disabled in unauthenticated Demo Mode (demo runs always restore the host).\n"
-            "        To protect real systems, sign up for a Community account ($0 forever, unlimited hosts), 14-day free trial, or Enterprise ($100/mo flat) at\n"
+            "        To protect real systems, create a free Exultia account ($0 forever, unlimited hosts) at\n"
             "        https://exultia.tech/register and onboard your Personal Access Token (EXULTIA_OPERATOR_KEY).\n"
         )
         return 2
@@ -1495,8 +1495,8 @@ def main() -> int:
         if args.seed is not None:
             print("[Demo Mode] Ignoring --seed; unauthenticated demo runs always use cryptographic OS randomness.")
         print(
-            "[Demo Mode] Evaluating a limited random subset only. To secure real systems (Community: $0 forever, unlimited hosts, 500 shared API calls/month\n"
-            "            or Enterprise: $100/mo flat across unlimited hosts), sign up at https://exultia.tech/register and onboard your Personal Access Token."
+            "[Demo Mode] Evaluating a limited random subset only. To secure real systems (100% free forever across unlimited hosts;\n"
+            "            voluntarily supported by donations at https://exultia.tech/donate), sign up at https://exultia.tech/register and onboard your Personal Access Token."
         )
 
     family, codename, feed_os = _detect_host_distro()

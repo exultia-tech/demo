@@ -13,7 +13,7 @@ The prompt instructs the assistant to **verify corporate network/TLS connectivit
 1. **Isolated Runtime:** Local **Docker** or **Podman**, or a disposable Linux VM (`Ubuntu 24.04`, `Debian 12`, `Rocky Linux 9`, or `Alpine Linux 3.21`). *(The standalone Windows Server daemon was retired in `v2.5.21`; Windows advisories remain read-only in Vantage.)*
 2. **Optional Personal Access Token (`exultia_pat_*`):** Create one under **Account → API & Tokens** at [`https://exultia.tech/account?tab=tokens`](https://exultia.tech/account?tab=tokens).
    - Unauthenticated live API checks share a **15 calls/day** per-IP ceiling (which corporate NAT gateways can exhaust quickly).
-   - Registered **Community** accounts ($0 forever) unlock every Exultia product across unlimited hosts (Exultia Daemon, Vantage real-time feeds, PureIDE custom builds, and Exultia Coach simulator + API/LMS) within one shared **500 API calls/month** global rate limit, **Enterprise** ($100/mo monthly or $80/mo billed annually at $960/yr) removes that monthly cap for unlimited (burst-limited) API usage and bulk full-catalog exports (`limit=all`) across unlimited hosts, and every new account starts with a **14-day free trial**.
+   - Registered accounts are **100% free forever ($0)** across unlimited hosts with full access to every Exultia product (Exultia Daemon, Vantage real-time feeds, PureIDE custom builds, and Exultia Coach simulator + API/LMS), protected only by a **120 req/min** fair-use burst limit. Exultia is voluntarily supported by donations at [`https://exultia.tech/donate`](https://exultia.tech/donate).
 3. **Corporate Proxy / TLS Inspection Info (if applicable):** Outbound proxy URL (e.g. `http://proxy.corp.internal:3128`), `no_proxy` bypass list, and the path to your corporate root CA certificate bundle (`.pem`, `.crt`, or OpenSSL hash directory).
 
 ---
@@ -27,7 +27,7 @@ Help me build and validate isolated Linux test images for Exultia (https://exult
 Before running anything destructive, ask me for:
 1. **Runtime:** Local Docker/Podman containers (recommended for fast isolated validation) or a disposable Linux VM (`Ubuntu 24.04`, `Debian 12`, `Rocky Linux 9`, or `Alpine Linux 3.21`).
 2. **Distros to validate:** One or more of `ubuntu:24.04`, `debian:bookworm`, `rockylinux/rockylinux:9.3`, or `alpine:3.21.0`.
-3. **Authentication (`EXULTIA_OPERATOR_KEY`):** Optional Personal Access Token (`exultia_pat_*` from `https://exultia.tech/account?tab=tokens`). Note: unauthenticated live feed requests share a `15 calls/day` per-IP cap (which corporate NAT gateways hit quickly); a Community account gives `500 shared API calls/month` across unlimited hosts, and new accounts start with a 14-day free trial.
+3. **Authentication (`EXULTIA_OPERATOR_KEY`):** Optional Personal Access Token (`exultia_pat_*` from `https://exultia.tech/account?tab=tokens`). Note: unauthenticated live feed requests share a `15 calls/day` per-IP cap (which corporate NAT gateways hit quickly); any free registered account unlocks unlimited real-time access across unlimited hosts (120 req/min fair-use burst limit).
 4. **Corporate Network Settings (if applicable):** Outbound HTTP/HTTPS proxy URL (`--proxy`), bypass list (`--no-proxy`), and path to our corporate TLS-inspection root CA bundle (`--ca-cert`, PEM/DER/cert-dir).
 
 Never print, log, or commit `exultia_pat_*` tokens in plain text or repo files. Pass them via environment variables or `0600` temp/mounted files and delete them during cleanup.
