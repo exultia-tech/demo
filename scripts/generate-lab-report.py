@@ -173,17 +173,6 @@ def _vetted_distro_strip(vetted: Dict[str, Any]) -> str:
     return strip
 
 
-def _windows_lab_strip(windows_vms: Dict[str, Any]) -> str:
-    labels = [
-        ("ws2025", "WS25"),
-        ("ws2022", "WS22"),
-        ("ws2019", "WS19"),
-        ("ws2016", "WS16"),
-    ]
-    strip, _, _, _ = _status_strip(windows_vms, labels)
-    return strip
-
-
 def _os_matrix_cell(item: Dict[str, Any]) -> str:
     linux_labels = [("ubuntu", "Ubu"), ("debian", "Deb"), ("rocky", "Rky"), ("alpine", "Alp")]
     vetted = item.get("vettedDistros") or {}
@@ -339,7 +328,12 @@ def _render_proof_transcript(
     stages = fbom.get("pipelineStages") or {}
     rule_id = str((stages.get("stage2_synthesizeFix") or {}).get("ruleFamilyId") or "")
     redacted_cmds = bool(wrapper.get("redactedRecentCommands"))
-    fleet = fbom.get("labFleetResults") or []
+    fleet = [
+        r
+        for r in (fbom.get("labFleetResults") or [])
+        if not str(r.get("vmName") or "").lower().startswith(("vm-win", "ws20"))
+        and "windows" not in str(r.get("osFamily") or "").lower()
+    ]
 
     passed = [r for r in fleet if str(r.get("status") or "").upper() == "PASSED"]
     failed = [r for r in fleet if str(r.get("status") or "").upper() == "FAILED"]
@@ -359,7 +353,7 @@ def _render_proof_transcript(
         f"Verification Origin   : {fbom.get('verificationOrigin', '')}",
         f"Verification Scope    : {scope.get('mode', 'LIVE_SANDBOX_INDIVIDUAL')} (groupSize={scope.get('signatureGroupSize', 1)})",
         f"Verified At (UTC)     : {prov.get('verifiedAt', '')}",
-        f"Sandbox Verdict       : {len(passed)} PASSED | {len(failed)} FAILED | {len(na)} N/A (of {len(fleet)} sandboxes)",
+        f"Sandbox Verdict       : {len(passed)} PASSED | {len(failed)} FAILED | {len(na)} N/A (of {len(fleet)} Linux sandboxes)",
         f"Payload SHA-256       : {prov.get('sha256Digest', '')}",
         f"Signing Key ID        : {prov.get('keyId', '')}",
         f"Ed25519 Signature     : {(sig_str[:48] + '...') if sig_str else 'UNSIGNED'}",
