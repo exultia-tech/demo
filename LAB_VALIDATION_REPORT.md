@@ -1,11 +1,11 @@
-<!-- exultia-lab-fingerprint: d08257dd4e759ca098d45996a7208e391a10944583a55c49c6836bb03f4d1fa6 -->
+<!-- exultia-lab-fingerprint: ad0d67d0759a25ab610a2c9c1bcb2a0b57708383ac68c7043c64d04ed0b4c706 -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record, SHA-256 digest, and Ed25519 signature.
 
-- **Report Generated (UTC):** `2026-12-29 00:45Z`  
+- **Report Generated (UTC):** `2026-12-29 06:15Z`  
 - **Latest Lab Verification (UTC):** `2026-12-24 17:09Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Tangible Signed Proof Bundles:** [`lab-reports/evidence/`](lab-reports/evidence/README.md) (`7` signed FBOM-1.0 JSON + Before/After diff transcripts · [`SHA256SUMS.txt`](lab-reports/evidence/SHA256SUMS.txt))  
@@ -18,7 +18,7 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **42,177** total (`+1,734` last 7d / `+16,822` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (25,608 OS-scoped FBOMs; 16,569 non-OS / informational advisories excluded). |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **42,212** total (`+1,766` last 7d / `+16,857` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (25,608 OS-scoped FBOMs; 16,604 non-OS / informational advisories excluded). |
 | **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,899** verified across **1,701** distinct live-tested executable command signatures (684 rule families) (`+0` 24h / `+1,240` 7d / `+18,899` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
 | **Verification Scope Breakdown (`individual` / `signature-cloned` / `WUA syntax+COM`)** | **927** individually executed · **17,972** rule-family signature-attributed · **4,134** Windows WUA syntax/COM checked | Explicitly separates direct single-CVE sandbox runs from `LIVE_SANDBOX_RULE_FAMILY_SIGNATURE` cloned proofs and `WUA_SYNTAX_AND_COM_VERIFIED` Windows KB syntax/COM searches (no forced reboot). |
 | **Fail-Closed Queue / Honest Abstentions** | **6,709** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
@@ -267,19 +267,19 @@ A core difference between deterministic remediation and hype is knowing when **n
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2026-12-29` | 106 | **0** | 0 | `·` |
-| `2026-12-28` | 100 | **0** | 0 | `·` |
+| `2026-12-29` | 126 | **0** | 0 | `·` |
+| `2026-12-28` | 101 | **0** | 0 | `·` |
 | `2026-12-27` | 6 | **0** | 0 | `·` |
 | `2026-12-26` | 119 | **0** | 0 | `·` |
 | `2026-12-25` | 6 | **0** | 0 | `·` |
 | `2026-12-24` | 25 | **13** | 0 | `█████` |
 | `2026-12-23` | 1,118 | **1,138** | 16 | `██████████████` |
-| `2026-12-22` | 254 | **89** | 36 | `█████████` |
+| `2026-12-22` | 265 | **89** | 36 | `█████████` |
 | `2026-12-21` | 253 | **17** | 16 | `██████` |
 | `2026-12-20` | 204 | **17** | 57 | `██████` |
 | `2026-12-19` | 18 | **35** | 11 | `███████` |
-| `2026-12-18` | 586 | **74** | 15 | `█████████` |
-| `2026-12-17` | 459 | **2,754** | 1,386 | `████████████████` |
+| `2026-12-18` | 585 | **74** | 15 | `█████████` |
+| `2026-12-17` | 461 | **2,754** | 1,386 | `████████████████` |
 | `2026-12-16` | 587 | **542** | 713 | `█████████████` |
 
 ### Top Implemented Remediation Rule Families (Last 30 Days)
