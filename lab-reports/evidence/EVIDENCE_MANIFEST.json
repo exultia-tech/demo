@@ -1,6 +1,6 @@
 {
   "schemaVersion": "EXULTIA-LAB-EVIDENCE-MANIFEST-1.0",
-  "generatedAt": "2026-12-30T06:15:49.165Z",
+  "generatedAt": "2026-12-30T19:21:08.145Z",
   "rootEd25519PublicKeyHex": "697387a02d023e171b2fc82d4d8b2cc2264816278caec71b191edad5fa570853",
   "verifierScript": "scripts/verify-lab-evidence.py",
   "artifactCount": 6,
