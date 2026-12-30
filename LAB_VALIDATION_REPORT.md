@@ -1,14 +1,14 @@
-<!-- exultia-lab-fingerprint: b8ca5ed2b758d3af4f2d6673130a7aeda7757dfc155178972e31465c6aac130f -->
+<!-- exultia-lab-fingerprint: 1c24c51e7d7534033c206089cf731bc1045901f8ffe0f09fe1dac0be030c7fc9 -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record, SHA-256 digest, and Ed25519 signature.
 
-- **Report Generated (UTC):** `2026-12-29 19:35Z`  
-- **Latest Lab Verification (UTC):** `2026-12-24 17:09Z`  
+- **Report Generated (UTC):** `2026-12-30 06:15Z`  
+- **Latest Lab Verification (UTC):** `2026-12-30 04:30Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
-- **Tangible Signed Proof Bundles:** [`lab-reports/evidence/`](lab-reports/evidence/README.md) (`7` signed FBOM-1.0 JSON + Before/After diff transcripts · [`SHA256SUMS.txt`](lab-reports/evidence/SHA256SUMS.txt))  
+- **Tangible Signed Proof Bundles:** [`lab-reports/evidence/`](lab-reports/evidence/README.md) (`6` signed FBOM-1.0 JSON + Before/After diff transcripts · [`SHA256SUMS.txt`](lab-reports/evidence/SHA256SUMS.txt))  
 - **Public CVE Proof Catalog:** [`https://exultia.tech/cve`](https://exultia.tech/cve) · **Wiki:** [`https://exultia.tech/wiki`](https://exultia.tech/wiki)  
 - **Live Public API Source:** [`https://exultia.tech/api/validation/lab-report`](https://exultia.tech/api/validation/lab-report)
 
@@ -18,26 +18,25 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **42,465** total (`+2,018` last 7d / `+17,110` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (25,608 OS-scoped FBOMs; 16,857 non-OS / informational advisories excluded). |
-| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,899** verified across **1,701** distinct live-tested executable command signatures (684 rule families) (`+0` 24h / `+1,152` 7d / `+18,899` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **42,740** total (`+1,902` last 7d / `+17,380` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (25,608 OS-scoped FBOMs; 17,132 non-OS / informational advisories excluded). |
+| **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,899** verified across **1,701** distinct live-tested executable command signatures (684 rule families) (`+1` 24h / `+1,138` 7d / `+18,899` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
 | **Verification Scope Breakdown (`individual` / `signature-cloned` / `WUA syntax+COM`)** | **927** individually executed · **17,972** rule-family signature-attributed · **4,134** Windows WUA syntax/COM checked | Explicitly separates direct single-CVE sandbox runs from `LIVE_SANDBOX_RULE_FAMILY_SIGNATURE` cloned proofs and `WUA_SYNTAX_AND_COM_VERIFIED` Windows KB syntax/COM searches (no forced reboot). |
 | **Fail-Closed Queue / Honest Abstentions** | **6,709** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
 | **Continuous Linux Lab Fleet** | **24 registered Linux sandboxes** (including **5** pinned/full-kernel Linux vulnerable baselines) | Covers Ubuntu, Debian, Rocky/AlmaLinux, openSUSE, Arch, and Alpine (incl. full-kernel Ubuntu 22.04.0 GA KVM VM) — reverted deterministically between runs. Windows Server daemon retired in `v2.5.21` (read-only advisories remain in Vantage). |
 | **Adversarial Semantic Validation Corpus** | **115/115 PASS** (`100%` precision, `0%` false remediations, `100%` abstention accuracy) | Verified against adversarial false-positive, wrong-package substitution, and cross-OS edge cases. |
-| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #78](https://github.com/exultia-tech/demo/actions/runs/52332971785) (`2026-12-28 16:06Z`) | Runs on **GitHub-hosted `ubuntu-24.04` runners**: end-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation across Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
+| **Independent 9-Gate Black-Box CI (4 Vetted Distros)** | ✅ **SUCCESS** — [Run #79](https://github.com/exultia-tech/demo/actions/runs/52673658855) (`2026-12-30 03:46Z`) | Runs on **GitHub-hosted `ubuntu-24.04` runners**: end-to-end cryptographic provenance, install, live apply/rollback, native upgrade, drift repair & attestation across Ubuntu 24.04, Debian 12, Rocky 9 & Alpine 3.21. |
 
 ## 2. Tangible Lab Fix Artifacts (Before → After Proof Bundles)
 
-Rather than publishing summary counts alone, every report refresh commits **7 self-contained, Root-delegated Ed25519-signed lab proof bundles** directly under [`lab-reports/evidence/`](lab-reports/evidence/README.md) (and uploads them as an immutable GitHub Actions artifact `exultia-lab-evidence`). This snapshot captures **17 live host Before → After command & config snapshots**, **45 observed `BEFORE → AFTER` OS package upgrades**, **31 verified 5-step reversible runtime guard transitions**, and **3 full unredacted canonical SHA-256 + Ed25519 proofs** — independently verifiable offline via `python3 scripts/verify-lab-evidence.py --strict`:
+Rather than publishing summary counts alone, every report refresh commits **6 self-contained, Root-delegated Ed25519-signed lab proof bundles** directly under [`lab-reports/evidence/`](lab-reports/evidence/README.md) (and uploads them as an immutable GitHub Actions artifact `exultia-lab-evidence`). This snapshot captures **17 live host Before → After command & config snapshots**, **45 observed `BEFORE → AFTER` OS package upgrades**, **7 verified 5-step reversible runtime guard transitions**, and **3 full unredacted canonical SHA-256 + Ed25519 proofs** — independently verifiable offline via `python3 scripts/verify-lab-evidence.py --strict`:
 
 | CVE / Advisory | Proof Type | Concrete Observed Lab Result (`BEFORE → AFTER`) | Committed Artifacts | Cryptographic Proof |
 | :--- | :--- | :--- | :--- | :--- |
-| [`CVE-2026-88821`](https://exultia.tech/cve/cve-2026-88821) | `runtime-guard` | **24** sandboxes verified `GATE:1:0:0:0:1` (`Exposed → Mitigated → Rolled Back → Restored`) | [Diff Proof](lab-reports/evidence/CVE-2026-88821.proof.txt) · [Signed FBOM](lab-reports/evidence/CVE-2026-88821.fbom.json) | ✅ Ed25519 Signed |
+| [`CVE-2024-6387`](https://exultia.tech/cve/cve-2024-6387) | `runtime-guard` | `libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**13** package upgrades across **4** sandboxes) | [Diff Proof](lab-reports/evidence/CVE-2024-6387.proof.txt) · [Signed FBOM](lab-reports/evidence/CVE-2024-6387.fbom.json) | ✅ Ed25519 + Full SHA-256 |
 | [`CVE-2026-148716`](https://exultia.tech/cve/cve-2026-148716) | `package-upgrade` | `libc-bin 2.39-0ubuntu8.13 → 2.39-0ubuntu8.14` (**13** package upgrades across **7** sandboxes) | [Diff Proof](lab-reports/evidence/CVE-2026-148716.proof.txt) · [Signed FBOM](lab-reports/evidence/CVE-2026-148716.fbom.json) | ✅ Ed25519 Signed |
 | [`CVE-2023-52879`](https://exultia.tech/cve/cve-2023-52879) | `kernel-remediation` | `linux-image-generic 5.15.0.25.27 → 5.15.0.217.182` (**2** package upgrades across **1** sandboxes) | [Diff Proof](lab-reports/evidence/CVE-2023-52879.proof.txt) · [Signed FBOM](lab-reports/evidence/CVE-2023-52879.fbom.json) | ✅ Ed25519 Signed |
 | [`CVE-2026-106069`](https://exultia.tech/cve/cve-2026-106069) | `fail-closed-abstention` | Fail-closed `ABSTAIN-UNSUPPORTED-GENERIC` (`exit 2`, 0 host mutations, not promoted) | [Diff Proof](lab-reports/evidence/CVE-2026-106069.proof.txt) · [Signed FBOM](lab-reports/evidence/CVE-2026-106069.fbom.json) | ✅ Ed25519 + Full SHA-256 |
 | [`CVE-2024-6409`](https://exultia.tech/cve/cve-2024-6409) | `package-upgrade` | `libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**9** package upgrades across **3** sandboxes) | [Diff Proof](lab-reports/evidence/CVE-2024-6409.proof.txt) · [Signed FBOM](lab-reports/evidence/CVE-2024-6409.fbom.json) | ✅ Ed25519 + Full SHA-256 |
-| [`CVE-2024-6387`](https://exultia.tech/cve/cve-2024-6387) | `runtime-guard` | `libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**13** package upgrades across **4** sandboxes) | [Diff Proof](lab-reports/evidence/CVE-2024-6387.proof.txt) · [Signed FBOM](lab-reports/evidence/CVE-2024-6387.fbom.json) | ✅ Ed25519 + Full SHA-256 |
 | [`CVE-2026-120665`](https://exultia.tech/cve/cve-2026-120665) | `package-upgrade` | `libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**8** package upgrades across **4** sandboxes) | [Diff Proof](lab-reports/evidence/CVE-2026-120665.proof.txt) · [Signed FBOM](lab-reports/evidence/CVE-2026-120665.fbom.json) | ✅ Ed25519 Signed |
 
 ### Live Host Command & Config Snippets (Before → After → Rollback)
@@ -45,28 +44,24 @@ Rather than publishing summary counts alone, every report refresh commits **7 se
 Actual command output and configuration snippets captured directly on Exultia's Linux lab hosts (cryptographically bound inside each signed `.fbom.json` above):
 
 <details open>
-<summary><strong><code>CVE-2026-88821</code> — 5-Step Reversible Runtime Guard (Exposed -> Mitigated -> Rolled Back)</strong> (<code>vm-ubuntu</code> · <a href="lab-reports/evidence/CVE-2026-88821.proof.txt">full multi-OS proof</a>)</summary>
+<summary><strong><code>CVE-2024-6387</code> — 5-Step Reversible Runtime Guard (Exposed -> Mitigated -> Rolled Back)</strong> (<code>vm-rocky</code> · <a href="lab-reports/evidence/CVE-2024-6387.proof.txt">full multi-OS proof</a>)</summary>
 
-- **Host Config / Target:** `nftables:inet:exultia_memcached`
-- **Host Inspection Command:** `nft -nn list table inet exultia_memcached`
+- **Host Config / Target:** `/etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf`
+- **Host Inspection Command:** `sshd -T | grep -iE '^(logingracetime|maxauthtries|permitrootlogin|kbdinteractiveauthentication)'; ls -la /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf; cat /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf`
 
 ```diff
-# --- BEFORE (vm-ubuntu) ---
-- Error: No such file or directory
-- list table inet exultia_memcached
--                 ^^^^^^^^^^^^^^^^^
-# +++ AFTER APPLY (vm-ubuntu) +++
-+ table inet exultia_memcached {
-+ 	chain input {
-+ 		type filter hook input priority 0; policy accept;
-+ 		iifname != "lo" tcp dport 11211 drop
-+ 		iifname != "lo" udp dport 11211 drop
-+ 	}
-+ }
+# --- BEFORE (vm-rocky) ---
+- --- FILE: /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf (absent) ---
+# +++ AFTER APPLY (vm-rocky) +++
++ --- FILE: /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf ---
++ # Exultia OpenSSH Guard (CVE-2024-6387)
++ LoginGraceTime 0
++ MaxAuthTries 3
++ PermitEmptyPasswords no
++ X11Forwarding no
++ AllowAgentForwarding no
 # --- AFTER ROLLBACK (RESTORED) ---
-  Error: No such file or directory
-  list table inet exultia_memcached
-                  ^^^^^^^^^^^^^^^^^
+  --- FILE: /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf (absent) ---
 ```
 
 </details>
@@ -107,35 +102,6 @@ Actual command output and configuration snippets captured directly on Exultia's 
 + openssh-server	1:9.2p1-2+deb12u10
 + openssl	3.0.22-1~deb12u2
 + OpenSSH_9.2, OpenSSL 3.0.22 25 Aug 2026
-```
-
-</details>
-
-<details>
-<summary><strong><code>CVE-2024-6387</code> — Linux OpenSSH regreSSHion Reversible Guard</strong> (<code>vm-debian-12-pinned</code> · <a href="lab-reports/evidence/CVE-2024-6387.proof.txt">full multi-OS proof</a>)</summary>
-
-- **Host Config / Target:** `/etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf`
-- **Host Inspection Command:** `sshd -T | grep -iE '^(logingracetime|maxauthtries)'; cat /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf`
-
-```diff
-# --- BEFORE (vm-debian-12-pinned) ---
-- logingracetime 120
-- maxauthtries 6
-- # /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf: (not present)
-# +++ AFTER APPLY (vm-debian-12-pinned) +++
-+ logingracetime 0
-+ maxauthtries 4
-+ # /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf
-+ # Exultia OpenSSH Guard (CVE-2024-6387)
-+ LoginGraceTime 0
-+ MaxAuthTries 4
-+ PermitEmptyPasswords no
-+ X11Forwarding no
-+ AllowAgentForwarding no
-# --- AFTER ROLLBACK (RESTORED) ---
-  logingracetime 120
-  maxauthtries 6
-  # /etc/ssh/sshd_config.d/00-exultia-cve-2024-6387.conf: (not present)
 ```
 
 </details>
@@ -186,6 +152,7 @@ _Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (
 
 | Verified (UTC) | CVE / Advisory (Proof & FBOM) | Severity | Issue & Implemented Rule | Vetted Linux | Full Fleet | Gate Proof |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-30 04:30Z` | [`CVE-2024-6387`](https://exultia.tech/cve/cve-2024-6387) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2024-07-00000015)) | 🟠 `HIGH` (8.1) | OpenSSH Server RegreSSHion Pre-Authentication Remote Code Execution<br>`EXPR-OPENSSH-SSHD-DROPIN` | `Ubu:N/A Deb:N/A Rky:✅ Alp:N/A` | **7/7** PASS (17 N/A) | `GATE:1:0:0:0:1` (3094ms) |
 | `2026-12-24 17:09Z` | [`CVE-2023-52879`](https://exultia.tech/cve/cve-2023-52879) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000496)) | 🟠 `HIGH` (8.2) | USN-9905-1: Linux kernel (Xilinx) vulnerabilities<br>`EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **1/1** PASS (23 N/A) | `GATE:0:0:0:2:0` (75399ms) |
 | `2026-12-24 17:09Z` | [`CVE-2023-53305`](https://exultia.tech/cve/cve-2023-53305) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000497)) | 🟠 `HIGH` (8.2) | USN-9918-1: Linux kernel (AWS FIPS) vulnerabilities<br>`EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **1/1** PASS (23 N/A) | `GATE:0:0:0:2:0` (75399ms) |
 | `2026-12-24 13:19Z` | [`CVE-2026-159220`](https://exultia.tech/cve/cve-2026-159220) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91159220)) | 🟡 `MEDIUM` (6.1) | ntfs-3g (ntfs-3g) Debian security update<br>`EXPR-NTFS-3G-PACKAGE-UPGRADE` | `Ubu:N/A Deb:N/A Rky:N/A Alp:N/A` | **1/1** PASS (23 N/A) | `GATE:0:0:0:2:0` (15455ms) |
@@ -205,13 +172,13 @@ _Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (
 | `2026-12-21 04:10Z` | [`CVE-2026-156312`](https://exultia.tech/cve/cve-2026-156312) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91156312)) | 🟠 `HIGH` (7.8) | proftpd-core (proftpd-dfsg) unfixed zero-day / open Debian vulnerability<br>`EXPR-FTPD-ZERO-DAY-ISOLATION` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **24/24** PASS | `GATE:1:0:0:0:1` (1182ms) |
 | `2026-12-20 09:10Z` | [`CVE-2026-155025`](https://exultia.tech/cve/cve-2026-155025) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91155025)) | 🟠 `HIGH` (7.8) | sudo (sudo) unfixed zero-day / open Debian vulnerability<br>`EXPR-SUDO-ZERO-DAY-HARDENING` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **24/24** PASS | `GATE:1:0:0:0:1` (406ms) |
 | `2026-12-20 05:21Z` | [`CVE-2026-111483`](https://exultia.tech/cve/cve-2026-111483) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00001175)) | 🟠 `HIGH` (8.2) | CVE-2026-111483 - GnuTLS accepts non-successful OCSP staples<br>`EXPR-CURL-PROTOCOL-GUARD` | `Ubu:✅ Deb:✅ Rky:N/A Alp:✅` | **21/21** PASS (3 N/A) | `GATE:0:0:0:0:0` (12857ms) |
-| `2026-12-19 14:15Z` | [`CVE-2026-155918`](https://exultia.tech/cve/cve-2026-155918) ([FBOM](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91155918)) | 🟠 `HIGH` (7.8) | sudo (sudo) unfixed zero-day / open Debian vulnerability<br>`EXPR-SUDO-ZERO-DAY-HARDENING` | `Ubu:✅ Deb:✅ Rky:✅ Alp:✅` | **24/24** PASS | `GATE:1:0:0:0:1` (342ms) |
 
 <details>
 <summary><strong>Expand Raw Chronological Latest 25 Lab Verifications (with FBOM SHA-256 Digests)</strong></summary>
 
 | Verified (UTC) | Advisory | Rule Family | Tech | Passed / Applicable | FBOM SHA-256 Digest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-30 04:30Z` | [`CVE-2024-6387`](https://exultia.tech/api/fbom?id=FBOM-UVI-2024-07-00000015) | `EXPR-OPENSSH-SSHD-DROPIN` | `openssh` | `7/7` | `sha256:8e46034d3dccbf31…` |
 | `2026-12-24 17:09Z` | [`CVE-2023-52879`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000496) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:7b2fb01a944720da…` |
 | `2026-12-24 17:09Z` | [`CVE-2023-53305`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000497) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:9f6d97af6563c5a1…` |
 | `2026-12-24 13:19Z` | [`CVE-2026-159220`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-01-91159220) | `EXPR-NTFS-3G-PACKAGE-UPGRADE` | `linux` | `1/1` | `sha256:80405edcc5ca71da…` |
@@ -236,7 +203,6 @@ _Vetted Linux: `Ubu` (Ubuntu 24.04), `Deb` (Debian 12), `Rky` (Rocky 9), `Alp` (
 | `2026-12-23 23:57Z` | [`CVE-2026-53347`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94012634) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:9173633a217a72f5…` |
 | `2026-12-23 23:11Z` | [`CVE-2026-53132`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00003063) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:d1a17f1c88e5f0e9…` |
 | `2026-12-23 23:11Z` | [`CVE-2026-53133`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00003064) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:6d924d784505a142…` |
-| `2026-12-23 23:11Z` | [`CVE-2026-53135`](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00003066) | `EXPR-KERNEL-VENDOR-PACKAGE-UPGRADE` | `kernel` | `1/1` | `sha256:34dc230517f96821…` |
 
 </details>
 
@@ -267,20 +233,20 @@ A core difference between deterministic remediation and hype is knowing when **n
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2026-12-29` | 174 | **0** | 0 | `·` |
-| `2026-12-28` | 102 | **0** | 0 | `·` |
+| `2026-12-30` | 173 | **1** | 0 | `█` |
+| `2026-12-29` | 90 | **0** | 0 | `·` |
+| `2026-12-28` | 103 | **0** | 0 | `·` |
 | `2026-12-27` | 5 | **0** | 0 | `·` |
 | `2026-12-26` | 119 | **0** | 0 | `·` |
-| `2026-12-25` | 7 | **0** | 0 | `·` |
+| `2026-12-25` | 8 | **0** | 0 | `·` |
 | `2026-12-24` | 25 | **13** | 0 | `█████` |
-| `2026-12-23` | 1,197 | **1,138** | 16 | `██████████████` |
+| `2026-12-23` | 1,379 | **1,138** | 16 | `██████████████` |
 | `2026-12-22` | 389 | **89** | 36 | `█████████` |
 | `2026-12-21` | 253 | **17** | 16 | `██████` |
 | `2026-12-20` | 204 | **17** | 57 | `██████` |
 | `2026-12-19` | 18 | **35** | 11 | `███████` |
-| `2026-12-18` | 585 | **74** | 15 | `█████████` |
-| `2026-12-17` | 461 | **2,754** | 1,386 | `████████████████` |
-| `2026-12-16` | 587 | **542** | 713 | `█████████████` |
+| `2026-12-18` | 586 | **74** | 15 | `█████████` |
+| `2026-12-17` | 460 | **2,754** | 1,386 | `████████████████` |
 
 ### Top Implemented Remediation Rule Families (Last 30 Days)
 
@@ -342,25 +308,22 @@ Pending Vantage FBOMs are tested across 24 isolated Linux distribution sandboxes
 Real, redacted execution logs captured directly from Exultia's continuous multi-OS lab. Internal network addresses and host paths are stripped automatically before publication.
 
 <details open>
-<summary><strong>5-Step Reversible Runtime Guard (Exposed -> Mitigated -> Rolled Back)</strong> — <code>CVE-2026-88821</code> (<code>EXPR-MEMCACHED-ZERO-DAY-ISOLATION</code>, verified <code>2026-12-23 11:56Z</code>)</summary>
+<summary><strong>5-Step Reversible Runtime Guard (Exposed -> Mitigated -> Rolled Back)</strong> — <code>CVE-2024-6387</code> (<code>EXPR-OPENSSH-SSHD-DROPIN</code>, verified <code>2026-12-30 04:30Z</code>)</summary>
 
-- **Advisory:** `CVE-2026-88821` — CVE-2026-88821: In Eclipse Grizzly Memcached versions Vulnerability (`CRITICAL`)
-- **Live Proof JSON:** [FBOM-UVI-2026-12-94012152](https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-94012152) | **SHA-256:** `sha256:409feffe05065ff84f4bea750…` | **Interactive Proof Matrix:** [`exultia.tech/cve/cve-2026-88821`](https://exultia.tech/cve/cve-2026-88821)
-- **Sandbox Verdict:** `24 PASSED` · `0 FAILED` · `0 N/A`
+- **Advisory:** `CVE-2024-6387` — OpenSSH Server RegreSSHion Pre-Authentication Remote Code Execution (`HIGH`)
+- **Live Proof JSON:** [FBOM-UVI-2024-07-00000015](https://exultia.tech/api/fbom?id=FBOM-UVI-2024-07-00000015) | **SHA-256:** `sha256:8e46034d3dccbf3174a80e70b…` | **Interactive Proof Matrix:** [`exultia.tech/cve/cve-2024-6387`](https://exultia.tech/cve/cve-2024-6387)
+- **Sandbox Verdict:** `7 PASSED` · `0 FAILED` · `17 N/A`
 
 ```text
-[PASSED] vm-hyperv-ubuntu-2204-ga  | GATE:1:0:0:0:1     |   1347ms | [vm-hyperv-ubuntu-2204-ga] (Ubuntu 22.04.0 GA (Hyper-V Full Kernel 5.15.0-25 Vulnerable Baseline)) 5-step gate GATE:1:0:0:0:1 passed in 1347ms
-[PASSED] vm-debian-12-pinned       | GATE:1:0:0:0:1     |    715ms | [vm-debian-12-pinned] (Debian 12.0 Bookworm (Pinned 2023-06-12 Vulnerable Baseline)) 5-step gate GATE:1:0:0:0:1 passed in 715ms
-[PASSED] vm-ubuntu-2204-pinned     | GATE:1:0:0:0:1     |    609ms | [vm-ubuntu-2204-pinned] (Ubuntu 22.04.1 LTS Jammy (Pinned GA Vulnerable Baseline)) 5-step gate GATE:1:0:0:0:1 passed in 609ms
-[PASSED] vm-almalinux-90-pinned    | GATE:1:0:0:0:1     |    726ms | [vm-almalinux-90-pinned] (AlmaLinux 9.0 EL9 (Pinned GA Vulnerable Baseline)) 5-step gate GATE:1:0:0:0:1 passed in 726ms
-[PASSED] vm-alpine-321-pinned      | GATE:1:0:0:0:1     |    600ms | [vm-alpine-321-pinned] (Alpine Linux 3.21.0 (Pinned Vulnerable Baseline)) 5-step gate GATE:1:0:0:0:1 passed in 600ms
-[PASSED] vm-ubuntu                 | GATE:1:0:0:0:1     |    750ms | [vm-ubuntu] (Ubuntu 24.04.5 LTS (Noble Numbat)) 5-step gate GATE:1:0:0:0:1 passed in 750ms
-[PASSED] vm-debian                 | GATE:1:0:0:0:1     |    796ms | [vm-debian] (Debian GNU/Linux 12 (Bookworm)) 5-step gate GATE:1:0:0:0:1 passed in 796ms
-[PASSED] vm-rocky                  | GATE:1:0:0:0:1     |    867ms | [vm-rocky] (Rocky Linux 9.4 / RHEL 9 (Blue Onyx)) 5-step gate GATE:1:0:0:0:1 passed in 867ms
-[PASSED] vm-alpine                 | GATE:1:0:0:0:1     |    661ms | [vm-alpine] (Alpine Linux v3.20) 5-step gate GATE:1:0:0:0:1 passed in 661ms
-[PASSED] vm-suse                   | GATE:1:0:0:0:1     |    877ms | [vm-suse] (SUSE Linux Enterprise / openSUSE Leap 15.6) 5-step gate GATE:1:0:0:0:1 passed in 877ms
-[PASSED] vm-arch                   | GATE:1:0:0:0:1     |    784ms | [vm-arch] (Arch Linux Rolling) 5-step gate GATE:1:0:0:0:1 passed in 784ms
-[PASSED] vm-ubuntu-2204            | GATE:1:0:0:0:1     |    675ms | [vm-ubuntu-2204] (Ubuntu 22.04 LTS (Jammy Jellyfish)) 5-step gate GATE:1:0:0:0:1 passed in 675ms
+[PASSED] vm-hyperv-ubuntu-2204-ga  | GATE:1:0:0:0:1     |  39141ms | [vm-hyperv-ubuntu-2204-ga] (Ubuntu 22.04.0 GA (Hyper-V Full Kernel 5.15.0-25 Vulnerable Baseline)) UPGRADED: openssh-client 1:8.9p1-3 -> 1:8.9p1-3ubuntu0.18, openssh-server 1:8.9p1-3 -> 1:8.9p1-3ubuntu0.18, openssh-sftp-server 1:8.9p1-3 -> 1:8.9p1-3ubuntu0....
+[PASSED] vm-debian-12-pinned       | GATE:1:0:0:0:1     |  15043ms | [vm-debian-12-pinned] (Debian 12.0 Bookworm (Pinned 2023-06-12 Vulnerable Baseline)) UPGRADED: libssl3 3.0.9-1 -> 3.0.22-1~deb12u2, openssh-client 1:9.2p1-2 -> 1:9.2p1-2+deb12u10, openssh-server 1:9.2p1-2 -> 1:9.2p1-2+deb12u10, openssh-sftp-server 1:9.2p1-2...
+[PASSED] vm-ubuntu-2204-pinned     | GATE:1:0:0:0:1     |  18578ms | [vm-ubuntu-2204-pinned] (Ubuntu 22.04.1 LTS Jammy (Pinned GA Vulnerable Baseline)) UPGRADED: openssh-client 1:8.9p1-3 -> 1:8.9p1-3ubuntu0.18, openssh-server 1:8.9p1-3 -> 1:8.9p1-3ubuntu0.18, openssh-sftp-server 1:8.9p1-3 -> 1:8.9p1-3ubuntu0.18 | 5-step gate...
+[PASSED] vm-almalinux-90-pinned    | GATE:1:0:0:0:1     |  21482ms | [vm-almalinux-90-pinned] (AlmaLinux 9.0 EL9 (Pinned GA Vulnerable Baseline)) UPGRADED: openssh 8.7p1-10.el9_0 -> 9.9p1-17.el9_9.alma.1, openssh-clients 8.7p1-10.el9_0 -> 9.9p1-17.el9_9.alma.1, openssh-server 8.7p1-10.el9_0 -> 9.9p1-17.el9_9.alma.1 | 5-step...
+[PASSED] vm-rocky                  | GATE:1:0:0:0:1     |   3094ms | [vm-rocky] (Rocky Linux 9.4 / RHEL 9 (Blue Onyx)) 5-step gate GATE:1:0:0:0:1 passed in 3094ms
+[PASSED] vm-rocky-8                | GATE:1:0:0:0:1     |  51938ms | [vm-rocky-8] (Rocky Linux 8 / RHEL 8 (Green Obsidian)) 5-step gate GATE:1:0:0:0:1 passed in 51938ms
+[PASSED] vm-suse-153               | GATE:1:0:0:0:1     |  13033ms | [vm-suse-153] (openSUSE Leap 15.3) 5-step gate GATE:1:0:0:0:1 passed in 13033ms
+[N/A   ] vm-alpine-321-pinned      | N/A:PKG_ABSENT     |   1331ms | [vm-alpine-321-pinned] (Alpine Linux 3.21.0 (Pinned Vulnerable Baseline)) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
+[N/A   ] vm-ubuntu                 | N/A:PKG_ABSENT     |    305ms | [vm-ubuntu] (Ubuntu 24.04.5 LTS (Noble Numbat)) N/A — NOT_APPLICABLE: target package not installed (syntax verified via sh -n; target package absent in sandbox)
 ```
 
 </details>
@@ -439,7 +402,7 @@ Don't take a committed Markdown file at face value — every number above can be
 curl -fsSL https://exultia.tech/api/validation/lab-report | jq '.summary'
 
 # 2. Inspect any individual Fix Bill of Materials (FBOM-1.0) proof record
-curl -fsSL 'https://exultia.tech/api/fbom?id=FBOM-UVI-2026-12-00000496' | jq '.fbom | {fbomId, cveOrBundleId, verificationOrigin, provenance}'
+curl -fsSL 'https://exultia.tech/api/fbom?id=FBOM-UVI-2024-07-00000015' | jq '.fbom | {fbomId, cveOrBundleId, verificationOrigin, provenance}'
 
 # 3. Verify live Ed25519 signatures, 1-byte tamper rejection, and fail-closed abstentions (no root, no Exultia code)
 curl -fsSLO https://raw.githubusercontent.com/exultia-tech/demo/main/scripts/verify-provenance.py

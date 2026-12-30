@@ -17,10 +17,9 @@ python3 scripts/verify-lab-evidence.py --strict
 
 | CVE / Advisory | Category | Observed Tangible Lab Proof | Artifacts | Crypto Proof |
 | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-88821` | `runtime-guard` | **24** sandboxes verified `GATE:1:0:0:0:1` (`Exposed → Mitigated → Rolled Back → Restored`) | [Diff Proof](CVE-2026-88821.proof.txt) · [Signed FBOM](CVE-2026-88821.fbom.json) | ✅ Ed25519 Signed |
+| `CVE-2024-6387` | `runtime-guard` | `libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**13** package upgrades across **4** sandboxes) | [Diff Proof](CVE-2024-6387.proof.txt) · [Signed FBOM](CVE-2024-6387.fbom.json) | ✅ Ed25519 + Full SHA-256 |
 | `CVE-2026-148716` | `package-upgrade` | `libc-bin 2.39-0ubuntu8.13 → 2.39-0ubuntu8.14` (**13** package upgrades across **7** sandboxes) | [Diff Proof](CVE-2026-148716.proof.txt) · [Signed FBOM](CVE-2026-148716.fbom.json) | ✅ Ed25519 Signed |
 | `CVE-2023-52879` | `kernel-remediation` | `linux-image-generic 5.15.0.25.27 → 5.15.0.217.182` (**2** package upgrades across **1** sandboxes) | [Diff Proof](CVE-2023-52879.proof.txt) · [Signed FBOM](CVE-2023-52879.fbom.json) | ✅ Ed25519 Signed |
 | `CVE-2026-106069` | `fail-closed-abstention` | Fail-closed `ABSTAIN-UNSUPPORTED-GENERIC` (`exit 2`, 0 host mutations, not promoted) | [Diff Proof](CVE-2026-106069.proof.txt) · [Signed FBOM](CVE-2026-106069.fbom.json) | ✅ Ed25519 + Full SHA-256 |
 | `CVE-2024-6409` | `package-upgrade` | `libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**9** package upgrades across **3** sandboxes) | [Diff Proof](CVE-2024-6409.proof.txt) · [Signed FBOM](CVE-2024-6409.fbom.json) | ✅ Ed25519 + Full SHA-256 |
-| `CVE-2024-6387` | `runtime-guard` | `libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**13** package upgrades across **4** sandboxes) | [Diff Proof](CVE-2024-6387.proof.txt) · [Signed FBOM](CVE-2024-6387.fbom.json) | ✅ Ed25519 + Full SHA-256 |
 | `CVE-2026-120665` | `package-upgrade` | `libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**8** package upgrades across **4** sandboxes) | [Diff Proof](CVE-2026-120665.proof.txt) · [Signed FBOM](CVE-2026-120665.fbom.json) | ✅ Ed25519 Signed |
