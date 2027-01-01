@@ -1,6 +1,6 @@
 {
   "schemaVersion": "EXULTIA-LAB-EVIDENCE-MANIFEST-1.0",
-  "generatedAt": "2026-12-31T19:44:08.015Z",
+  "generatedAt": "2027-01-01T06:37:16.574Z",
   "rootEd25519PublicKeyHex": "697387a02d023e171b2fc82d4d8b2cc2264816278caec71b191edad5fa570853",
   "verifierScript": "scripts/verify-lab-evidence.py",
   "artifactCount": 6,
@@ -84,7 +84,7 @@
       ],
       "evidenceSummary": "`libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**13** package upgrades across **4** sandboxes)",
       "fbomFile": "CVE-2024-6387.fbom.json",
-      "fbomFileSha256": "46e5455a88ffc3f3945b5893289b590daf7a1d81488eb9c579316124a8f55604",
+      "fbomFileSha256": "d45c95b78088ca335d83c3994cdb678a12a6a45e4bdede0f021069c9f5834028",
       "proofFile": "CVE-2024-6387.proof.txt",
       "proofFileSha256": "92c33f1acc33633657c263b39b8ce21a199d53cae82cff869912af22d3e3920e"
     },
@@ -167,7 +167,7 @@
       ],
       "evidenceSummary": "`libc-bin 2.39-0ubuntu8.13 → 2.39-0ubuntu8.14` (**13** package upgrades across **7** sandboxes)",
       "fbomFile": "CVE-2026-148716.fbom.json",
-      "fbomFileSha256": "af9bdf74a79b89353fe2ad6a4591d7c1885e950597a8db7bc41b16410dc3f5f3",
+      "fbomFileSha256": "38539671c537af292fb8b61ccf421f609d0bb945be9e9d7a7c60b6f335625540",
       "proofFile": "CVE-2026-148716.proof.txt",
       "proofFileSha256": "9b846da15227130a35fcda8dcde987ea11108f98e9db292d2a2419f262d84733"
     },
@@ -213,7 +213,7 @@
       "sampleHostEvidence": [],
       "evidenceSummary": "`linux-image-generic 5.15.0.25.27 → 5.15.0.217.182` (**2** package upgrades across **1** sandboxes)",
       "fbomFile": "CVE-2023-52879.fbom.json",
-      "fbomFileSha256": "e14499308481f44619eb7a06261e8bb3e8218c77727cabc9b6cfc811da7bcd31",
+      "fbomFileSha256": "95f991668b5385acd20fb872ba611595cce61828e6ecc5bad97ff92d65c1eaf2",
       "proofFile": "CVE-2023-52879.proof.txt",
       "proofFileSha256": "853db62997a5a09d30b8bd97de8cd97efca278a28c224d0196fef445b33d41ba"
     },
@@ -240,7 +240,7 @@
       "sampleHostEvidence": [],
       "evidenceSummary": "Fail-closed `ABSTAIN-UNSUPPORTED-GENERIC` (`exit 2`, 0 host mutations, not promoted)",
       "fbomFile": "CVE-2026-106069.fbom.json",
-      "fbomFileSha256": "97141fc736cc4144174683081e3d1acf64a90b13a11a293cdd958056a383972e",
+      "fbomFileSha256": "63edae2f1c32b9b1825abfc0b0657a10d3049d5cf17fd9204ae798521e6f706a",
       "proofFile": "CVE-2026-106069.proof.txt",
       "proofFileSha256": "591f8a8efb09eec2999a33bc42e0d199260bb4a348d5ee126ca1a858ee0d9751"
     },
@@ -323,7 +323,7 @@
       ],
       "evidenceSummary": "`libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**9** package upgrades across **3** sandboxes)",
       "fbomFile": "CVE-2024-6409.fbom.json",
-      "fbomFileSha256": "0272d16eb9e99997e5e1efd16bc3474e127e8edbf3fde71b41646804135f6896",
+      "fbomFileSha256": "3a6b7ff37c702ed32c75b0e8515f885fa4e1ee83a88fabca270575c5db37b303",
       "proofFile": "CVE-2024-6409.proof.txt",
       "proofFileSha256": "217dda4bf68ec8207cb37de0b2c03379d41c4ec1696b5e9c3b7bf94b9cbdbac3"
     },
@@ -406,7 +406,7 @@
       ],
       "evidenceSummary": "`libssl3 3.0.9-1 → 3.0.22-1~deb12u2` (**8** package upgrades across **4** sandboxes)",
       "fbomFile": "CVE-2026-120665.fbom.json",
-      "fbomFileSha256": "15b96cb9a76f55f7c4fac9866a92d42a94cb6b84d3e23cb16cee4370d2bb3ea9",
+      "fbomFileSha256": "7911675d4da965f83b80d31dfbb829929e0cb21626ca199d64a7f648545f4906",
       "proofFile": "CVE-2026-120665.proof.txt",
       "proofFileSha256": "6ad632ead22ac24c126bde9ae9b09d9b3ca55f86a0382a38cc91121402afe28b"
     }
