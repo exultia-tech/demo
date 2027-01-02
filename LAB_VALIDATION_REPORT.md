@@ -1,11 +1,11 @@
-<!-- exultia-lab-fingerprint: 28e36497bb97b4c1c9513ae646dff511a0d3946910549b701f04786132cbef4e -->
+<!-- exultia-lab-fingerprint: 9875a808a1e809b8e44536995d0db00f314bfa413586e5d0e0ec8ac67b7814d4 -->
 # Exultia Continuous Multi-OS Validation Lab Report
 
 [![Update Validation Lab Report](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/update-lab-report.yml) [![Independent Exultia Verification Suite](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml/badge.svg)](https://github.com/exultia-tech/demo/actions/workflows/verify-exultia.yml)
 
 **Proof of continuous function — no local lab required.** This document is automatically regenerated and committed from [Exultia](https://exultia.tech)'s live multi-OS sandbox validation pipeline and independent 9-Gate CI suite. Every validated advisory links directly to its live verifiable **FBOM-1.0** (Fix Bill of Materials) JSON record, SHA-256 digest, and Ed25519 signature.
 
-- **Report Generated (UTC):** `2027-01-02 05:16Z`  
+- **Report Generated (UTC):** `2027-01-02 13:15Z`  
 - **Latest Lab Verification (UTC):** `2027-01-01 18:19Z`  
 - **Daily Archive:** [`lab-reports/`](lab-reports/README.md) (rolling timestamped history)  
 - **Tangible Signed Proof Bundles:** [`lab-reports/evidence/`](lab-reports/evidence/README.md) (`6` signed FBOM-1.0 JSON + Before/After diff transcripts · [`SHA256SUMS.txt`](lab-reports/evidence/SHA256SUMS.txt))  
@@ -18,7 +18,7 @@
 
 | Validation Metric | Live Observed Value | What This Proves |
 | :--- | :--- | :--- |
-| **Disclosed Advisories Tracked (UVI Catalog)** | **43,372** total (`+902` last 7d / `+16,861` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (25,608 OS-scoped FBOMs; 17,764 non-OS / informational advisories excluded). |
+| **Disclosed Advisories Tracked (UVI Catalog)** | **43,395** total (`+928` last 7d / `+16,895` last 30d) | Newly disclosed CVEs & security advisories continuously ingested daily (25,608 OS-scoped FBOMs; 17,787 non-OS / informational advisories excluded). |
 | **Multi-OS Lab-Verified Remediations (FBOM-1.0)** | **18,902** verified across **1,704** distinct live-tested executable command signatures (687 rule families) (`+3` 24h / `+4` 7d / `+18,902` 30d) | Every unique executable command signature is executed live across multi-OS sandboxes before promotion (`LAB_AND_VENDOR_VERIFIED`; attributed across CVEs sharing identical compiled commands). |
 | **Verification Scope Breakdown (`individual` / `signature-cloned` / `WUA syntax+COM`)** | **930** individually executed · **17,972** rule-family signature-attributed · **4,134** Windows WUA syntax/COM checked | Explicitly separates direct single-CVE sandbox runs from `LIVE_SANDBOX_RULE_FAMILY_SIGNATURE` cloned proofs and `WUA_SYNTAX_AND_COM_VERIFIED` Windows KB syntax/COM searches (no forced reboot). |
 | **Fail-Closed Queue / Honest Abstentions** | **6,706** held back at `PUBLISHED_VENDOR_METHODOLOGY` | Issues without a verified deterministic mitigation fail closed (`UNSUPPORTED` / `INSUFFICIENT_EVIDENCE`) instead of claiming a fake fix. |
@@ -233,15 +233,15 @@ A core difference between deterministic remediation and hype is knowing when **n
 
 | Date (UTC) | Newly Disclosed Advisories | Lab-Verified Remediations | Held Back / Queued | Lab Volume |
 | :--- | ---: | ---: | ---: | :--- |
-| `2027-01-02` | 162 | **0** | 0 | `·` |
+| `2027-01-02` | 163 | **0** | 0 | `·` |
 | `2027-01-01` | 51 | **3** | 1 | `███` |
 | `2026-12-31` | 30 | **0** | 0 | `·` |
-| `2026-12-30` | 128 | **1** | 0 | `██` |
-| `2026-12-29` | 91 | **0** | 0 | `·` |
-| `2026-12-28` | 107 | **0** | 0 | `·` |
-| `2026-12-27` | 102 | **0** | 0 | `·` |
+| `2026-12-30` | 134 | **1** | 0 | `██` |
+| `2026-12-29` | 92 | **0** | 0 | `·` |
+| `2026-12-28` | 124 | **0** | 0 | `·` |
+| `2026-12-27` | 103 | **0** | 0 | `·` |
 | `2026-12-26` | 231 | **0** | 0 | `·` |
-| `2026-12-25` | 86 | **0** | 0 | `·` |
+| `2026-12-25` | 87 | **0** | 0 | `·` |
 | `2026-12-24` | 145 | **13** | 0 | `██████` |
 | `2026-12-23` | 1,389 | **1,138** | 15 | `████████████████` |
 | `2026-12-22` | 390 | **89** | 36 | `██████████` |
